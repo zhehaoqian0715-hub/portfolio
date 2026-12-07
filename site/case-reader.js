@@ -6,6 +6,7 @@
   const status = document.getElementById('case-status');
   const wall = document.getElementById('work');
   const link = document.getElementById('case-link');
+  const wallHeading = document.getElementById('work-title');
   const styles = Array.from(document.querySelectorAll('[data-case-style]'));
   const wallTitle = document.title;
   const caseFiles = new Map(projects.map(project => [project.caseFile.slice(0, -5), project]));
@@ -24,6 +25,7 @@
 
   function resetCase() {
     request?.abort();
+    request = undefined;
     disposeInteractions?.();
     disposeInteractions = undefined;
     article = undefined;
@@ -50,7 +52,10 @@
       showReader(false);
       activeSlug = undefined;
       document.title = wallTitle;
-      if (returnFocus && location.hash !== '#about') link.focus({ preventScroll: true });
+      if (location.hash !== '#about') {
+        const target = returnFocus ? link : wallHeading;
+        target.focus({ preventScroll: true });
+      }
       returnFocus = false;
       return;
     }
@@ -82,10 +87,10 @@
         jump.setAttribute('href', '#case/' + slug + '/' + jump.getAttribute('href').slice(1));
       }
       content.replaceChildren(source);
+      disposeInteractions = initCaseInteractions(source);
       article = source;
-      disposeInteractions = initCaseInteractions(article);
       focusSection(location.hash.split('/')[2]);
-    } catch (error) {
+    } catch {
       if (signal.aborted) return;
       const fallback = document.createElement('a');
       fallback.href = project.caseFile;

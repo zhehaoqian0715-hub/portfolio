@@ -3,7 +3,7 @@
 ## 2026-11-30 · Initial local draft
 
 - Request: “个人作品集现在开始准备吧”
-- Tool: Codex, local desktop. Model family reported in this session: GPT-6. Record the exact model label shown in the app before final submission.
+- Tool: Codex, local desktop. Model: GPT-6.2 Sol (`gpt-6.2-sol` in the local session metadata).
 - Work: Read the assignment, inventory existing course projects, recalculate selected summary tables, and build a responsive portfolio draft with eight project pages.
 - Review before publication: Confirm contribution wording and contact details, resolve the gallery rubric discrepancy, and check mobile layouts after adding final artifacts.
 
@@ -44,3 +44,11 @@
 - Request: Add the Chicago procurement reconciliation alongside the eight existing projects. Arrange the books in rainbow order and frame the room more tightly around the project wall.
 - Work: Added the English case study, including an interactive comparison of contract-number and payment-date methods. Matched the nine covers and book spines to a muted palette and centered the desktop crop on the wall.
 - Verification: Rechecked source line counts, join expansion, and net dollars across 248 check dates. Checked color order, wraparound, project navigation, and the comparison tabs on desktop and at 390 and 320 CSS pixels.
+
+## 2026-12-07 · In-page case studies and assignment review
+
+- Request: Present the work on the portfolio itself and check it against the Canvas assignment.
+- Tool: ChatGPT Codex, local desktop, GPT-6.2 Sol (`gpt-6.2-sol`). Used Impeccable to check the responsive reading layout.
+- Work: Integrated all nine case studies into same-page routes and kept each original case address usable. Added a city selector for 18 markets to Campus Comps. Added the university email from the professional résumé to About. Kept public source links with the underlying evidence.
+- Verification: Compared Campus Comps with the source CSV across all 35,442 records. Matched the other exhibited figures to the course data, notebooks, or dated analysis outputs. Opened all nine cases in desktop and mobile viewport tests. Tested return focus, section links, city selection, the Target timeline and period tabs, and the Chicago payment comparison.
+- Review: The Canvas assignment body calls for eight work items. Its attached rubric lists five items and separately awards 30 points for ten student-taken photographs stored in the repository. The gallery needs the student's shareable photos. The local Git history records the saved draft and subsequent improvements.
