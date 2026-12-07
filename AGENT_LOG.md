@@ -82,3 +82,8 @@
 
 - Added eight supplied photographs to Joya's existing series and arranged the ten frames around the observatory, outdoor scenes, and fairground and indoor light. Removed embedded metadata from the web copies while preserving their image pixels.
 - Verified the homepage link, all ten images in the viewer, keyboard navigation and focus return, and the uncropped layout at 1440, 390, and 320 CSS pixels.
+
+## 2026-12-07 · Larry portrait pair
+
+- Added Sculpture Study and After Dark as a full-frame pair to Larry's series. Exported the supplied JPEGs without embedded metadata and confirmed that the decoded pixels match the originals.
+- Tested the homepage link, the two images in the viewer, focus return, and the layout at desktop and mobile widths.
