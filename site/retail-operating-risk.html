@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A two-stage SEC earnings review workflow evaluated in a 2022–2025 backtest and 2026 frozen-model time holdout.">
+<title>U.S. Retail Operating Risk Early Warning | Zhehao Qian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="editorial.css?v=6">
+<link rel="stylesheet" href="interaction.css?v=6">
+<script src="interaction.js?v=6" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+<a class="wordmark" href="index.html">Zhehao Qian</a>
+<div><a href="index.html#work">Work</a><a href="index.html#about">About</a><a class="nav-link" href="https://github.com/zhehaoqian0715-hub">GitHub</a></div>
+</nav></header>
+<main id="main">
+  <article class="retail-case">
+    <div class="case-intro case-hero motion-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <p class="eyebrow">Independent project · Financial analytics</p>
+        <h1 class="motion-heading"><span>U.S. Retail Operating</span> <span>Risk Early Warning</span></h1>
+        <p class="lede">Can earnings releases move up a weekly analyst review without expanding review capacity?</p>
+        <nav class="case-nav" aria-label="Case study sections">
+          <a class="pill" href="#results">Explore results</a><a href="#method">Method</a><a href="#case">SEC filings</a>
+        </nav>
+      </div>
+      <section class="review-timeline" data-review-timeline aria-labelledby="target-title">
+        <div class="timeline-header">
+          <h2 id="target-title">Target <span>2026 validation</span></h2>
+          <button class="timeline-play" type="button" data-playback hidden>
+            <span class="play-icon" aria-hidden="true"></span><span data-playback-label>Play</span>
+          </button>
+        </div>
+        <div class="timeline-controls" hidden>
+          <div class="timeline-rail" aria-hidden="true"><span class="timeline-cursor"></span></div>
+          <div class="timeline-tabs" role="tablist" aria-label="Target review timeline">
+            <button id="target-early" type="button" role="tab" aria-selected="true" aria-controls="target-panel-early">
+              <span class="timeline-stop" aria-hidden="true"></span><span>8-K review</span><time datetime="2026-03-06">Mar 6</time>
+            </button>
+            <button id="target-formal" type="button" role="tab" aria-selected="false" aria-controls="target-panel-formal" tabindex="-1">
+              <span class="timeline-stop" aria-hidden="true"></span><span>Formal review</span><time datetime="2026-03-13">Mar 13</time>
+            </button>
+            <button id="target-outcome" type="button" role="tab" aria-selected="false" aria-controls="target-panel-outcome" tabindex="-1">
+              <span class="timeline-stop" aria-hidden="true"></span><span>Outcome</span><time datetime="2026-05-02">May 2</time>
+            </button>
+          </div>
+        </div>
+        <div class="timeline-stage">
+          <div class="timeline-panel" id="target-panel-early" role="tabpanel" aria-labelledby="target-early" aria-hidden="false" tabindex="0">
+            <p class="timeline-readout"><strong>7</strong><span>calendar days earlier</span></p>
+            <div class="timeline-narrative"><h3>Two-stage review</h3><p>Target entered the March 6 review queue after its 8-K earnings release.</p></div>
+          </div>
+          <div class="timeline-panel" id="target-panel-formal" role="tabpanel" aria-labelledby="target-formal" aria-hidden="true" tabindex="-1" inert>
+            <p class="timeline-readout"><strong class="timeline-date-value">Mar 13</strong><span>formal-only review date</span></p>
+            <div class="timeline-narrative"><h3>Formal-only baseline</h3><p>The baseline selected the same company and quarter in the following Friday’s queue.</p></div>
+          </div>
+          <div class="timeline-panel" id="target-panel-outcome" role="tabpanel" aria-labelledby="target-outcome" aria-hidden="true" tabindex="-1" inert>
+            <p class="timeline-readout"><strong>−1.7</strong><span>percentage points</span></p>
+            <div class="timeline-narrative"><h3>GAAP operating margin</h3><p>For the quarter ended May 2, margin fell to 4.5% from 6.2% a year earlier.</p></div>
+          </div>
+        </div>
+        <p class="visually-hidden" role="status" data-playback-status></p>
+      </section>
+    </div>
+
+    <section class="case-section" id="results" aria-labelledby="results-title">
+      <div class="case-heading">
+        <h2 id="results-title">Earlier review at equal capacity</h2>
+        <p>Across both periods, the two-stage policy moved some shared cases forward by a median of <strong>7 calendar days</strong>. The number of confirmed declines caught was close under the two policies.</p>
+      </div>
+
+      <div class="results-workbench" data-periods data-reveal>
+        <div class="period-switch" role="tablist" aria-label="Evaluation period" hidden>
+          <button id="tab-backtest" type="button" role="tab" aria-controls="panel-backtest" aria-selected="true">2022–2025 backtest</button>
+          <button id="tab-holdout" type="button" role="tab" aria-controls="panel-holdout" aria-selected="false" tabindex="-1">2026 frozen validation</button>
+        </div>
+
+        <section class="period-panel" id="panel-backtest" role="tabpanel" aria-labelledby="tab-backtest">
+          <div class="period-evidence">
+            <p class="eyebrow">2022–2025 · Out-of-sample backtest</p>
+            <h3>745 reviews per policy</h3>
+            <p>The two-stage queue caught <strong>366 of 468</strong> observed declines, versus <strong>365 of 468</strong> for the formal-only queue. That is 102 versus 103 misses across 1,180 labeled forecasts from 80 scored issuers.</p>
+            <p>The issuer-resampled 95% interval for the change in recall was <strong>−2.7 to +3.1 percentage points</strong>. At caps of 3 and 8 matched reviews per week, the two-stage queue missed 4 and 2 more events, respectively.</p>
+          </div>
+          <figure class="timing-panel">
+            <figcaption>Timing for 669 shared cases</figcaption>
+            <div class="timing-lead"><strong>7 days</strong><span>Median lead for 135 earlier reviews</span></div>
+            <div class="timing-bar" style="--earlier:135fr;--same:511fr;--later:23fr" aria-hidden="true"><i></i><i></i><i></i></div>
+            <dl class="timing-key"><div><dt>Earlier</dt><dd>135</dd></div><div><dt>Same review</dt><dd>511</dd></div><div><dt>Later</dt><dd>23</dd></div></dl>
+            <p class="figure-note">Among the 82 confirmed declines that both policies caught and the two-stage policy reviewed earlier, the median lead was about 14 days.</p>
+          </figure>
+        </section>
+
+        <section class="period-panel" id="panel-holdout" role="tabpanel" aria-labelledby="tab-holdout">
+          <div class="period-evidence">
+            <p class="eyebrow">2026 · Frozen-model time holdout</p>
+            <h3>159 reviews per policy</h3>
+            <p>The frozen models scored 247 previously unscored issuer-quarters from 70 issuers. By December 2, 2026 (ET), <strong>181 outcomes were known</strong> and <strong>66 were still unresolved</strong>.</p>
+            <p>The two-stage queue caught <strong>24 of 26</strong> confirmed declines and missed 2. The formal-only queue caught <strong>23 of 26</strong> and missed 3. The resampled interval included zero, so the one-event difference remains uncertain.</p>
+          </div>
+          <figure class="timing-panel">
+            <figcaption>Timing for 144 shared cases</figcaption>
+            <div class="timing-lead"><strong>7 days</strong><span>Median lead for 31 earlier reviews</span></div>
+            <div class="timing-bar" style="--earlier:31fr;--same:110fr;--later:3fr" aria-hidden="true"><i></i><i></i><i></i></div>
+            <dl class="timing-key"><div><dt>Earlier</dt><dd>31</dd></div><div><dt>Same review</dt><dd>110</dd></div><div><dt>Later</dt><dd>3</dd></div></dl>
+            <p class="figure-note">Among the 4 confirmed declines that both policies caught and the two-stage policy reviewed earlier, the median lead was about 14 days.</p>
+          </figure>
+        </section>
+      </div>
+    </section>
+
+    <section class="case-section" id="method" aria-labelledby="method-title">
+      <div class="case-heading">
+        <h2 id="method-title">How the comparison worked</h2>
+        <p>I developed the filing-data pipeline and the matched-capacity evaluation for this independent research project, using public SEC disclosures and versioned research outputs.</p>
+      </div>
+      <div class="workflow-grid" data-reveal>
+        <div><h3>Define the risk</h3><p>Predict whether next quarter’s GAAP operating margin will fall by at least 1 percentage point versus the same fiscal quarter a year earlier.</p></div>
+        <div><h3>Score at disclosure</h3><p>Score from an 8-K earnings exhibit when available, then refresh after the 10-Q or 10-K adds formal financial details. The baseline waits for the formal filing.</p></div>
+        <div><h3>Replay weekly reviews</h3><p>Train gradient-boosted trees on previously available data and labels. Replay both policies with the same number of Friday reviews, up to five per week, and one review per issuer-quarter.</p></div>
+      </div>
+      <p class="figure-note">The 2026 check held the models and queue rules fixed and replayed a previously unscored period. EDGAR receipt times plus a 15-minute buffer approximate when filings were available. Investor-relations announcements can appear earlier.</p>
+    </section>
+
+    <section class="case-section" id="case" aria-labelledby="case-title">
+      <div class="case-heading">
+        <h2 id="case-title">Target, one week earlier</h2>
+        <p>This 2026 example traces one review for the fiscal quarter ended January 31, 2026, from the earnings release to the following quarter’s reported outcome.</p>
+      </div>
+      <ol class="case-timeline" data-reveal>
+        <li><time datetime="2026-03-06">March 6, 2026</time><strong>Two-stage review</strong><span>Selected after Target’s 8-K earnings release.</span></li>
+        <li><time datetime="2026-03-13">March 13, 2026</time><strong>Formal-only review</strong><span>Selected in the formal-filing queue.</span></li>
+        <li><time datetime="2026-05-02">Quarter ended May 2</time><strong>GAAP margin fell 1.7 points</strong><span>6.2% a year earlier to 4.5%.</span></li>
+      </ol>
+      <p>The filing also shows adjusted operating margin rising from 3.7% to 4.5%, as the prior-year adjustment removed a settlement benefit. That difference illustrates why a flagged case still calls for a review of filing details.</p>
+      <p class="case-sources"><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm">Target earnings exhibit</a><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000022/tgt-20260502.htm">Target outcome filing</a></p>
+    </section>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="https://github.com/zhehaoqian0715-hub">GitHub profile</a></footer>
+</body>
+</html>

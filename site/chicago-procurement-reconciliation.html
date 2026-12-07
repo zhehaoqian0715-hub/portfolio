@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A SQL and Python reconciliation of Chicago’s 2025 public payment lines, contract revisions, and review exceptions.">
+<title>Chicago Procurement Payment Reconciliation | Zhehao Qian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="editorial.css?v=7">
+<link rel="stylesheet" href="interaction.css?v=6">
+<script src="interaction.js?v=6" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a><a class="nav-link" href="https://github.com/zhehaoqian0715-hub">GitHub</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <p class="eyebrow">Financial operations · SQL and Python</p>
+        <h1>Chicago Procurement Payment Reconciliation</h1>
+        <p class="lede">Which contract version can be verified for a payment on its check date?</p>
+        <nav class="case-nav" aria-label="Case study sections">
+          <a class="pill" href="#comparison">Compare the methods</a>
+          <a href="#case">See a payment example</a>
+        </nav>
+      </div>
+      <figure class="timing-panel">
+        <figcaption>2025 payment ledger reconciled to source</figcaption>
+        <div class="timing-lead"><strong>$10.68B</strong><span>net payments across 116,130 source payment lines</span></div>
+        <dl class="timing-key">
+          <div><dt>Contract version matched</dt><dd>54,227</dd></div>
+          <div><dt>Direct vouchers</dt><dd>45,990</dd></div>
+          <div><dt>Contract review</dt><dd>15,913</dd></div>
+        </dl>
+        <p class="figure-note">The three groups tie to the source line count and net amount across all 248 observed check dates.</p>
+      </figure>
+    </div>
+
+    <section class="case-section" id="comparison" aria-labelledby="comparison-title">
+      <div class="case-heading">
+        <h2 id="comparison-title">One row per source payment line</h2>
+        <p>Joining on contract number alone repeated payment amounts across revisions. The reconciliation retained each source payment line once and recorded its match or review status.</p>
+      </div>
+      <div class="results-workbench" data-periods>
+        <div class="period-switch" role="tablist" aria-label="Reconciliation method" hidden>
+          <button id="tab-contract-join" type="button" role="tab" aria-controls="panel-contract-join" aria-selected="true">Contract number only</button>
+          <button id="tab-as-of" type="button" role="tab" aria-controls="panel-as-of" aria-selected="false" tabindex="-1">Payment-date rules</button>
+        </div>
+        <section class="period-panel" id="panel-contract-join" role="tabpanel" aria-labelledby="tab-contract-join">
+          <div class="period-evidence">
+            <h3>Contract-number join</h3>
+            <p>Each payment was joined to all versions with the same contract number. This produced <strong>306,830 extra join rows</strong> and <strong>$23.22B</strong> of net reporting inflation in the test query.</p>
+          </div>
+          <figure class="timing-panel">
+            <figcaption>Baseline output</figcaption>
+            <div class="timing-lead"><strong>422,960</strong><span>joined rows</span></div>
+            <p class="figure-note">Joined net amount $33,903,319,511.07</p>
+          </figure>
+        </section>
+        <section class="period-panel" id="panel-as-of" role="tabpanel" aria-labelledby="tab-as-of">
+          <div class="period-evidence">
+            <h3>Payment-date reconciliation</h3>
+            <p>For eligible records, the rule selected a unique version approved before the check date. It separated direct vouchers and sent uncertain contract links to a review queue.</p>
+          </div>
+          <figure class="timing-panel">
+            <figcaption>Final ledger</figcaption>
+            <div class="timing-lead"><strong>116,130</strong><span>source payment lines represented once each</span></div>
+            <p class="figure-note">Net amount $10,683,172,863.51, equal to the published source total for the snapshot.</p>
+          </figure>
+        </section>
+      </div>
+    </section>
+
+    <section class="case-section" id="method" aria-labelledby="method-title">
+      <div class="case-heading">
+        <h2 id="method-title">From payment line to review decision</h2>
+        <p>The analysis uses 2025 payment lines from Chicago’s open data and contract histories frozen on December 6, 2026.</p>
+      </div>
+      <div class="workflow-grid">
+        <div><h3>Preserve the source line</h3><p>Use the published payment ID to keep each source row distinct. Voucher numbers can repeat.</p></div>
+        <div><h3>Check the contract history</h3><p>Check the latest approval strictly before the payment date for uniqueness, contract term, and vendor agreement.</p></div>
+        <div><h3>Route uncertain records</h3><p>Keep vendor conflicts, expired terms, and ambiguous approval dates in a review queue with a primary reason. Trace totals back to the source by check date.</p></div>
+      </div>
+      <table aria-label="Final disposition of Chicago payment lines">
+        <thead><tr><th scope="col">Final disposition</th><th scope="col">Payment lines</th><th scope="col">Net amount</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Contract version matched</th><td>54,227</td><td>$4,796,647,182.55</td></tr>
+          <tr><th scope="row">Direct voucher</th><td>45,990</td><td>$4,946,596,496.20</td></tr>
+          <tr><th scope="row">Contract review</th><td>15,913</td><td>$939,929,184.76</td></tr>
+          <tr><th scope="row">Total</th><td>116,130</td><td>$10,683,172,863.51</td></tr>
+        </tbody>
+      </table>
+      <p class="figure-note">The rule linked <strong>77.31%</strong> of the 70,140 non-direct-voucher payment lines to an eligible contract version. The review queue records the items that need further evidence.</p>
+    </section>
+
+    <section class="case-section" id="case" aria-labelledby="example-title">
+      <div class="case-heading">
+        <h2 id="example-title">One payment, four contract rows</h2>
+        <p>On January 16, 2025, a <strong>$10,515,483.69</strong> payment under contract 173521 joined to four contract rows. The result showed <strong>$42,061,934.76</strong> for that line.</p>
+      </div>
+      <p>The date-based rule retained revision 2, approved December 1, 2023. Revision 3 was approved on January 6, 2026, after the check date.</p>
+      <p class="case-sources"><a href="https://webapps1.chicago.gov/vcsearch/city/contracts/173521">Chicago contract 173521</a></p>
+    </section>
+
+    <section class="case-section" aria-labelledby="evidence-title">
+      <div class="case-heading">
+        <h2 id="evidence-title">Verification and scope</h2>
+        <p>An independent replay checked accepted links and the review population. Fourteen selected payment lines matched City API records during a separate sample check.</p>
+      </div>
+      <p>The results measure source reconciliation and contract traceability. Assessing payment compliance would require approved invoices, vendor master records, and authorization records.</p>
+      <p class="figure-note">AI-assisted portfolio project. Codex implemented and ran the reconciliation locally against the frozen public-data snapshot.</p>
+      <p class="case-sources"><a href="https://data.cityofchicago.org/Administration-Finance/Payments/s4vu-giwb">City of Chicago payments</a><a href="https://data.cityofchicago.org/Administration-Finance/Contracts/rsxa-ify5">City of Chicago contracts</a></p>
+    </section>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="https://github.com/zhehaoqian0715-hub">GitHub profile</a></footer>
+</body>
+</html>

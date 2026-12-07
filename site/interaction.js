@@ -1,0 +1,145 @@
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function appear(element, duration = 230) {
+  if (reduceMotion.matches || typeof element.animate !== 'function') return null;
+  return element.animate(
+    [{ opacity: .55, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }],
+    { duration, easing: 'cubic-bezier(.2,.75,.25,1)' },
+  );
+}
+
+function bindTabs(tabs, activate) {
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', event => activate(index, event.detail > 0));
+    tab.addEventListener('keydown', event => {
+      const target = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      activate(target, false);
+    });
+  });
+}
+
+for (const timeline of document.querySelectorAll('[data-review-timeline]')) {
+  const controls = timeline.querySelector('.timeline-controls');
+  const cursor = controls.querySelector('.timeline-cursor');
+  const tabs = Array.from(controls.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const playback = timeline.querySelector('[data-playback]');
+  const playbackLabel = playback.querySelector('[data-playback-label]');
+  const status = timeline.querySelector('[data-playback-status]');
+  let current = 0;
+  let timer = 0;
+  let paused = false;
+
+  function show(index, animate) {
+    timeline.toggleAttribute('data-keyboard', !animate);
+    if (index === current) return;
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].setAttribute('aria-hidden', String(!selected));
+      panels[i].inert = !selected;
+      panels[i].tabIndex = selected ? 0 : -1;
+    });
+    cursor.style.transform = `translateX(${index * 100}%)`;
+    current = index;
+  }
+
+  function labelPlayback(label) {
+    playbackLabel.textContent = label;
+    playback.setAttribute('aria-label', `${label} Target timeline`);
+    playback.toggleAttribute('data-playing', Boolean(timer));
+  }
+
+  function stopPlayback(label) {
+    clearInterval(timer);
+    timer = 0;
+    paused = label === 'Resume';
+    labelPlayback(label);
+  }
+
+  bindTabs(tabs, (index, animate) => {
+    if (timer || paused) stopPlayback('Play');
+    status.textContent = '';
+    show(index, animate);
+  });
+
+  playback.addEventListener('click', event => {
+    if (timer) {
+      stopPlayback('Resume');
+      return;
+    }
+    if (!paused) show(0, event.detail > 0);
+    timer = setInterval(() => {
+      show(current + 1, true);
+      status.textContent = panels[current].querySelector('.timeline-narrative p').textContent;
+      if (current === tabs.length - 1) stopPlayback('Replay');
+    }, 2900);
+    labelPlayback('Pause');
+  });
+
+  labelPlayback('Play');
+  controls.hidden = playback.hidden = false;
+}
+
+for (const group of document.querySelectorAll('[data-periods]')) {
+  const list = group.querySelector('[role="tablist"]');
+  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  let active = -1;
+  let animation = null;
+
+  function show(index, animate = false) {
+    if (index === active) return;
+    animation?.cancel();
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+      panels[i].tabIndex = selected ? 0 : -1;
+    });
+    list.style.setProperty('--selected-period', index);
+    if (animate) animation = appear(panels[index], 200);
+    active = index;
+  }
+
+  bindTabs(tabs, show);
+  show(0);
+  list.hidden = false;
+}
+
+for (const preview of document.querySelectorAll('[data-city-preview]')) {
+  const select = preview.querySelector('select');
+  const price = preview.querySelector('output');
+  const bar = preview.querySelector('.city-track i');
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const maximum = Math.max(...Array.from(select.options, option => Number(option.value)));
+  function render() {
+    const value = Number(select.value);
+    price.textContent = usd.format(value);
+    bar.style.setProperty('--share', value / maximum);
+  }
+  select.closest('label').hidden = false;
+  select.addEventListener('input', render);
+  render();
+}
+
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .14) continue;
+      appear(entry.target, 320);
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .14 });
+  for (const element of document.querySelectorAll('[data-reveal]')) observer.observe(element);
+}

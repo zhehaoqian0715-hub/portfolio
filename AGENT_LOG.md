@@ -1,0 +1,46 @@
+# AI assistance log
+
+## 2026-11-30 · Initial local draft
+
+- Request: “个人作品集现在开始准备吧”
+- Tool: Codex, local desktop. Model family reported in this session: GPT-6. Record the exact model label shown in the app before final submission.
+- Work: Read the assignment, inventory existing course projects, recalculate selected summary tables, and build a responsive portfolio draft with eight project pages.
+- Review before publication: Confirm contribution wording and contact details, resolve the gallery rubric discrepancy, and check mobile layouts after adding final artifacts.
+
+## 2026-12-03 · Retail risk project and visual refresh
+
+- Request: Replace Gold closing price history with U.S. Retail Operating Risk Early Warning, put it first, and present the backtest and frozen 2026 validation in English. Refine the portfolio using Jack & Jill as a design reference.
+- Tool: Codex, local desktop.
+- Work: Rebuilt the selected-work landing page, added a self-contained case page with a paired timing chart and a filing walkthrough, and cross-checked the figures against the paired results ledger, frozen-validation summary, and public SEC filing.
+
+## Interaction refinement
+
+- Request: Bring the interaction and pacing closer to the Jack & Jill reference.
+- Work: Added a short staged title entrance, scroll-triggered reveals, interactive home previews, keyboard-accessible period tabs, and an interruptible Target review playback using facts from the 2026 holdout.
+
+## Neutral palette and hover refinement
+
+- Request: Simplify the palette and improve pointer feedback, with Apple and major product sites as design references.
+- Work: Set a white and cool-gray base, reserved cobalt for actions and results, and designed the lead project around one retail-architecture visual. Added reversible hover feedback to the feature image, buttons, and project rows. Preserved the Target playback, city selector, and keyboard-operable period switch.
+- References: [Apple MacBook Air](https://www.apple.com/macbook-air/), [Apple motion guidance](https://developer.apple.com/design/human-interface-guidelines/motion), and [Linear’s UI redesign](https://linear.app/now/how-we-redesigned-the-linear-ui).
+- Image: Built-in ImageGen. Prompt: an unbranded U.S. retail facade at blue hour, in graphite and silver-blue, with a receding architectural perspective and no text, logos, or data. Optimized for the site as `site/assets/retail-facade.jpg`.
+
+## 2026-12-03 · Homepage and Target timeline redesign
+
+- Request: Rework the first screen around the Target timeline and verify the animation on desktop and mobile.
+- Tools: Codex, Impeccable for design review, and Emil Kowalski’s `review-animations` for motion review.
+- Work: Built a typography-led first screen and placed the three Target review stages above the fold. Reused the timeline on the retail case page. The sequence runs when a visitor selects Play and supports pausing, resuming, and choosing individual stages.
+- Verification: Checked the review dates against the frozen 2026 results and the margin outcome against Target’s Form 10-Q. Tested pointer entry, exit, press, rapid selection, keyboard navigation, playback, reduced motion, and touch at 390, 320, and 768 CSS pixels in Chrome. Saved viewport captures in `previews/`.
+
+## 2026-12-06 · Project Wall homepage
+
+- Request: Adapt the supplied living-room record-wall concept to the eight portfolio projects.
+- Tools: Codex in the local desktop workspace, with Chrome interaction and responsive checks.
+- Work: Replaced the homepage with a photographed-room gallery and a corresponding shelf of project binders. Each opened binder reveals results and links to its English case study. The original case pages and the Target timeline are linked from the new homepage.
+- Verification: Exercised hover, drag, wheel, rapid selection, keyboard return, case navigation, and reduced motion. Checked touch and shelf clearance at 390 and 320 CSS pixels.
+
+## 2026-12-06 · Chicago reconciliation and gallery framing
+
+- Request: Add the Chicago procurement reconciliation alongside the eight existing projects. Arrange the books in rainbow order and frame the room more tightly around the project wall.
+- Work: Added the English case study, including an interactive comparison of contract-number and payment-date methods. Matched the nine covers and book spines to a muted palette and centered the desktop crop on the wall.
+- Verification: Rechecked source line counts, join expansion, and net dollars across 248 check dates. Checked color order, wraparound, project navigation, and the comparison tabs on desktop and at 390 and 320 CSS pixels.
