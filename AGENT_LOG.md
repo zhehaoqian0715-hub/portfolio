@@ -72,3 +72,8 @@
 - Replaced the nine homepage project thumbnails with graphics redrawn from their own results. Sources included the dated Target validation, the Chicago payment reconciliation metrics, the Campus Comps sales and map files, the course database and notebook outputs, and the benefits warehouse handoff.
 - The [Life page](https://www.yanbowang.space/#life) informed the interaction. The print lifts and straightens under a mouse pointer while the card's link stays fixed. With reduced motion, the caption color provides immediate feedback.
 - Verified that all nine images load and each link opens its matching in-page case. Checked keyboard focus and the two-column layout at widths of 390 and 320 CSS pixels. The Impeccable motion review returned “ship” for entry and exit on the Retail Risk cover, including the reduced-motion path. Saved desktop and mobile previews locally.
+
+## 2026-12-07 · Portrait photography
+
+- Added the six supplied photographs to the Portraits section with four for Larry and two for Joya. Kept their original framing in the gallery, exported web copies without EXIF or location metadata, and added English captions and descriptions.
+- Added both series to the homepage Photography collection. Confirmed that the links open the correct series, all six photographs appear in the existing viewer, and closing the viewer returns focus to the opener. Verified the desktop layout and the 390- and 320-pixel mobile layouts.

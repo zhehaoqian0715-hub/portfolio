@@ -24,14 +24,38 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 
 .photo-intro p { margin: .85rem 0; max-width: 26ch; font-size: 1.08rem; color: var(--muted); }
 .photo-intro .photo-credit { margin-top: 1.7rem; font-size: .88rem; font-weight: 650; }
+.photo-portraits-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.photo-grid, .photo-portraits {
+  margin-top: clamp(1.8rem, 4vw, 3.5rem);
+  padding-top: clamp(1.5rem, 3.2vw, 2.6rem);
+  border-top: 1px solid #dcdad5;
+}
+
+.photo-portraits :is(h2, h3) { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.photo-portraits h2 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.04em; }
+.portrait-series { margin-top: clamp(1.25rem, 3.2vw, 2.6rem); }
+.portrait-series + .portrait-series { margin-top: clamp(2rem, 4.8vw, 3.75rem); }
+.portrait-series h3 { margin-bottom: .85rem; font-size: clamp(1.2rem, 2vw, 1.55rem); letter-spacing: -.025em; }
+
+.portrait-prints {
+  display: grid;
+  gap: 1.2rem clamp(.75rem, 1.8vw, 1.35rem);
+}
+
+.portrait-prints--four {
+  grid-template-columns: minmax(0, .667fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, .75fr);
+}
+
+.portrait-prints--two {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  max-width: 49rem;
+}
 
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.8rem) var(--photo-gap);
-  margin-top: clamp(1.8rem, 4vw, 3.5rem);
-  padding-top: clamp(1.5rem, 3.2vw, 2.6rem);
-  border-top: 1px solid #dcdad5;
 }
 
 .photo-tile { margin: 0; min-width: 0; }
@@ -91,6 +115,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .photo-intro h1 { font-size: clamp(2.55rem, 8vw, 3.9rem); }
   .photo-intro p { max-width: 33ch; }
   .photo-intro .photo-credit { margin-block: .85rem 0; }
+  .portrait-prints--four { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portrait-prints--four .portrait-landscape { grid-column: span 2; }
 }
 
 @media (max-width: 640px) {
