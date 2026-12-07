@@ -645,7 +645,7 @@ a { color: inherit; text-underline-offset: .25em; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
 </style>
-<link rel="stylesheet" href="portfolio-home.css?v=2">
+<link rel="stylesheet" href="portfolio-home.css?v=3">
 <link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
 <link rel="stylesheet" href="editorial.css?v=9" media="not all" data-case-style>
 <link rel="stylesheet" href="interaction.css?v=7" media="not all" data-case-style>
@@ -682,7 +682,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 .case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
 </style>
 <script src="interaction.js?v=8" defer></script>
-<script src="portfolio-home.js?v=2" defer></script>
+<script src="portfolio-home.js?v=3" defer></script>
 <script src="case-reader.js?v=3" defer></script>
 </head>
 <body>
@@ -831,7 +831,7 @@ const projects = [
     "domain": "Financial research",
     "coverDomain": "SEC filings",
     "caseFile": "retail-operating-risk.html",
-    "coverImage": "assets/retail-facade.jpg",
+    "coverDescription": "Target review timeline. March 6 two-stage review and March 13 formal-only review, a seven-day lead.",
     "description": "A two-stage review policy tested in a historical backtest and a frozen 2026 validation.",
     "metrics": [
       [
@@ -857,6 +857,7 @@ const projects = [
     "domain": "Financial operations",
     "coverDomain": "Payment controls",
     "caseFile": "chicago-procurement-reconciliation.html",
+    "coverDescription": "Chicago payment reconciliation. The contract-number join produced 422,960 rows and the reconciled ledger retained 116,130 source lines.",
     "description": "Matched payments to contract versions approved before the check date and routed uncertain records to review.",
     "metrics": [
       [
@@ -882,6 +883,7 @@ const projects = [
     "domain": "Housing market analytics",
     "coverDomain": "Housing markets",
     "caseFile": "campus-comps.html",
+    "coverDescription": "Map of 18 college-town markets based on the median coordinates of their sales. The filtered study includes 35,371 sales.",
     "description": "An interactive comparison of recorded home sales across 18 college-town markets.",
     "metrics": [
       [
@@ -907,6 +909,7 @@ const projects = [
     "domain": "Customer analytics",
     "coverDomain": "Customer analytics",
     "caseFile": "starbucks.html",
+    "coverDescription": "Mean Starbucks Rewards spend by income. It rises from $6.20 in the lowest band to $30.90 in the highest.",
     "description": "Compared mean purchase size across income bands using matched customer profiles.",
     "metrics": [
       [
@@ -934,6 +937,7 @@ const projects = [
     "domain": "Pricing analytics",
     "coverDomain": "Pricing analytics",
     "caseFile": "airbnb.html",
+    "coverDescription": "Airbnb listing mix. Of 381 listings, 191 are entire homes, 189 are private rooms, and one is a shared room.",
     "description": "Grouped listings by room type in SQLite to compare supply and asking prices.",
     "metrics": [
       [
@@ -959,6 +963,7 @@ const projects = [
     "domain": "Mobility analytics",
     "coverDomain": "Mobility analytics",
     "caseFile": "chicago-trips.html",
+    "coverDescription": "Monthly Chicago rideshare trip counts in 2019 and 2020. The 2020 series drops sharply in March and April.",
     "description": "Aggregated a two-year rideshare sample to compare trip volume in 2019 and 2020.",
     "metrics": [
       [
@@ -983,6 +988,7 @@ const projects = [
     "domain": "Operations analytics",
     "coverDomain": "Vehicle records",
     "caseFile": "chicago-vehicles.html",
+    "coverDescription": "Ranked lollipop chart of the five most common vehicle makes. Toyota leads with 702,188 records.",
     "description": "Separated vehicle record counts from mean trips per record across manufacturers.",
     "metrics": [
       [
@@ -1010,6 +1016,7 @@ const projects = [
     "domain": "Financial visualization",
     "coverDomain": "Profit ranking",
     "caseFile": "fortune.html",
+    "coverDescription": "Profit versus revenue for the five most profitable Fortune 1000 companies in the study. Berkshire Hathaway leads on profit.",
     "description": "Ranked absolute profit in Tableau and paired it with revenue for context.",
     "metrics": [
       [
@@ -1037,6 +1044,7 @@ const projects = [
     "domain": "Data engineering",
     "coverDomain": "Data engineering",
     "caseFile": "workforce.html",
+    "coverDescription": "Benefits warehouse model with 111 occupation categories and 10 employer regions linked to a supplemental benefits fact with 427 rows.",
     "description": "Built an auditable fact table and dimensions for reporting on benefits coverage.",
     "metrics": [
       [

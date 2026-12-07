@@ -66,3 +66,9 @@
 - Request: Make the homepage more engaging, using the [Life page on Yanbo Wang’s site](https://www.yanbowang.space/#life) as a design reference.
 - Work: Built a print layout with the owner’s photographs, project data, and a short entrance for the project and photography collections. Kept the existing rainbow shelf accessible from the Project Wall link. Photo previews open the corresponding image in the in-site gallery.
 - Verification: Opened all nine projects from the new homepage. Tested collection switching, keyboard focus, photography deep links, the wall-to-case flow, and About. Checked desktop and 390- and 320-pixel mobile layouts.
+
+## 2026-12-07 · Project result covers
+
+- Replaced the nine homepage project thumbnails with graphics redrawn from their own results. Sources included the dated Target validation, the Chicago payment reconciliation metrics, the Campus Comps sales and map files, the course database and notebook outputs, and the benefits warehouse handoff.
+- The [Life page](https://www.yanbowang.space/#life) informed the interaction. The print lifts and straightens under a mouse pointer while the card's link stays fixed. With reduced motion, the caption color provides immediate feedback.
+- Verified that all nine images load and each link opens its matching in-page case. Checked keyboard focus and the two-column layout at widths of 390 and 320 CSS pixels. The Impeccable motion review returned “ship” for entry and exit on the Retail Risk cover, including the reduced-motion path. Saved desktop and mobile previews locally.

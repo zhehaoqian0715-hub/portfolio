@@ -232,67 +232,21 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
   transform: rotate(var(--print-angle));
 }
 
-.folio-print-art {
+.folio-result-print { position: relative; }
+.folio-result-print .folio-print-face {
   position: relative;
-  display: grid;
-  grid-template-rows: 1fr minmax(0, 38%);
-  gap: .4rem;
-  width: 100%;
-  height: 100%;
-  padding: clamp(.68rem, 1.45vw, 1.22rem);
-  overflow: hidden;
-  color: var(--cover-ink);
-  background: var(--cover-bg);
+  aspect-ratio: 48 / 31;
+  pointer-events: none;
 }
 
-.folio-print-name {
-  font-size: clamp(1.06rem, 1.78vw, 1.56rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -.032em;
-  text-wrap: balance;
-  align-self: start;
-}
-
-.folio-print-art:has(.folio-cover-photo) { color: #f9f7f2; background: #151a20; }
-
-.folio-cover-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
-}
-
-.folio-cover-photo + .folio-print-name {
-  position: relative;
-  width: fit-content;
-  max-width: 7ch;
-  text-shadow: 0 2px 9px #10151a;
-}
-
-.folio-print-plot {
-  display: flex;
-  align-items: end;
-  gap: clamp(.24rem, .54vw, .52rem);
-  min-height: 0;
-  border-bottom: 1px solid currentColor;
-  color: inherit;
-  opacity: .86;
-}
-
-.folio-print-plot span {
+.folio-result-cover {
   display: block;
-  flex: 1;
-  height: var(--print-bar);
-  min-height: 1px;
-  background: currentColor;
-  opacity: .47;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  color: var(--folio-muted);
+  background: #f1eee8;
 }
-
-.folio-print-plot span:nth-child(2n) { opacity: .74; }
-.folio-print-plot span:last-child { opacity: .95; }
 
 .folio-print-meta {
   min-width: 0;
@@ -306,7 +260,14 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
   line-height: 1.38;
 }
 
-.folio-print-meta strong { color: #26241f; font: 650 .81rem/1.3 var(--mono); }
+.folio-result-print .folio-print-meta {
+  color: #292720;
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.folio-result-print:hover .folio-print-meta,
+.folio-result-print:focus-visible .folio-print-meta { color: var(--folio-accent); }
 
 .folio-photo-grid .folio-print-face { aspect-ratio: 1.12; }
 .folio-photo-grid img {
@@ -333,9 +294,26 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .folio-print-face, .folio-photo-stack img { transition: transform 200ms cubic-bezier(.16, 1, .3, 1); }
-  .folio-print:hover .folio-print-face, .folio-print:focus-visible .folio-print-face {
+  .folio-photo-grid .folio-print:hover .folio-print-face,
+  .folio-photo-grid .folio-print:focus-visible .folio-print-face {
     transform: translateY(-3px) rotate(0);
   }
+
+  .folio-result-print:hover { z-index: 1; }
+  .folio-result-print .folio-print-face { transition-duration: 165ms; }
+  .folio-result-print .folio-print-face::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    opacity: 0;
+    box-shadow: 0 15px 28px -15px rgb(38 31 22 / 44%);
+    transition: opacity 160ms var(--ease);
+  }
+  .folio-result-print:hover .folio-print-face {
+    transform: translateY(-5px) rotate(0) scale(1.045);
+    transition-duration: 220ms;
+  }
+  .folio-result-print:hover .folio-print-face::after { opacity: 1; }
   .folio-photo-pair:hover .folio-tower { transform: translateX(-3px) rotate(-4deg); }
   .folio-photo-pair:hover .folio-palms { transform: translate(3px, -3px) rotate(3deg); }
 }
@@ -355,7 +333,6 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
   .folio-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); gap: clamp(2rem, 5vw, 3.8rem); }
   .folio-person h1 { font-size: clamp(3.05rem, 6vw, 4.35rem); }
   .folio-print-grid { gap: 1rem .7rem; }
-  .folio-print-art { padding: .68rem; }
 }
 
 @media (max-width: 760px) {

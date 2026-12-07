@@ -7,48 +7,26 @@
   function makePrint(project, index) {
     const link = document.createElement('a');
     link.href = project.caseFile;
-    link.className = 'folio-print';
+    link.className = 'folio-print folio-result-print';
     link.dataset.read = '';
     link.setAttribute('aria-label', project.title);
     link.style.setProperty('--print-delay', Math.min(index, 5) * 18 + 'ms');
 
     const face = document.createElement('span');
     face.className = 'folio-print-face';
-    const art = document.createElement('span');
-    art.className = 'folio-print-art';
-    setPalette(art, project);
-
-    const name = document.createElement('span');
-    name.className = 'folio-print-name';
-    name.textContent = project.short;
-    if (project.coverImage) {
-      const image = document.createElement('img');
-      image.className = 'folio-cover-photo';
-      image.src = project.coverImage;
-      image.alt = '';
-      art.append(image, name);
-    } else {
-      const chart = document.createElement('span');
-      chart.className = 'folio-print-plot';
-      chart.setAttribute('aria-hidden', 'true');
-      const largest = Math.max(...project.bars);
-      const bars = project.bars.map(value => {
-        const bar = document.createElement('span');
-        bar.style.setProperty('--print-bar', (100 * value / largest) + '%');
-        return bar;
-      });
-      chart.append(...bars);
-      art.append(name, chart);
-    }
-    face.append(art);
+    const image = document.createElement('img');
+    image.className = 'folio-result-cover';
+    image.src = 'assets/project-covers/' + project.caseFile.replace(/\.html$/, '.webp');
+    image.alt = project.coverDescription;
+    image.width = 960;
+    image.height = 620;
+    image.decoding = 'async';
+    image.loading = index < 3 ? 'eager' : 'lazy';
+    face.append(image);
 
     const caption = document.createElement('span');
     caption.className = 'folio-print-meta';
-    const value = document.createElement('strong');
-    value.textContent = project.metrics[0][0];
-    const label = document.createElement('span');
-    label.textContent = project.metrics[0][1];
-    caption.append(value, label);
+    caption.textContent = project.short;
     link.append(face, caption);
     return link;
   }
