@@ -53,3 +53,10 @@
 - Verification: Compared Campus Comps with the source CSV across all 35,442 records. Matched the other exhibited figures to the course data, notebooks, or dated analysis outputs. Opened all nine cases in desktop and mobile viewport tests. Tested return focus, section links, city selection, the Target timeline and period tabs, and the Chicago payment comparison.
 - Review: The Canvas assignment body calls for eight work items. Its attached rubric lists five items and separately awards 30 points for ten student-taken photographs stored in the repository. The gallery needs the student's shareable photos. The local Git history records the saved draft and subsequent improvements.
 - Content review: Added plain-English findings alongside the six shorter case exhibits. Corrected the rideshare chart’s 2020 bar to 43.65% of the 2019 count. Both source counts were unchanged.
+
+## 2026-12-07 · Photography gallery
+
+- Request: Add the photographs supplied for the portfolio gallery required by the Canvas rubric.
+- Tool: ChatGPT Codex, local desktop. Impeccable for layout review.
+- Work: Curated ten of the supplied photographs, avoiding the three with prominent identifiable faces. Exported web copies from the originals, preserved the compositions, and stripped embedded EXIF, IPTC, and location metadata. Added English captions, alt text, and an in-site image viewer.
+- Verification: All ten images loaded from the project files. Verified desktop and 390- and 320-pixel mobile layouts, previous and next controls, keyboard navigation, focus restoration, and the independent gallery page. Reopened the retail case from the project wall after the gallery changes.

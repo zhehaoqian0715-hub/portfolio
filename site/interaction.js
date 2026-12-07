@@ -141,8 +141,65 @@ function bindCityPreview(preview) {
   render();
 }
 
+function bindPhotoViewer(viewer) {
+  if (typeof viewer.showModal !== 'function') return;
+
+  const frames = Array.from(viewer.closest('[data-photo-gallery]').querySelectorAll('.photo-frame'));
+  const image = viewer.querySelector('.photo-view-image');
+  const title = viewer.querySelector('#photo-view-title');
+  const position = viewer.querySelector('.photo-view-position');
+  let index = 0;
+  let opener;
+
+  function showPhoto(at) {
+    index = (at + frames.length) % frames.length;
+    const frame = frames[index];
+    image.src = frame.href;
+    image.alt = frame.querySelector('img').alt;
+    title.textContent = frame.nextElementSibling.textContent;
+    position.textContent = `${index + 1} of ${frames.length}`;
+  }
+
+  frames.forEach((frame, at) => {
+    frame.setAttribute('aria-haspopup', 'dialog');
+    frame.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = frame;
+      showPhoto(at);
+      viewer.showModal();
+    });
+  });
+
+  for (const button of viewer.querySelectorAll('[data-photo-step]')) {
+    button.addEventListener('click', () => showPhoto(index + Number(button.dataset.photoStep)));
+  }
+
+  viewer.addEventListener('keydown', event => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
+    event.preventDefault();
+    showPhoto(index + step);
+  });
+
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+
+  viewer.addEventListener('close', () => {
+    opener?.focus({ preventScroll: true });
+    opener = undefined;
+  });
+
+  return () => {
+    opener = undefined;
+    if (viewer.open) viewer.close();
+  };
+}
+
 function initCaseInteractions(root = document) {
   const timelines = Array.from(root.querySelectorAll('[data-review-timeline]'), bindReviewTimeline);
+  const photoViewers = Array.from(root.querySelectorAll('.photo-viewer'), bindPhotoViewer);
   root.querySelectorAll('[data-periods]').forEach(bindPeriodTabs);
   root.querySelectorAll('[data-city-preview]').forEach(bindCityPreview);
 
@@ -160,6 +217,7 @@ function initCaseInteractions(root = document) {
 
   return () => {
     timelines.forEach(stop => stop());
+    photoViewers.forEach(close => close?.());
     observer?.disconnect();
   };
 }

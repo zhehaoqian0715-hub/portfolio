@@ -5,16 +5,17 @@
   const content = document.getElementById('case-content');
   const status = document.getElementById('case-status');
   const wall = document.getElementById('work');
-  const link = document.getElementById('case-link');
+  const readerLinks = [document.getElementById('case-link'), document.getElementById('photo-gallery-link')];
   const wallHeading = document.getElementById('work-title');
   const styles = Array.from(document.querySelectorAll('[data-case-style]'));
   const wallTitle = document.title;
   const caseFiles = new Map(projects.map(project => [project.caseFile.slice(0, -5), project]));
+  caseFiles.set('photography', { title: 'Photography', caseFile: 'photography.html' });
   let activeSlug;
   let article;
   let request;
   let disposeInteractions;
-  let returnFocus = false;
+  let returnFocus;
 
   function showReader(open) {
     wall.hidden = open;
@@ -53,10 +54,10 @@
       activeSlug = undefined;
       document.title = wallTitle;
       if (location.hash !== '#about') {
-        const target = returnFocus ? link : wallHeading;
+        const target = returnFocus ?? wallHeading;
         target.focus({ preventScroll: true });
       }
-      returnFocus = false;
+      returnFocus = undefined;
       return;
     }
 
@@ -69,7 +70,7 @@
     resetCase();
     showReader(true);
     document.title = project.title + ' | Zhehao Qian';
-    status.textContent = 'Loading case study…';
+    status.textContent = 'Loading…';
     window.scrollTo(0, 0);
     request = new AbortController();
     const { signal } = request;
@@ -94,19 +95,21 @@
       if (signal.aborted) return;
       const fallback = document.createElement('a');
       fallback.href = project.caseFile;
-      fallback.textContent = 'Open the case page';
+      fallback.textContent = 'Open page';
       content.replaceChildren(status);
-      status.replaceChildren('The case study could not load here.', fallback);
+      status.replaceChildren('This page could not load here.', fallback);
       fallback.focus({ preventScroll: true });
     }
   }
 
-  link.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    returnFocus = true;
-    location.hash = '#case/' + link.getAttribute('href').slice(0, -5);
-  });
+  for (const link of readerLinks) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      returnFocus = link;
+      location.hash = '#case/' + link.getAttribute('href').slice(0, -5);
+    });
+  }
 
   window.addEventListener('hashchange', showCase);
   showCase();

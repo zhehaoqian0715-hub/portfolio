@@ -622,7 +622,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .wall[data-compact] .cover-caption b { font-size: 12px; }
 .wall[data-compact] .gallery-arrows { inset-inline: 5px; }
 .wall[data-compact] .round-arrow { width: 36px; height: 36px; }
-dialog {
+#about {
   width: min(440px, calc(100% - 34px));
   border: 1px solid #d9d6e0;
   border-radius: 12px;
@@ -632,13 +632,13 @@ dialog {
   box-shadow: 0 16px 55px rgb(35 24 56 / 19%);
   user-select: text;
 }
-dialog::backdrop { background: rgb(30 24 39 / 24%); }
-dialog h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.035em; }
-dialog p { color: var(--soft); font-size: 14px; line-height: 1.55; margin-block: 0 10px;}
+#about::backdrop { background: rgb(30 24 39 / 24%); }
+#about h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.035em; }
+#about p { color: var(--soft); font-size: 14px; line-height: 1.55; margin-block: 0 10px;}
 #about .about-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; font-weight: 700; }
 #about .about-links a { min-height: 2.5rem; display: inline-flex; align-items: center; }
-dialog form { margin-top: 17px; }
-dialog button { border: 1px solid #dcd9e4; border-radius: 4px; background: white; padding: 7px 12px; font-size: 13px; font-weight: 800; }
+#about form { margin-top: 17px; }
+#about button { border: 1px solid #dcd9e4; border-radius: 4px; background: white; padding: 7px 12px; font-size: 13px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
@@ -646,6 +646,7 @@ dialog button { border: 1px solid #dcd9e4; border-radius: 4px; background: white
 <link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
 <link rel="stylesheet" href="editorial.css?v=9" media="not all" data-case-style>
 <link rel="stylesheet" href="interaction.css?v=7" media="not all" data-case-style>
+<link rel="stylesheet" href="photography.css" media="not all" data-case-style>
 <style>
 html[data-case], html[data-case] body { height: auto; overflow: visible; overscroll-behavior: auto; }
 html[data-case] { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
@@ -676,8 +677,8 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 .case-transition { margin: 0; padding-block: 2.5rem; color: var(--muted); }
 .case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
 </style>
-<script src="interaction.js?v=7" defer></script>
-<script src="case-reader.js" defer></script>
+<script src="interaction.js?v=8" defer></script>
+<script src="case-reader.js?v=2" defer></script>
 </head>
 <body>
 <main class="room" id="work" data-view="wall" aria-label="Project Wall">
@@ -685,7 +686,10 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
   <section class="wall" id="wall" aria-labelledby="work-title">
     <header class="masthead">
       <div class="identity"><span class="monogram" aria-hidden="true">ZQ</span><div><b>Zhehao Qian</b><small>Financial &amp; business analytics</small></div></div>
-      <nav class="top-links" aria-label="Portfolio"><a href="#about">About</a></nav>
+      <nav class="top-links" aria-label="Portfolio">
+        <a id="photo-gallery-link" href="photography.html">Photos</a>
+        <a href="#about">About</a>
+      </nav>
     </header>
     <div class="view-switch" role="group" aria-label="Work view">
       <button id="wall-view" type="button" aria-pressed="true">Wall</button>
@@ -741,7 +745,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 </dialog>
 <noscript>
   <style>html,body{overflow:auto}.room{display:none}nav.fallback{padding:1.5rem}nav.fallback a{display:block;margin:.5rem 0}</style>
-  <nav class="fallback" aria-label="Project case studies"><h1>Zhehao Qian · Selected work</h1><a href="retail-operating-risk.html">U.S. Retail Operating Risk Early Warning</a><a href="chicago-procurement-reconciliation.html">Chicago Procurement Payment Reconciliation</a><a href="campus-comps.html">Campus Comps</a><a href="starbucks.html">Starbucks Rewards spending</a><a href="airbnb.html">Airbnb listing economics</a><a href="chicago-trips.html">Chicago rideshare trip volume</a><a href="chicago-vehicles.html">Chicago rideshare vehicles</a><a href="fortune.html">Fortune 1000 profitability</a><a href="workforce.html">Workforce benefits warehouse</a></nav>
+  <nav class="fallback" aria-label="Project case studies"><h1>Zhehao Qian · Selected work</h1><a href="retail-operating-risk.html">U.S. Retail Operating Risk Early Warning</a><a href="chicago-procurement-reconciliation.html">Chicago Procurement Payment Reconciliation</a><a href="campus-comps.html">Campus Comps</a><a href="starbucks.html">Starbucks Rewards spending</a><a href="airbnb.html">Airbnb listing economics</a><a href="chicago-trips.html">Chicago rideshare trip volume</a><a href="chicago-vehicles.html">Chicago rideshare vehicles</a><a href="fortune.html">Fortune 1000 profitability</a><a href="workforce.html">Workforce benefits warehouse</a><a href="photography.html">Photography</a></nav>
 </noscript>
 <script>
 "use strict";
