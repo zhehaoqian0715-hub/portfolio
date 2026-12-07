@@ -634,12 +634,49 @@ dialog {
 dialog::backdrop { background: rgb(30 24 39 / 24%); }
 dialog h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.035em; }
 dialog p { color: var(--soft); font-size: 14px; line-height: 1.55; margin-block: 0 10px;}
+#about .about-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; font-weight: 700; }
+#about .about-links a { min-height: 2.5rem; display: inline-flex; align-items: center; }
 dialog form { margin-top: 17px; }
 dialog button { border: 1px solid #dcd9e4; border-radius: 4px; background: white; padding: 7px 12px; font-size: 13px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
 </style>
+<link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
+<link rel="stylesheet" href="editorial.css?v=8" media="not all" data-case-style>
+<link rel="stylesheet" href="interaction.css?v=7" media="not all" data-case-style>
+<style>
+html[data-case], html[data-case] body { height: auto; overflow: visible; overscroll-behavior: auto; }
+html[data-case] { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+html[data-case] body { user-select: auto; -webkit-user-select: auto; }
+.case-toolbar nav { min-height: 3.6rem; gap: 1rem; }
+.case-toolbar .reader-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: .91rem;
+  font-weight: 700;
+}
+.reader-back::before {
+  content: "";
+  width: .53rem;
+  height: .53rem;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.reader-back:hover, .reader-about:hover { color: var(--accent); }
+.case-toolbar .reader-about { min-height: 2.75rem; display: inline-flex; align-items: center; font-size: .91rem; }
+.case-reader main { min-height: calc(100svh - 3.6rem); scroll-margin-top: 4rem; }
+.case-reader .case-section { scroll-margin-top: 4.2rem; }
+.case-reader :is(h1, section)[tabindex="-1"]:focus { outline: none; }
+.case-transition { margin: 0; padding-block: 2.5rem; color: var(--muted); }
+.case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
+</style>
+<script src="interaction.js?v=7" defer></script>
+<script src="case-reader.js" defer></script>
 </head>
 <body>
 <main class="room" id="work" data-view="wall" aria-label="Project Wall">
@@ -647,7 +684,7 @@ dialog button { border: 1px solid #dcd9e4; border-radius: 4px; background: white
   <section class="wall" id="wall" aria-labelledby="work-title">
     <header class="masthead">
       <div class="identity"><span class="monogram" aria-hidden="true">ZQ</span><div><b>Zhehao Qian</b><small>Financial &amp; business analytics</small></div></div>
-      <nav class="top-links" aria-label="Portfolio"><a href="#about">About</a><a href="https://github.com/zhehaoqian0715-hub">GitHub</a></nav>
+      <nav class="top-links" aria-label="Portfolio"><a href="#about">About</a></nav>
     </header>
     <div class="view-switch" role="group" aria-label="Work view">
       <button id="wall-view" type="button" aria-pressed="true">Wall</button>
@@ -672,7 +709,7 @@ dialog button { border: 1px solid #dcd9e4; border-radius: 4px; background: white
       <p class="sheet-summary" id="sheet-summary"></p>
       <dl class="sheet-facts" id="sheet-facts"></dl>
       <div class="sheet-actions">
-        <a id="case-link" class="case-link">Open case study</a>
+        <a id="case-link" class="case-link">View case study</a>
         <div class="sheet-nav">
           <button class="round-arrow" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
           <button class="round-arrow" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
@@ -683,11 +720,22 @@ dialog button { border: 1px solid #dcd9e4; border-radius: 4px; background: white
   <div class="tooltip" id="tooltip" aria-hidden="true"></div>
   <div class="sr-only" id="notice" role="status"></div>
 </main>
+<div id="case-reader" class="case-reader" hidden>
+  <header class="case-toolbar">
+    <nav aria-label="Portfolio navigation">
+      <a class="reader-back" href="#work">Project Wall</a>
+      <a class="reader-about" href="#about">About</a>
+    </nav>
+  </header>
+  <main id="case-content">
+    <p id="case-status" class="case-transition" role="status">Loading case study…</p>
+  </main>
+</div>
 <dialog id="about" aria-labelledby="about-title">
   <h2 id="about-title">About Zhehao Qian</h2>
   <p>I’m completing an MS in Business Analytics at the University of Illinois Urbana-Champaign. I’m interested in financial analysis, customer behavior, and the data quality behind business reporting.</p>
   <p>My work spans Python, SQL, Tableau, and reproducible data pipelines.</p>
-  <p><a href="https://github.com/zhehaoqian0715-hub">Find me on GitHub</a></p>
+  <p class="about-links"><a href="mailto:zhehaoq3@illinois.edu">Email me</a><a href="https://github.com/zhehaoqian0715-hub">GitHub profile</a></p>
   <form method="dialog"><button type="submit">Close</button></form>
 </dialog>
 <noscript>
@@ -1332,7 +1380,7 @@ for (const control of document.querySelectorAll("[data-browse],[data-step]")) {
   control.addEventListener("click", () => step(Number(control.dataset.browse ?? control.dataset.step)));
 }
 document.addEventListener("keydown", event => {
-  if (about.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (room.hidden || about.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   if (event.key === "Escape" && state.open !== null) {
     event.preventDefault();
     putBack();

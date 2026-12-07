@@ -26,11 +26,11 @@ function bindTabs(tabs, activate) {
   });
 }
 
-for (const timeline of document.querySelectorAll('[data-review-timeline]')) {
+function bindReviewTimeline(timeline) {
   const controls = timeline.querySelector('.timeline-controls');
   const cursor = controls.querySelector('.timeline-cursor');
   const tabs = Array.from(controls.querySelectorAll('[role="tab"]'));
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const panels = tabs.map(tab => timeline.querySelector('#' + CSS.escape(tab.getAttribute('aria-controls'))));
   const playback = timeline.querySelector('[data-playback]');
   const playbackLabel = playback.querySelector('[data-playback-label]');
   const status = timeline.querySelector('[data-playback-status]');
@@ -88,12 +88,13 @@ for (const timeline of document.querySelectorAll('[data-review-timeline]')) {
 
   labelPlayback('Play');
   controls.hidden = playback.hidden = false;
+  return () => clearInterval(timer);
 }
 
-for (const group of document.querySelectorAll('[data-periods]')) {
+function bindPeriodTabs(group) {
   const list = group.querySelector('[role="tablist"]');
   const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const panels = tabs.map(tab => group.querySelector('#' + CSS.escape(tab.getAttribute('aria-controls'))));
   let active = -1;
   let animation = null;
 
@@ -117,29 +118,50 @@ for (const group of document.querySelectorAll('[data-periods]')) {
   list.hidden = false;
 }
 
-for (const preview of document.querySelectorAll('[data-city-preview]')) {
+function bindCityPreview(preview) {
   const select = preview.querySelector('select');
   const price = preview.querySelector('output');
   const bar = preview.querySelector('.city-track i');
+  const sales = preview.querySelector('[data-city-sales]');
+  const days = preview.querySelector('[data-city-days]');
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const quantity = new Intl.NumberFormat('en-US');
   const maximum = Math.max(...Array.from(select.options, option => Number(option.value)));
+
   function render() {
-    const value = Number(select.value);
+    const city = select.selectedOptions[0];
+    const value = Number(city.value);
     price.textContent = usd.format(value);
     bar.style.setProperty('--share', value / maximum);
+    sales.textContent = quantity.format(Number(city.dataset.sales));
+    days.textContent = quantity.format(Number(city.dataset.days));
   }
   select.closest('label').hidden = false;
   select.addEventListener('input', render);
   render();
 }
 
-if ('IntersectionObserver' in window && !reduceMotion.matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio < .14) continue;
-      appear(entry.target, 320);
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: .14 });
-  for (const element of document.querySelectorAll('[data-reveal]')) observer.observe(element);
+function initCaseInteractions(root = document) {
+  const timelines = Array.from(root.querySelectorAll('[data-review-timeline]'), bindReviewTimeline);
+  root.querySelectorAll('[data-periods]').forEach(bindPeriodTabs);
+  root.querySelectorAll('[data-city-preview]').forEach(bindCityPreview);
+
+  let observer;
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .14) continue;
+        appear(entry.target, 320);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .14 });
+    root.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+  }
+
+  return () => {
+    timelines.forEach(stop => stop());
+    observer?.disconnect();
+  };
 }
+
+initCaseInteractions();
