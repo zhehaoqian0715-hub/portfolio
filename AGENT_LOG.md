@@ -60,3 +60,9 @@
 - Tool: ChatGPT Codex, local desktop. Impeccable for layout review.
 - Work: Curated ten of the supplied photographs, avoiding the three with prominent identifiable faces. Exported web copies from the originals, preserved the compositions, and stripped embedded EXIF, IPTC, and location metadata. Added English captions, alt text, and an in-site image viewer.
 - Verification: All ten images loaded from the project files. Verified desktop and 390- and 320-pixel mobile layouts, previous and next controls, keyboard navigation, focus restoration, and the independent gallery page. Reopened the retail case from the project wall after the gallery changes.
+
+## 2026-12-07 · Portfolio homepage redesign
+
+- Request: Make the homepage more engaging, using the [Life page on Yanbo Wang’s site](https://www.yanbowang.space/#life) as a design reference.
+- Work: Built a print layout with the owner’s photographs, project data, and a short entrance for the project and photography collections. Kept the existing rainbow shelf accessible from the Project Wall link. Photo previews open the corresponding image in the in-site gallery.
+- Verification: Opened all nine projects from the new homepage. Tested collection switching, keyboard focus, photography deep links, the wall-to-case flow, and About. Checked desktop and 390- and 320-pixel mobile layouts.
