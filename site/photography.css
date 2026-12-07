@@ -47,10 +47,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   grid-template-columns: minmax(0, .667fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, .75fr);
 }
 
-.portrait-prints--two {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  max-width: 49rem;
-}
+.portrait-prints--sequence { grid-template-columns: var(--portrait-columns); }
+.portrait-prints + .portrait-prints { margin-top: clamp(1.4rem, 3vw, 2.5rem); }
 
 .photo-grid {
   display: grid;
@@ -117,6 +115,11 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .photo-intro .photo-credit { margin-block: .85rem 0; }
   .portrait-prints--four { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .portrait-prints--four .portrait-landscape { grid-column: span 2; }
+  .portrait-prints--sequence { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .portrait-prints--sequence .photo-tile { grid-column: span 3; }
+  .portrait-prints--sequence .portrait-narrow { grid-column: span 2; }
+  .portrait-prints--sequence .portrait-landscape { grid-column: span 4; }
+  .portrait-prints--sequence .portrait-lead { grid-column: 1 / -1; }
 }
 
 @media (max-width: 640px) {

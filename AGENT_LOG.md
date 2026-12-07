@@ -77,3 +77,8 @@
 
 - Added the six supplied photographs to the Portraits section with four for Larry and two for Joya. Kept their original framing in the gallery, exported web copies without EXIF or location metadata, and added English captions and descriptions.
 - Added both series to the homepage Photography collection. Confirmed that the links open the correct series, all six photographs appear in the existing viewer, and closing the viewer returns focus to the opener. Verified the desktop layout and the 390- and 320-pixel mobile layouts.
+
+## 2026-12-07 · Expanded Joya portrait series
+
+- Added eight supplied photographs to Joya's existing series and arranged the ten frames around the observatory, outdoor scenes, and fairground and indoor light. Removed embedded metadata from the web copies while preserving their image pixels.
+- Verified the homepage link, all ten images in the viewer, keyboard navigation and focus return, and the uncropped layout at 1440, 390, and 320 CSS pixels.
