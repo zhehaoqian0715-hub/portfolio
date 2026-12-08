@@ -97,3 +97,9 @@
 
 - Replaced the individual photo and subject links in the homepage Photography tab with four category covers. Grouped the 31 photographs under Portraits, Landscapes, Architecture, and Wildlife. Kept the individual photo anchors and the Larry and Joya groups inside the album.
 - Verified that each cover opens the matching gallery section and that returning to the homepage restores focus to the selected cover. Checked photo enlargement, gallery navigation, and the two-column layout at mobile widths.
+
+## 2026-12-07 · Portfolio motion refinement
+
+- Compared the two collection layers on the [Life page](https://www.yanbowang.space/#life). Reworked the homepage switch so the outgoing prints recede while the new collection arrives in the same place. Added an underline handoff and a shorter return on photography hover.
+- Reduced the four entry images from about 1.82 MB to 0.45 MB. The gallery links continue to open the full photographs.
+- The Impeccable review returned “ship” for the captured 230 ms collection changes and the hover motion at 1000 × 760. Reduced motion switched immediately. Checked keyboard navigation and interrupted cleanup. A tap at a scroll offset of 159 px in the 390 × 844 browser viewport held the tab position. Returning from Wildlife restored that offset and focus.

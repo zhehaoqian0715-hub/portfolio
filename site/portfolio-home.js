@@ -1,8 +1,17 @@
 (() => {
+  const home = document.getElementById('work');
   const grid = document.getElementById('folio-project-grid');
   const tablist = document.getElementById('folio-tabs');
+  const collections = tablist.closest('.folio-collections');
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  let active = 0;
+  let switchId = 0;
+
+  function preserveScrollPosition() {
+    const offset = window.scrollY;
+    home.style.minBlockSize = offset > 0 ? `calc(100dvh + ${Math.ceil(offset)}px)` : '';
+  }
 
   function makePrint(project, index) {
     const link = document.createElement('a');
@@ -34,14 +43,41 @@
   grid.append(...projects.map(makePrint));
 
   bindTabs(tabs, (index, animate) => {
-    if (tabs[index].getAttribute('aria-selected') === 'true') return;
+    if (index === active) return;
+
+    const incoming = panels[index];
+    const outgoing = panels[active];
+    const currentSwitch = ++switchId;
+    const crossfade = animate && !reduceMotion.matches && 'inert' in incoming &&
+      typeof outgoing.getAnimations === 'function';
+    collections.toggleAttribute('data-crossfade', crossfade);
+    preserveScrollPosition();
+    incoming.hidden = false;
+
+    // Establish the incoming panel's invisible state before the two panels trade places.
+    if (crossfade) incoming.getBoundingClientRect();
+
     tabs.forEach((tab, at) => {
       const selected = index === at;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
-      panels[at].hidden = !selected;
-      panels[at].toggleAttribute('data-deal', selected && animate);
+      panels[at].toggleAttribute('inert', !selected);
+      panels[at].setAttribute('aria-hidden', String(!selected));
+      panels[at].hidden = !selected && !crossfade;
     });
+    active = index;
+    outgoing.removeAttribute('data-deal');
+
+    if (crossfade) {
+      Promise.allSettled(outgoing.getAnimations().map(animation => animation.finished)).then(() => {
+        if (currentSwitch === switchId) outgoing.hidden = true;
+      });
+    }
+  });
+
+  // Release any extra space as the visitor scrolls back on the shorter collection.
+  window.addEventListener('scrollend', () => {
+    if (!home.hidden && home.style.minBlockSize) preserveScrollPosition();
   });
 
   tablist.hidden = false;

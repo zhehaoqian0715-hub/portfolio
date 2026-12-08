@@ -186,20 +186,42 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
 }
 
 .folio-tabs button {
+  position: relative;
   min-height: 2.75rem;
   margin-bottom: -1px;
   padding: .25rem 0;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--folio-muted);
   font-size: .92rem;
   font-weight: 650;
-  transition: color 140ms var(--ease), border-color 140ms var(--ease);
+  transition: color 140ms var(--ease);
 }
 
 .folio-tabs button:hover, .folio-tabs button[aria-selected="true"] { color: var(--folio-accent); }
-.folio-tabs button[aria-selected="true"] { border-color: currentColor; }
+.folio-tabs button::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+.folio-tabs button + button::after { transform-origin: left center; }
+.folio-tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+
+.folio-panels { position: relative; isolation: isolate; }
+.folio-collection { position: relative; z-index: 1; transform-origin: center top; }
+.folio-collection[inert] {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(7px) scale(.985);
+}
+.folio-collection[inert] .folio-print-meta { visibility: hidden; }
 
 .folio-print-grid {
   display: grid;
@@ -270,7 +292,7 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
 .folio-result-print:focus-visible .folio-print-meta { color: var(--folio-accent); }
 
 .folio-photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.folio-photo-grid .folio-print-face { aspect-ratio: 1.12; }
+.folio-photo-grid .folio-print-face { aspect-ratio: 1.12; pointer-events: none; }
 .folio-photo-grid img {
   display: block;
   width: 100%;
@@ -281,12 +303,14 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
 }
 
 .folio-photo-grid .folio-print-meta { font-size: .85rem; font-weight: 700; }
+.folio-photo-grid .folio-print:is(:hover, :focus-visible) .folio-print-meta { color: var(--folio-accent); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .folio-print-face, .folio-photo-stack img { transition: transform 200ms cubic-bezier(.16, 1, .3, 1); }
-  .folio-photo-grid .folio-print:hover .folio-print-face,
-  .folio-photo-grid .folio-print:focus-visible .folio-print-face {
-    transform: translateY(-3px) rotate(0);
+  .folio-photo-grid .folio-print-face { transition-duration: 170ms; }
+  .folio-photo-grid .folio-print:hover .folio-print-face {
+    transform: translateY(-4px) rotate(0) scale(1.025);
+    transition-duration: 235ms;
   }
 
   .folio-result-print:hover { z-index: 1; }
@@ -309,6 +333,14 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .folio-collections[data-crossfade] .folio-tabs button::after {
+    transition: transform 190ms cubic-bezier(.23, 1, .32, 1);
+  }
+  .folio-collections[data-crossfade] .folio-collection {
+    transition: opacity 205ms cubic-bezier(.23, 1, .32, 1), transform 230ms cubic-bezier(.23, 1, .32, 1);
+  }
+  .folio-collections[data-crossfade] .folio-collection[inert] { transition-duration: 145ms, 165ms; }
+
   .folio-collection[data-deal] .folio-print-face {
     animation: lay-out-print 235ms cubic-bezier(.16, 1, .3, 1) var(--print-delay, 0ms) backwards;
   }

@@ -645,7 +645,7 @@ a { color: inherit; text-underline-offset: .25em; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
 </style>
-<link rel="stylesheet" href="portfolio-home.css?v=4">
+<link rel="stylesheet" href="portfolio-home.css?v=5">
 <link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
 <link rel="stylesheet" href="editorial.css?v=9" media="not all" data-case-style>
 <link rel="stylesheet" href="interaction.css?v=7" media="not all" data-case-style>
@@ -682,7 +682,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 .case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
 </style>
 <script src="interaction.js?v=8" defer></script>
-<script src="portfolio-home.js?v=3" defer></script>
+<script src="portfolio-home.js?v=5" defer></script>
 <script src="case-reader.js?v=3" defer></script>
 </head>
 <body>
@@ -722,29 +722,31 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
         <button id="folio-projects-tab" type="button" role="tab" aria-selected="true" aria-controls="folio-projects">Projects</button>
         <button id="folio-photos-tab" type="button" role="tab" aria-selected="false" aria-controls="folio-photos" tabindex="-1">Photography</button>
       </div>
-      <div id="folio-projects" class="folio-collection" role="tabpanel" aria-labelledby="folio-projects-tab" data-deal>
-        <div class="folio-print-grid" id="folio-project-grid"></div>
-        <noscript><nav class="fallback" aria-label="Project case studies"><a href="retail-operating-risk.html">U.S. Retail Operating Risk Early Warning</a><a href="chicago-procurement-reconciliation.html">Chicago Procurement Payment Reconciliation</a><a href="campus-comps.html">Campus Comps</a><a href="starbucks.html">Starbucks Rewards spending</a><a href="airbnb.html">Airbnb listing economics</a><a href="chicago-trips.html">Chicago rideshare trip volume</a><a href="chicago-vehicles.html">Chicago rideshare vehicles</a><a href="fortune.html">Fortune 1000 profitability</a><a href="workforce.html">Workforce benefits warehouse</a><a href="photography.html">Photography</a></nav></noscript>
-      </div>
-      <div id="folio-photos" class="folio-collection" role="tabpanel" aria-labelledby="folio-photos-tab" hidden>
-        <nav class="folio-print-grid folio-photo-grid" aria-label="Photography categories">
-          <a class="folio-print" data-read href="photography.html#portraits" style="--print-delay: 0ms">
-            <span class="folio-print-face"><img src="assets/photography/portraits/larry-sculpture-study.jpg" alt="" width="1440" height="1920" style="--crop-y: 43%" loading="lazy" decoding="async"></span>
-            <span class="folio-print-meta">Portraits</span>
-          </a>
-          <a class="folio-print" data-read href="photography.html#landscapes" style="--print-delay: 18ms">
-            <span class="folio-print-face"><img src="assets/photography/breaking-wave.jpg" alt="" width="1200" height="1800" style="--crop-y: 35%" loading="lazy" decoding="async"></span>
-            <span class="folio-print-meta">Landscapes</span>
-          </a>
-          <a class="folio-print" data-read href="photography.html#architecture" style="--print-delay: 36ms">
-            <span class="folio-print-face"><img src="assets/photography/between-the-towers.jpg" alt="" width="853" height="1280" style="--crop-y: 65%" loading="lazy" decoding="async"></span>
-            <span class="folio-print-meta">Architecture</span>
-          </a>
-          <a class="folio-print" data-read href="photography.html#wildlife" style="--print-delay: 54ms">
-            <span class="folio-print-face"><img src="assets/photography/gull-on-the-seawall.jpg" alt="" width="1200" height="1800" style="--crop-y: 67%" loading="lazy" decoding="async"></span>
-            <span class="folio-print-meta">Wildlife</span>
-          </a>
-        </nav>
+      <div class="folio-panels">
+        <div id="folio-projects" class="folio-collection" role="tabpanel" aria-labelledby="folio-projects-tab" data-deal>
+          <div class="folio-print-grid" id="folio-project-grid"></div>
+          <noscript><nav class="fallback" aria-label="Project case studies"><a href="retail-operating-risk.html">U.S. Retail Operating Risk Early Warning</a><a href="chicago-procurement-reconciliation.html">Chicago Procurement Payment Reconciliation</a><a href="campus-comps.html">Campus Comps</a><a href="starbucks.html">Starbucks Rewards spending</a><a href="airbnb.html">Airbnb listing economics</a><a href="chicago-trips.html">Chicago rideshare trip volume</a><a href="chicago-vehicles.html">Chicago rideshare vehicles</a><a href="fortune.html">Fortune 1000 profitability</a><a href="workforce.html">Workforce benefits warehouse</a><a href="photography.html">Photography</a></nav></noscript>
+        </div>
+        <div id="folio-photos" class="folio-collection" role="tabpanel" aria-labelledby="folio-photos-tab" aria-hidden="true" inert hidden>
+          <nav class="folio-print-grid folio-photo-grid" aria-label="Photography categories">
+            <a class="folio-print" data-read href="photography.html#portraits">
+              <span class="folio-print-face"><img src="assets/photography/covers/portraits.jpg" alt="" width="607" height="810" style="--crop-y: 43%" fetchpriority="low" decoding="async"></span>
+              <span class="folio-print-meta">Portraits</span>
+            </a>
+            <a class="folio-print" data-read href="photography.html#landscapes">
+              <span class="folio-print-face"><img src="assets/photography/covers/landscapes.jpg" alt="" width="540" height="810" style="--crop-y: 35%" fetchpriority="low" decoding="async"></span>
+              <span class="folio-print-meta">Landscapes</span>
+            </a>
+            <a class="folio-print" data-read href="photography.html#architecture">
+              <span class="folio-print-face"><img src="assets/photography/covers/architecture.jpg" alt="" width="539" height="810" style="--crop-y: 65%" fetchpriority="low" decoding="async"></span>
+              <span class="folio-print-meta">Architecture</span>
+            </a>
+            <a class="folio-print" data-read href="photography.html#wildlife">
+              <span class="folio-print-face"><img src="assets/photography/covers/wildlife.jpg" alt="" width="540" height="810" style="--crop-y: 67%" fetchpriority="low" decoding="async"></span>
+              <span class="folio-print-meta">Wildlife</span>
+            </a>
+          </nav>
+        </div>
       </div>
     </section>
   </div>
