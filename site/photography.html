@@ -6,7 +6,7 @@
 <meta name="description" content="Portraits, city streets, desert trails, and coastal photography by Zhehao Qian.">
 <title>Photography | Zhehao Qian</title>
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="photography.css?v=3">
+<link rel="stylesheet" href="photography.css?v=4">
 <script src="interaction.js?v=8" defer></script>
 </head>
 <body>
@@ -18,29 +18,18 @@
 <main id="main">
   <article class="photography" data-photo-gallery>
     <div class="photo-intro">
-      <div class="photo-intro-copy">
-        <h1>Photography</h1>
-        <p>Portraits, city streets, desert trails, and the coast in changing light.</p>
-        <p class="photo-credit">Photographs by Zhehao Qian</p>
-        <a class="subtle-link photo-portraits-link" href="#portraits">View portraits</a>
-      </div>
-
-      <figure class="photo-tile">
-        <a class="photo-frame" href="assets/photography/into-the-fog.jpg" aria-label="Enlarge Into the Fog">
-          <img src="assets/photography/into-the-fog.jpg" alt="A glass tower disappears into fog, with sunlight catching its upper edge." width="853" height="1280" fetchpriority="high">
-        </a>
-        <figcaption>Into the Fog</figcaption>
-      </figure>
-
-      <figure class="photo-tile">
-        <a class="photo-frame" href="assets/photography/palms-at-dusk.jpg" aria-label="Enlarge Palms at Dusk">
-          <img src="assets/photography/palms-at-dusk.jpg" alt="Tall palms in silhouette rise above an orange horizon at the ocean." width="1200" height="1800">
-        </a>
-        <figcaption>Palms at Dusk</figcaption>
-      </figure>
+      <h1>Photography</h1>
+      <p>Portraits, city streets, desert trails, and the coast in changing light.</p>
+      <p class="photo-credit">Photographs by Zhehao Qian</p>
+      <nav class="photo-category-nav" aria-label="Photography categories">
+        <a class="subtle-link" href="#portraits">Portraits</a>
+        <a class="subtle-link" href="#landscapes">Landscapes</a>
+        <a class="subtle-link" href="#architecture">Architecture</a>
+        <a class="subtle-link" href="#wildlife">Wildlife</a>
+      </nav>
     </div>
 
-    <section class="photo-portraits" aria-labelledby="portraits">
+    <section class="photo-category" aria-labelledby="portraits">
       <h2 id="portraits">Portraits</h2>
 
       <section class="portrait-series" aria-labelledby="portraits-larry">
@@ -194,63 +183,83 @@
       </section>
     </section>
 
-    <div class="photo-grid">
-      <figure class="photo-tile" id="cross-braced-tower">
-        <a class="photo-frame" href="assets/photography/cross-braced-tower.jpg" aria-label="Enlarge Cross-Braced Tower">
-          <img src="assets/photography/cross-braced-tower.jpg" alt="Dark steel cross-braces converge toward the top of a tower against a pale sky." width="853" height="1280" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Cross-Braced Tower</figcaption>
-      </figure>
+    <section class="photo-category" aria-labelledby="landscapes">
+      <h2 id="landscapes">Landscapes</h2>
+      <div class="photo-grid">
+        <figure class="photo-tile" id="breaking-wave">
+          <a class="photo-frame" href="assets/photography/breaking-wave.jpg" aria-label="Enlarge Breaking Wave">
+            <img src="assets/photography/breaking-wave.jpg" alt="A green wave crests above layered bands of white foam and blue water." width="1200" height="1800" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Breaking Wave</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <a class="photo-frame" href="assets/photography/palms-at-dusk.jpg" aria-label="Enlarge Palms at Dusk">
+            <img src="assets/photography/palms-at-dusk.jpg" alt="Tall palms in silhouette rise above an orange horizon at the ocean." width="1200" height="1800" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Palms at Dusk</figcaption>
+        </figure>
+        <figure class="photo-tile" id="under-the-pier">
+          <a class="photo-frame" href="assets/photography/under-the-pier.jpg" aria-label="Enlarge Under the Pier">
+            <img src="assets/photography/under-the-pier.jpg" alt="White surf breaks against the pilings of a pier beneath a clear blue sky." width="1200" height="1800" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Under the Pier</figcaption>
+        </figure>
+        <figure class="photo-tile" id="desert-walk">
+          <a class="photo-frame" href="assets/photography/desert-walk.jpg" aria-label="Enlarge Desert Walk">
+            <img src="assets/photography/desert-walk.jpg" alt="A walker and a dog head toward rounded boulders on a desert trail." width="853" height="1280" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Desert Walk</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <figure class="photo-tile" id="between-the-towers">
-        <a class="photo-frame" href="assets/photography/between-the-towers.jpg" aria-label="Enlarge Between the Towers">
-          <img src="assets/photography/between-the-towers.jpg" alt="A skybridge spans a narrow downtown street framed by shadowed towers." width="853" height="1280" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Between the Towers</figcaption>
-      </figure>
+    <section class="photo-category" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div class="photo-grid photo-grid--three">
+        <figure class="photo-tile" id="between-the-towers">
+          <a class="photo-frame" href="assets/photography/between-the-towers.jpg" aria-label="Enlarge Between the Towers">
+            <img src="assets/photography/between-the-towers.jpg" alt="A skybridge spans a narrow downtown street framed by shadowed towers." width="853" height="1280" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Between the Towers</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <a class="photo-frame" href="assets/photography/into-the-fog.jpg" aria-label="Enlarge Into the Fog">
+            <img src="assets/photography/into-the-fog.jpg" alt="A glass tower disappears into fog, with sunlight catching its upper edge." width="853" height="1280" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Into the Fog</figcaption>
+        </figure>
+        <figure class="photo-tile" id="cross-braced-tower">
+          <a class="photo-frame" href="assets/photography/cross-braced-tower.jpg" aria-label="Enlarge Cross-Braced Tower">
+            <img src="assets/photography/cross-braced-tower.jpg" alt="Dark steel cross-braces converge toward the top of a tower against a pale sky." width="853" height="1280" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Cross-Braced Tower</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <figure class="photo-tile" id="desert-walk">
-        <a class="photo-frame" href="assets/photography/desert-walk.jpg" aria-label="Enlarge Desert Walk">
-          <img src="assets/photography/desert-walk.jpg" alt="A walker and a dog head toward rounded boulders on a desert trail." width="853" height="1280" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Desert Walk</figcaption>
-      </figure>
-
-      <figure class="photo-tile" id="under-the-pier">
-        <a class="photo-frame" href="assets/photography/under-the-pier.jpg" aria-label="Enlarge Under the Pier">
-          <img src="assets/photography/under-the-pier.jpg" alt="White surf breaks against the pilings of a pier beneath a clear blue sky." width="1200" height="1800" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Under the Pier</figcaption>
-      </figure>
-
-      <figure class="photo-tile" id="breaking-wave">
-        <a class="photo-frame" href="assets/photography/breaking-wave.jpg" aria-label="Enlarge Breaking Wave">
-          <img src="assets/photography/breaking-wave.jpg" alt="A green wave crests above layered bands of white foam and blue water." width="1200" height="1800" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Breaking Wave</figcaption>
-      </figure>
-
-      <figure class="photo-tile" id="above-the-tide">
-        <a class="photo-frame" href="assets/photography/above-the-tide.jpg" aria-label="Enlarge Above the Tide">
-          <img src="assets/photography/above-the-tide.jpg" alt="A pelican stands on sunlit rock beside deep blue tide pools." width="1200" height="1800" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Above the Tide</figcaption>
-      </figure>
-
-      <figure class="photo-tile">
-        <a class="photo-frame" href="assets/photography/gull-on-the-seawall.jpg" aria-label="Enlarge Gull on the Seawall">
-          <img src="assets/photography/gull-on-the-seawall.jpg" alt="A brown gull perches on a seawall with ocean surf in the background." width="1200" height="1800" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Gull on the Seawall</figcaption>
-      </figure>
-
-      <figure class="photo-tile">
-        <a class="photo-frame" href="assets/photography/pelicans-at-rest.jpg" aria-label="Enlarge Pelicans at Rest">
-          <img src="assets/photography/pelicans-at-rest.jpg" alt="A group of pelicans rests on a grassy cliff above the water." width="1200" height="1800" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Pelicans at Rest</figcaption>
-      </figure>
-    </div>
+    <section class="photo-category" aria-labelledby="wildlife">
+      <h2 id="wildlife">Wildlife</h2>
+      <div class="photo-grid photo-grid--three">
+        <figure class="photo-tile">
+          <a class="photo-frame" href="assets/photography/gull-on-the-seawall.jpg" aria-label="Enlarge Gull on the Seawall">
+            <img src="assets/photography/gull-on-the-seawall.jpg" alt="A brown gull perches on a seawall with ocean surf in the background." width="1200" height="1800" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Gull on the Seawall</figcaption>
+        </figure>
+        <figure class="photo-tile" id="above-the-tide">
+          <a class="photo-frame" href="assets/photography/above-the-tide.jpg" aria-label="Enlarge Above the Tide">
+            <img src="assets/photography/above-the-tide.jpg" alt="A pelican stands on sunlit rock beside deep blue tide pools." width="1200" height="1800" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Above the Tide</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <a class="photo-frame" href="assets/photography/pelicans-at-rest.jpg" aria-label="Enlarge Pelicans at Rest">
+            <img src="assets/photography/pelicans-at-rest.jpg" alt="A group of pelicans rests on a grassy cliff above the water." width="1200" height="1800" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Pelicans at Rest</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <dialog class="photo-viewer" aria-labelledby="photo-view-title">
       <div class="photo-viewer-inner">

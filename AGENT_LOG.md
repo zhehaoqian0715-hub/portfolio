@@ -92,3 +92,8 @@
 
 - Added five supplied photographs to the Larry series. Placed Desert Light, Between the Trees, and Desert Clearing together in the gallery and in the viewer sequence. Kept the original framing for the five new images and stripped embedded metadata from their web copies.
 - Verified all five viewer entries, focus return, and the desktop and mobile layouts. The gallery now contains 11 Larry portraits.
+
+## 2026-12-07 · Photography category entrances
+
+- Replaced the individual photo and subject links in the homepage Photography tab with four category covers. Grouped the 31 photographs under Portraits, Landscapes, Architecture, and Wildlife. Kept the individual photo anchors and the Larry and Joya groups inside the album.
+- Verified that each cover opens the matching gallery section and that returning to the homepage restores focus to the selected cover. Checked photo enlargement, gallery navigation, and the two-column layout at mobile widths.
