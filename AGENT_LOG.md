@@ -121,3 +121,7 @@
 - Added one case-backed finding to each of the nine homepage projects. The chart and title stay fully readable above the finding, which reveals from the right on hover or keyboard focus. The text is visible on devices without hover.
 - Checked all nine original cover files and finding descriptions. At 1280, 390, and 320 CSS pixels every finding fits and sits below the image. Verified the Chicago case opens and restores focus, and the Photography tab still lists four categories.
 - The motion reviewer returned “ship” for the sampled Chicago Payments and Retail Risk interactions at 1000 × 760. Entry uses a 40 ms dwell and 260 ms wipe, and exit uses 165 ms. Reduced-motion reveals and retracts the note immediately.
+
+## 2026-12-08 · Uniform project covers
+
+- Removed the featured layout for Retail Risk and verified a uniform project grid on desktop and mobile. All nine cards still have their own result graphic and a keyboard-accessible finding.

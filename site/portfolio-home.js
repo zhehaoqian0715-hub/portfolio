@@ -14,12 +14,10 @@
   }
 
   function makePrint(project, index) {
-    const featured = index === 0;
     const slug = project.caseFile.replace(/\.html$/, '');
     const link = document.createElement('a');
     link.href = project.caseFile;
     link.className = 'folio-print folio-result-print';
-    link.classList.toggle('folio-result-print--featured', featured);
     link.dataset.read = '';
     link.setAttribute('aria-label', project.title);
     link.style.setProperty('--print-delay', Math.min(index, 5) * 18 + 'ms');
@@ -34,12 +32,11 @@
     image.height = 620;
     image.decoding = 'async';
     image.loading = index < 3 ? 'eager' : 'lazy';
-    if (featured) image.fetchPriority = 'high';
     face.append(image);
 
     const caption = document.createElement('span');
     caption.className = 'folio-print-meta';
-    caption.textContent = featured ? project.title : project.short;
+    caption.textContent = project.short;
 
     const finding = document.createElement('span');
     finding.className = 'folio-result-finding';
