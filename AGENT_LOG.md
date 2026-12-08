@@ -103,3 +103,9 @@
 - Compared the two collection layers on the [Life page](https://www.yanbowang.space/#life). Reworked the homepage switch so the outgoing prints recede while the new collection arrives in the same place. Added an underline handoff and a shorter return on photography hover.
 - Reduced the four entry images from about 1.82 MB to 0.45 MB. The gallery links continue to open the full photographs.
 - The Impeccable review returned “ship” for the captured 230 ms collection changes and the hover motion at 1000 × 760. Reduced motion switched immediately. Checked keyboard navigation and interrupted cleanup. A tap at a scroll offset of 159 px in the 390 × 844 browser viewport held the tab position. Returning from Wildlife restored that offset and focus.
+
+## 2026-12-08 · Gallery navigation and preview recovery
+
+- Restarted the local preview on port 8733 as a background process. The preview server revalidates page and code files, and the reader rechecks a case on first open before keeping it in memory for subsequent visits in that tab.
+- Kept the four photography categories visible while scrolling and marked the current category. Created 29 smaller copies for the gallery grid, bringing the 31 displayed image files from 10.20 MB to 4.45 MB. Opening a photo still uses its existing full-size file.
+- Checked the four categories on desktop and verified the one-row category bar at 320 and 390 CSS pixels. Opened and closed an original in the viewer, checked focus on return from Wildlife, and opened the Retail Risk case from the homepage.

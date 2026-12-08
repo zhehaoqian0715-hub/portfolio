@@ -3,6 +3,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 
 .photography {
   --photo-gap: clamp(1rem, 2.45vw, 2.15rem);
+  --photo-navigation-height: 2.75rem;
   max-width: 1120px;
   margin-inline: auto;
   padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
@@ -16,16 +17,41 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 
 .photo-intro p { margin: .85rem 0; max-width: 52ch; font-size: 1.08rem; color: var(--muted); }
 .photo-intro .photo-credit { font-size: .88rem; font-weight: 650; }
-.photo-category-nav { display: flex; flex-wrap: wrap; column-gap: clamp(.7rem, 2vw, 1.5rem); }
-.photo-category-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .88rem; }
-
-.photo-category {
-  margin-top: clamp(1.8rem, 4vw, 3.5rem);
-  padding-top: clamp(1.5rem, 3.2vw, 2.6rem);
-  border-top: 1px solid #dcdad5;
+.photo-category-nav {
+  position: sticky;
+  inset-block-start: calc(var(--nav-height) + 1px);
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(.55rem, 2vw, 1.5rem);
+  margin-block-start: 1.1rem;
+  border-block-end: 1px solid #dcdad5;
+  background: var(--paper);
 }
 
-.photo-category :is(h2, h3) { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.photo-category-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--photo-navigation-height);
+  color: var(--muted);
+  font-size: .88rem;
+  background-position: left bottom;
+}
+
+.photo-category-nav a:is(:hover, :focus-visible, [aria-current="location"]) {
+  color: #803d35;
+  background-size: 100% 2px;
+}
+
+.photo-category { margin-block-start: clamp(2.25rem, 5.5vw, 5rem); }
+.photo-category + .photo-category {
+  border-block-start: 1px solid #dcdad5;
+  padding-block-start: clamp(1.6rem, 3.5vw, 3rem);
+}
+
+.photo-category :is(h2, h3, .photo-frame) {
+  scroll-margin-block-start: calc(var(--nav-height) + var(--photo-navigation-height) + 1rem + 2px);
+}
 .photo-category h2 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.04em; }
 .portrait-series { margin-top: clamp(1.25rem, 3.2vw, 2.6rem); }
 .portrait-series + .portrait-series { margin-top: clamp(2rem, 4.8vw, 3.75rem); }
@@ -116,6 +142,11 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-view-image { height: min(70dvh, 42rem); }
+}
+
+@media (max-width: 360px) {
+  .photo-category-nav { column-gap: .5rem; }
+  .photo-category-nav a { font-size: .8rem; }
 }
 
 @media (max-height: 540px) {

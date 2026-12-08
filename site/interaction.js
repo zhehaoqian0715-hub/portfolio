@@ -197,9 +197,48 @@ function bindPhotoViewer(viewer) {
   };
 }
 
+function bindPhotoCategoryNavigation(nav) {
+  const gallery = nav.closest('[data-photo-gallery]');
+  const links = Array.from(nav.querySelectorAll('a'));
+  const headings = links.map(link => {
+    const id = link.hash.slice(1).split('/').pop();
+    return gallery.querySelector('#' + CSS.escape(id));
+  });
+  let activeLink;
+  let frame = 0;
+
+  function updateCategory() {
+    frame = 0;
+    const categoryLine = nav.getBoundingClientRect().bottom + 22;
+    const atEnd = window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const index = atEnd ? links.length - 1 :
+      headings.findLastIndex(heading => heading && heading.getBoundingClientRect().top <= categoryLine);
+    const link = links[index];
+    if (link === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    activeLink = link;
+    activeLink?.setAttribute('aria-current', 'location');
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateCategory);
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  scheduleUpdate();
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('scroll', scheduleUpdate);
+    window.removeEventListener('resize', scheduleUpdate);
+  };
+}
+
 function initCaseInteractions(root = document) {
   const timelines = Array.from(root.querySelectorAll('[data-review-timeline]'), bindReviewTimeline);
   const photoViewers = Array.from(root.querySelectorAll('.photo-viewer'), bindPhotoViewer);
+  const photoNavigations = Array.from(root.querySelectorAll('.photo-category-nav'), bindPhotoCategoryNavigation);
   root.querySelectorAll('[data-periods]').forEach(bindPeriodTabs);
   root.querySelectorAll('[data-city-preview]').forEach(bindCityPreview);
 
@@ -218,6 +257,7 @@ function initCaseInteractions(root = document) {
   return () => {
     timelines.forEach(stop => stop());
     photoViewers.forEach(close => close?.());
+    photoNavigations.forEach(dispose => dispose());
     observer?.disconnect();
   };
 }

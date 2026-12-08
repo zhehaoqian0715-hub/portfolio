@@ -14,6 +14,7 @@
   const supportsReader = location.protocol !== 'file:';
   const caseFiles = new Map(projects.map(project => [project.caseFile.slice(0, -5), project]));
   caseFiles.set('photography', { title: 'Photography', caseFile: 'photography.html' });
+  const caseMarkup = new Map();
 
   let previousHash = '#work';
   let activeSlug;
@@ -86,10 +87,15 @@
     const { signal } = request;
 
     try {
-      const response = await fetch(project.caseFile, { signal });
-      if (!response.ok) throw new Error('Case study unavailable');
-      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-      if (signal.aborted) return;
+      let markup = caseMarkup.get(slug);
+      if (markup === undefined) {
+        const response = await fetch(project.caseFile, { signal, cache: 'no-cache' });
+        if (!response.ok) throw new Error('Case study unavailable');
+        markup = await response.text();
+        if (signal.aborted) return;
+      }
+
+      const page = new DOMParser().parseFromString(markup, 'text/html');
       const source = page.querySelector('main > article');
       if (!source?.querySelector('h1')) throw new Error('Case study content missing');
 
@@ -100,11 +106,14 @@
       content.replaceChildren(source);
       disposeInteractions = initCaseInteractions(source);
       article = source;
+      caseMarkup.set(slug, markup);
       focusSection(location.hash.split('/')[2]);
     } catch {
       if (signal.aborted) return;
+      caseMarkup.delete(slug);
+      const section = location.hash.split('/')[2];
       const fallback = document.createElement('a');
-      fallback.href = project.caseFile;
+      fallback.href = project.caseFile + (section ? '#' + section : '');
       fallback.textContent = 'Open page';
       content.replaceChildren(status);
       status.replaceChildren('This page could not load here.', fallback);
