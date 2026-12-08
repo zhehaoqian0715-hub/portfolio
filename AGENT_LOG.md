@@ -115,3 +115,9 @@
 - Studied [Type Darkroom](https://www.siteinspire.com/website/13669-type-darkroom) for typographic scale, [Gaspard Courrier](https://onepagelove.com/gaspard-courrier) for section-specific artwork, and [Anne Valeur](https://fontsinuse.com/uses/81634/anne-valeur-portfolio-website) for coordinated type and photography.
 - Promoted the site owner's name and the existing retail-risk project cover on the homepage. The photography entry uses Into the Fog and Breaking Wave with a shared image reveal and a single caption switch. Work in the navigation now jumps to Selected work.
 - Inspected desktop, tablet, and mobile renders and verified the case, photography, and Project Wall navigation. The motion reviewer returned “ship” after checking the captured photo reveal and return, with no caption ghosting and an immediate reduced-motion response.
+
+## 2026-12-08 · Findings on project cards
+
+- Added one case-backed finding to each of the nine homepage projects. The chart and title stay fully readable above the finding, which reveals from the right on hover or keyboard focus. The text is visible on devices without hover.
+- Checked all nine original cover files and finding descriptions. At 1280, 390, and 320 CSS pixels every finding fits and sits below the image. Verified the Chicago case opens and restores focus, and the Photography tab still lists four categories.
+- The motion reviewer returned “ship” for the sampled Chicago Payments and Retail Risk interactions at 1000 × 760. Entry uses a 40 ms dwell and 260 ms wipe, and exit uses 165 ms. Reduced-motion reveals and retracts the note immediately.

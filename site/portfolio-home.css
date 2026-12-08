@@ -247,7 +247,7 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
   pointer-events: none;
   transform: translateY(7px) scale(.985);
 }
-.folio-collection[inert] .folio-print-meta { visibility: hidden; }
+.folio-collection[inert] :is(.folio-print-meta, .folio-result-finding) { visibility: hidden; }
 
 .folio-print-grid {
   display: grid;
@@ -280,7 +280,8 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
   transform: rotate(var(--print-angle));
 }
 
-.folio-result-print { position: relative; }
+.folio-print-grid.folio-project-grid { row-gap: clamp(.75rem, 1.3vw, 1.12rem); }
+.folio-result-print { position: relative; align-self: start; }
 .folio-result-print .folio-print-face {
   position: relative;
   aspect-ratio: 48 / 31;
@@ -306,6 +307,36 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
   color: var(--folio-muted);
   font-size: .77rem;
   line-height: 1.38;
+}
+
+.folio-result-details {
+  display: grid;
+  gap: .36rem;
+  min-width: 0;
+}
+
+.folio-result-finding {
+  padding: .42rem .6rem;
+  background: #e9d4cb;
+  color: #261917;
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.folio-result-print--featured .folio-result-finding { font-size: .88rem; }
+
+@media (hover: hover) {
+  .folio-result-finding { clip-path: inset(0 0 0 100%); }
+  .folio-result-print:is(:hover, :focus-visible) .folio-result-finding { clip-path: inset(0); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .folio-result-finding { transition: clip-path 165ms cubic-bezier(.22, 1, .36, 1); }
+  .folio-result-print:is(:hover, :focus-visible) .folio-result-finding { transition-duration: 260ms; }
+  .folio-result-print:hover .folio-result-finding { transition-delay: 40ms; }
 }
 
 .folio-result-print .folio-print-meta {
@@ -364,7 +395,7 @@ html:not([data-wall]):not([data-case]) { background: #faf9f6; }
     transition: opacity 160ms var(--ease);
   }
   .folio-result-print:hover .folio-print-face {
-    transform: translateY(-5px) rotate(0) scale(1.045);
+    transform: translateY(-3px) rotate(0) scale(1.02);
     transition-duration: 220ms;
   }
   .folio-result-print:hover .folio-print-face::after { opacity: 1; }

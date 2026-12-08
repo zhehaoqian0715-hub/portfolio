@@ -645,7 +645,7 @@ a { color: inherit; text-underline-offset: .25em; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
 </style>
-<link rel="stylesheet" href="portfolio-home.css?v=7">
+<link rel="stylesheet" href="portfolio-home.css?v=8">
 <link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
 <link rel="stylesheet" href="editorial.css?v=9" media="not all" data-case-style>
 <link rel="stylesheet" href="interaction.css?v=7" media="not all" data-case-style>
@@ -682,7 +682,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 .case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
 </style>
 <script src="interaction.js?v=10" defer></script>
-<script src="portfolio-home.js?v=6" defer></script>
+<script src="portfolio-home.js?v=7" defer></script>
 <script src="case-reader.js?v=5" defer></script>
 </head>
 <body>
@@ -828,6 +828,7 @@ const projects = [
     "coverDomain": "SEC filings",
     "caseFile": "retail-operating-risk.html",
     "coverDescription": "Target review timeline. March 6 two-stage review and March 13 formal-only review, a seven-day lead.",
+    "finding": "Target entered the review queue 7 days earlier in the 2026 holdout.",
     "description": "A two-stage review policy tested in a historical backtest and a frozen 2026 validation.",
     "metrics": [
       [
@@ -854,6 +855,7 @@ const projects = [
     "coverDomain": "Payment controls",
     "caseFile": "chicago-procurement-reconciliation.html",
     "coverDescription": "Chicago payment reconciliation. The contract-number join produced 422,960 rows and the reconciled ledger retained 116,130 source lines.",
+    "finding": "Joining on contract number inflated the test total by $23.22B.",
     "description": "Matched payments to contract versions approved before the check date and routed uncertain records to review.",
     "metrics": [
       [
@@ -880,6 +882,7 @@ const projects = [
     "coverDomain": "Housing markets",
     "caseFile": "campus-comps.html",
     "coverDescription": "Map of 18 college-town markets based on the median coordinates of their sales. The filtered study includes 35,371 sales.",
+    "finding": "Median sale price was $889k in Davis and $240k in Champaign.",
     "description": "An interactive comparison of recorded home sales across 18 college-town markets.",
     "metrics": [
       [
@@ -906,6 +909,7 @@ const projects = [
     "coverDomain": "Customer analytics",
     "caseFile": "starbucks.html",
     "coverDescription": "Mean Starbucks Rewards spend by income. It rises from $6.20 in the lowest band to $30.90 in the highest.",
+    "finding": "Median spend was $4.30 in the lowest income band and $26.57 in the highest.",
     "description": "Compared mean purchase size across income bands using matched customer profiles.",
     "metrics": [
       [
@@ -934,6 +938,7 @@ const projects = [
     "coverDomain": "Pricing analytics",
     "caseFile": "airbnb.html",
     "coverDescription": "Airbnb listing mix. Of 381 listings, 191 are entire homes, 189 are private rooms, and one is a shared room.",
+    "finding": "Asking prices averaged $186 for entire homes and $79 for private rooms.",
     "description": "Grouped listings by room type in SQLite to compare supply and asking prices.",
     "metrics": [
       [
@@ -960,6 +965,7 @@ const projects = [
     "coverDomain": "Mobility analytics",
     "caseFile": "chicago-trips.html",
     "coverDescription": "Monthly Chicago rideshare trip counts in 2019 and 2020. The 2020 series drops sharply in March and April.",
+    "finding": "The 2020 sample had 56.35% fewer trips than 2019.",
     "description": "Aggregated a two-year rideshare sample to compare trip volume in 2019 and 2020.",
     "metrics": [
       [
@@ -985,6 +991,7 @@ const projects = [
     "coverDomain": "Vehicle records",
     "caseFile": "chicago-vehicles.html",
     "coverDescription": "Ranked lollipop chart of the five most common vehicle makes. Toyota leads with 702,188 records.",
+    "finding": "Toyota averaged 269 trips per record, the most among the five makes.",
     "description": "Separated vehicle record counts from mean trips per record across manufacturers.",
     "metrics": [
       [
@@ -1013,6 +1020,7 @@ const projects = [
     "coverDomain": "Profit ranking",
     "caseFile": "fortune.html",
     "coverDescription": "Profit versus revenue for the five most profitable Fortune 1000 companies in the study. Berkshire Hathaway leads on profit.",
+    "finding": "Berkshire earned $26.16B more profit than Apple on lower revenue.",
     "description": "Ranked absolute profit in Tableau and paired it with revenue for context.",
     "metrics": [
       [
@@ -1041,6 +1049,7 @@ const projects = [
     "coverDomain": "Data engineering",
     "caseFile": "workforce.html",
     "coverDescription": "Benefits warehouse model with 111 occupation categories and 10 employer regions linked to a supplemental benefits fact with 427 rows.",
+    "finding": "Paid leave was the most common benefit at 88.9% of surveyed workers.",
     "description": "Built an auditable fact table and dimensions for reporting on benefits coverage.",
     "metrics": [
       [

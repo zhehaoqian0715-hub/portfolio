@@ -15,6 +15,7 @@
 
   function makePrint(project, index) {
     const featured = index === 0;
+    const slug = project.caseFile.replace(/\.html$/, '');
     const link = document.createElement('a');
     link.href = project.caseFile;
     link.className = 'folio-print folio-result-print';
@@ -27,7 +28,7 @@
     face.className = 'folio-print-face';
     const image = document.createElement('img');
     image.className = 'folio-result-cover';
-    image.src = 'assets/project-covers/' + project.caseFile.replace(/\.html$/, '.webp');
+    image.src = 'assets/project-covers/' + slug + '.webp';
     image.alt = project.coverDescription;
     image.width = 960;
     image.height = 620;
@@ -39,7 +40,17 @@
     const caption = document.createElement('span');
     caption.className = 'folio-print-meta';
     caption.textContent = featured ? project.title : project.short;
-    link.append(face, caption);
+
+    const finding = document.createElement('span');
+    finding.className = 'folio-result-finding';
+    finding.id = 'folio-finding-' + slug;
+    finding.textContent = project.finding;
+    link.setAttribute('aria-describedby', finding.id);
+
+    const details = document.createElement('span');
+    details.className = 'folio-result-details';
+    details.append(caption, finding);
+    link.append(face, details);
     return link;
   }
 
