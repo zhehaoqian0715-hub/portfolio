@@ -87,3 +87,8 @@
 
 - Added Sculpture Study and After Dark as a full-frame pair to Larry's series. Exported the supplied JPEGs without embedded metadata and confirmed that the decoded pixels match the originals.
 - Tested the homepage link, the two images in the viewer, focus return, and the layout at desktop and mobile widths.
+
+## 2026-12-07 · Larry desert sequence
+
+- Added five supplied photographs to the Larry series. Placed Desert Light, Between the Trees, and Desert Clearing together in the gallery and in the viewer sequence. Kept the original framing for the five new images and stripped embedded metadata from their web copies.
+- Verified all five viewer entries, focus return, and the desktop and mobile layouts. The gallery now contains 11 Larry portraits.
