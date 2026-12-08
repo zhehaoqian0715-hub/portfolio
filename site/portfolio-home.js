@@ -51,7 +51,10 @@
     return link;
   }
 
-  grid.append(...projects.map(makePrint));
+  const orderedProjects = [...projects].sort((first, second) =>
+    (first.homeOrder ?? Number.MAX_SAFE_INTEGER) - (second.homeOrder ?? Number.MAX_SAFE_INTEGER)
+  );
+  grid.append(...orderedProjects.map(makePrint));
 
   bindTabs(tabs, (index, animate) => {
     if (index === active) return;

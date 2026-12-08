@@ -125,3 +125,8 @@
 ## 2026-12-08 · Uniform project covers
 
 - Removed the featured layout for Retail Risk and verified a uniform project grid on desktop and mobile. All nine cards still have their own result graphic and a keyboard-accessible finding.
+
+## 2026-12-08 · Homepage project order
+
+- Put Chicago Payments and Campus Comps first, followed by Benefits Warehouse and Retail Risk. Ordered the other homepage cards by the depth of the demonstrated work and its relevance to financial and business analytics.
+- Verified the nine-card order and the first two case links in the browser. The no-script links follow the same homepage order.
