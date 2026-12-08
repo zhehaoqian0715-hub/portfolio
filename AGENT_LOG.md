@@ -109,3 +109,9 @@
 - Restarted the local preview on port 8733 as a background process. The preview server revalidates page and code files, and the reader rechecks a case on first open before keeping it in memory for subsequent visits in that tab.
 - Kept the four photography categories visible while scrolling and marked the current category. Created 29 smaller copies for the gallery grid, bringing the 31 displayed image files from 10.20 MB to 4.45 MB. Opening a photo still uses its existing full-size file.
 - Checked the four categories on desktop and verified the one-row category bar at 320 and 390 CSS pixels. Opened and closed an original in the viewer, checked focus on return from Wildlife, and opened the Retail Risk case from the homepage.
+
+## 2026-12-08 · Typographic homepage and featured work
+
+- Studied [Type Darkroom](https://www.siteinspire.com/website/13669-type-darkroom) for typographic scale, [Gaspard Courrier](https://onepagelove.com/gaspard-courrier) for section-specific artwork, and [Anne Valeur](https://fontsinuse.com/uses/81634/anne-valeur-portfolio-website) for coordinated type and photography.
+- Promoted the site owner's name and the existing retail-risk project cover on the homepage. The photography entry uses Into the Fog and Breaking Wave with a shared image reveal and a single caption switch. Work in the navigation now jumps to Selected work.
+- Inspected desktop, tablet, and mobile renders and verified the case, photography, and Project Wall navigation. The motion reviewer returned “ship” after checking the captured photo reveal and return, with no caption ghosting and an immediate reduced-motion response.

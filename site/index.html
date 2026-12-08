@@ -645,7 +645,7 @@ a { color: inherit; text-underline-offset: .25em; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
 </style>
-<link rel="stylesheet" href="portfolio-home.css?v=5">
+<link rel="stylesheet" href="portfolio-home.css?v=7">
 <link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
 <link rel="stylesheet" href="editorial.css?v=9" media="not all" data-case-style>
 <link rel="stylesheet" href="interaction.css?v=7" media="not all" data-case-style>
@@ -682,7 +682,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 .case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
 </style>
 <script src="interaction.js?v=10" defer></script>
-<script src="portfolio-home.js?v=5" defer></script>
+<script src="portfolio-home.js?v=6" defer></script>
 <script src="case-reader.js?v=5" defer></script>
 </head>
 <body>
@@ -690,30 +690,33 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
   <header class="folio-masthead">
     <a class="folio-monogram" href="#work" aria-label="Zhehao Qian home">ZQ</a>
     <nav class="folio-nav" aria-label="Portfolio">
-      <a href="#work" aria-current="page">Work</a>
+      <a href="#selected-work" aria-current="page">Work</a>
       <a href="photography.html" data-read>Photos</a>
       <a href="#about">About</a>
     </nav>
   </header>
 
+  <section class="folio-person" aria-labelledby="folio-title">
+    <h1 id="folio-title" tabindex="-1"><span>Zhehao</span> <span>Qian</span></h1>
+    <div class="folio-intro">
+      <p class="folio-discipline">Financial &amp; business analytics</p>
+      <p class="folio-study">MS in Business Analytics at the University of Illinois Urbana-Champaign.</p>
+    </div>
+  </section>
+
   <div class="folio-layout">
-    <section class="folio-person" aria-labelledby="folio-title">
-      <div>
-        <h1 id="folio-title" tabindex="-1"><span>Zhehao</span> <span>Qian</span></h1>
-        <p class="folio-discipline">Financial &amp; business analytics</p>
-        <p class="folio-study">MS in Business Analytics at the University of Illinois Urbana-Champaign.</p>
-      </div>
+    <a class="folio-photo-pair" href="photography.html" data-read>
+      <span class="folio-photo-stack" aria-hidden="true">
+        <img class="folio-tower" src="assets/photography/previews/into-the-fog.jpg" width="666" height="1000" alt="" decoding="async">
+        <img class="folio-wave" src="assets/photography/previews/breaking-wave.jpg" width="666" height="1000" alt="" decoding="async">
+      </span>
+      <span class="folio-photo-caption">
+        <span class="folio-photo-title" aria-hidden="true"><span>Into the Fog</span><span>Breaking Wave</span></span>
+        <span class="folio-photo-link">View photography</span>
+      </span>
+    </a>
 
-      <a class="folio-photo-pair" href="photography.html" data-read>
-        <span class="folio-photo-stack" aria-hidden="true">
-          <img class="folio-tower" src="assets/photography/into-the-fog.jpg" width="853" height="1280" alt="">
-          <img class="folio-palms" src="assets/photography/palms-at-dusk.jpg" width="1200" height="1800" alt="" decoding="async">
-        </span>
-        <span class="folio-photo-caption">View photography</span>
-      </a>
-    </section>
-
-    <section class="folio-collections" aria-labelledby="folio-work-title">
+    <section id="selected-work" class="folio-collections" aria-labelledby="folio-work-title">
       <div class="folio-board-heading">
         <h2 id="folio-work-title">Selected work</h2>
         <a class="folio-wall-link" id="folio-wall-link" href="#project-wall" hidden>Project Wall</a>
@@ -724,7 +727,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
       </div>
       <div class="folio-panels">
         <div id="folio-projects" class="folio-collection" role="tabpanel" aria-labelledby="folio-projects-tab" data-deal>
-          <div class="folio-print-grid" id="folio-project-grid"></div>
+          <div class="folio-print-grid folio-project-grid" id="folio-project-grid"></div>
           <noscript><nav class="fallback" aria-label="Project case studies"><a href="retail-operating-risk.html">U.S. Retail Operating Risk Early Warning</a><a href="chicago-procurement-reconciliation.html">Chicago Procurement Payment Reconciliation</a><a href="campus-comps.html">Campus Comps</a><a href="starbucks.html">Starbucks Rewards spending</a><a href="airbnb.html">Airbnb listing economics</a><a href="chicago-trips.html">Chicago rideshare trip volume</a><a href="chicago-vehicles.html">Chicago rideshare vehicles</a><a href="fortune.html">Fortune 1000 profitability</a><a href="workforce.html">Workforce benefits warehouse</a><a href="photography.html">Photography</a></nav></noscript>
         </div>
         <div id="folio-photos" class="folio-collection" role="tabpanel" aria-labelledby="folio-photos-tab" aria-hidden="true" inert hidden>
