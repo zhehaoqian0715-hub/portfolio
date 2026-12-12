@@ -645,7 +645,7 @@ a { color: inherit; text-underline-offset: .25em; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
 </style>
-<link rel="stylesheet" href="portfolio-home.css?v=9">
+<link rel="stylesheet" href="portfolio-home.css?v=10">
 <link rel="stylesheet" href="style.css?v=6" media="not all" data-case-style>
 <link rel="stylesheet" href="editorial.css?v=9" media="not all" data-case-style>
 <link rel="stylesheet" href="interaction.css?v=8" media="not all" data-case-style>
@@ -683,7 +683,7 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 .case-transition a { display: inline-block; margin-inline-start: .35rem; color: var(--accent); }
 </style>
 <script src="interaction.js?v=11" defer></script>
-<script src="portfolio-home.js?v=9" defer></script>
+<script src="portfolio-home.js?v=10" defer></script>
 <script src="case-reader.js?v=6" defer></script>
 </head>
 <body>
@@ -825,9 +825,10 @@ html[data-case] body { user-select: auto; -webkit-user-select: auto; }
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <h2 id="about-title">About Zhehao Qian</h2>
-  <p>I’m completing an MS in Business Analytics at the University of Illinois Urbana-Champaign. I’m interested in financial analysis, customer behavior, and the data quality behind business reporting.</p>
-  <p>My work spans Python, SQL, Tableau, and reproducible data pipelines.</p>
-  <p class="about-links"><a href="mailto:zhehaoq3@illinois.edu">Email me</a><a href="https://github.com/zhehaoqian0715-hub">GitHub profile</a></p>
+  <p>I’m a master’s student in Business Analytics at the University of Illinois Urbana-Champaign. I’m interested in financial and business analyst roles.</p>
+  <p>During a finance internship, I checked vouchers and reconciled accounts. That experience led to Chicago Payments, where I used public data to ask which contract revision supported a payment.</p>
+  <p>I work with SQL, Python and Tableau. Away from spreadsheets, I photograph friends, cities and the California coast.</p>
+  <p class="about-links"><a href="mailto:zhehaoq3@illinois.edu">zhehaoq3@illinois.edu</a><a href="https://github.com/zhehaoqian0715-hub">GitHub profile</a></p>
   <form method="dialog"><button type="submit">Close</button></form>
 </dialog>
 
@@ -842,9 +843,10 @@ const projects = [
     "coverDomain": "SEC filings",
     "caseFile": "retail-operating-risk.html",
     "homeOrder": 4,
+    "summary": "Two SEC filing strategies under the same weekly review limit.",
     "coverDescription": "Target review timeline. March 6 two-stage review and March 13 formal-only review, a seven-day lead.",
     "finding": "Target entered the review queue 7 days earlier in the 2026 holdout.",
-    "description": "A two-stage review policy tested in a historical backtest and a frozen 2026 validation.",
+    "description": "Compare review timing and missed margin declines at three staffing levels, then trace Target’s filings.",
     "metrics": [
       [
         "7 days",
@@ -870,9 +872,10 @@ const projects = [
     "coverDomain": "Payment controls",
     "caseFile": "chicago-procurement-reconciliation.html",
     "homeOrder": 1,
+    "summary": "Matching 116,130 payment lines to contract revisions by date.",
     "coverDescription": "Chicago payment reconciliation. The contract-number join produced 422,960 rows and the reconciled ledger retained 116,130 source lines.",
-    "finding": "Joining on contract number inflated the test total by $23.22B.",
-    "description": "Matched payments to contract versions approved before the check date and routed uncertain records to review.",
+    "finding": "Joining on contract number inflated the test report by $23.22B.",
+    "description": "Trace one payment through four contract versions and see why 15,913 lines still need review.",
     "metrics": [
       [
         "116,130",
@@ -898,9 +901,10 @@ const projects = [
     "coverDomain": "Housing markets",
     "caseFile": "campus-comps.html",
     "homeOrder": 2,
+    "summary": "Home prices and time to contract across 18 cities.",
     "coverDescription": "Map of 18 college-town markets based on the median coordinates of their sales. The filtered study includes 35,371 sales.",
-    "finding": "Median sale price was $889k in Davis and $240k in Champaign.",
-    "description": "An interactive comparison of recorded home sales across 18 college-town markets.",
+    "finding": "Champaign’s median price was $10,100 above Urbana’s.",
+    "description": "Compare any two cities and see how missing dates affect time on market across 35,371 sales.",
     "metrics": [
       [
         "18",
@@ -926,9 +930,10 @@ const projects = [
     "coverDomain": "Customer analytics",
     "caseFile": "starbucks.html",
     "homeOrder": 5,
+    "summary": "Purchase size and total spending by income group.",
     "coverDescription": "Mean Starbucks Rewards spend by income. It rises from $6.20 in the lowest band to $30.90 in the highest.",
-    "finding": "Median spend was $4.30 in the lowest income band and $26.57 in the highest.",
-    "description": "Compared mean purchase size across income bands using matched customer profiles.",
+    "finding": "The $60k–$80k group spent the most in total, about $570k.",
+    "description": "Switch between mean, median and total spending across 123,957 matched transactions.",
     "metrics": [
       [
         "$6.20",
@@ -956,9 +961,10 @@ const projects = [
     "coverDomain": "Pricing analytics",
     "caseFile": "airbnb.html",
     "homeOrder": 8,
+    "summary": "Nightly asking prices for 381 Cambridge listings.",
     "coverDescription": "Airbnb listing mix. Of 381 listings, 191 are entire homes, 189 are private rooms, and one is a shared room.",
-    "finding": "Asking prices averaged $186 for entire homes and $79 for private rooms.",
-    "description": "Grouped listings by room type in SQLite to compare supply and asking prices.",
+    "finding": "The price gap fell from $107 to $61 for one-bedroom listings.",
+    "description": "Compare entire homes and private rooms, then restrict the sample to one bedroom.",
     "metrics": [
       [
         "381",
@@ -984,9 +990,10 @@ const projects = [
     "coverDomain": "Mobility analytics",
     "caseFile": "chicago-trips.html",
     "homeOrder": 7,
+    "summary": "Chicago rideshare volume by month in 2019 and 2020.",
     "coverDescription": "Monthly Chicago rideshare trip counts in 2019 and 2020. The 2020 series drops sharply in March and April.",
-    "finding": "The 2020 sample had 56.35% fewer trips than 2019.",
-    "description": "Aggregated a two-year rideshare sample to compare trip volume in 2019 and 2020.",
+    "finding": "April 2020 had 84.2% fewer sampled rides than April 2019.",
+    "description": "Explore monthly trip counts to find where the annual decline began and how far volume recovered.",
     "metrics": [
       [
         "966,346",
@@ -1011,9 +1018,10 @@ const projects = [
     "coverDomain": "Vehicle records",
     "caseFile": "chicago-vehicles.html",
     "homeOrder": 9,
+    "summary": "Trip activity across 2.3 million monthly vehicle records.",
     "coverDescription": "Ranked lollipop chart of the five most common vehicle makes. Toyota leads with 702,188 records.",
-    "finding": "Toyota averaged 269 trips per record, the most among the five makes.",
-    "description": "Separated vehicle record counts from mean trips per record across manufacturers.",
+    "finding": "BYD led on trips per record, but had only 94 records.",
+    "description": "Change the minimum record count and see which makes lead in trips per monthly record.",
     "metrics": [
       [
         "702,188",
@@ -1041,9 +1049,10 @@ const projects = [
     "coverDomain": "Profit ranking",
     "caseFile": "fortune.html",
     "homeOrder": 6,
+    "summary": "Profit and margin for five Fortune 1000 companies.",
     "coverDescription": "Profit versus revenue for the five most profitable Fortune 1000 companies in the study. Berkshire Hathaway leads on profit.",
-    "finding": "Berkshire earned $26.16B more profit than Apple on lower revenue.",
-    "description": "Ranked absolute profit in Tableau and paired it with revenue for context.",
+    "finding": "Microsoft kept $9.94 more than Apple per $100 of revenue.",
+    "description": "Re-rank the five profit leaders by margin to separate company scale from profit per dollar of revenue.",
     "metrics": [
       [
         "$81.42B",
@@ -1071,9 +1080,10 @@ const projects = [
     "coverDomain": "Data engineering",
     "caseFile": "workforce.html",
     "homeOrder": 3,
+    "summary": "Benefit availability in a survey of 1,000 graduates.",
     "coverDescription": "Benefits warehouse model with 111 occupation categories and 10 employer regions linked to a supplemental benefits fact with 427 rows.",
-    "finding": "Paid leave was the most common benefit at 88.9% of surveyed workers.",
-    "description": "Built an auditable fact table and dimensions for reporting on benefits coverage.",
+    "finding": "88.9% of employed graduates reported access to paid leave.",
+    "description": "See how the benefits table handles skipped questions and flags 421 small groups.",
     "metrics": [
       [
         "87.7%",

@@ -30,23 +30,27 @@
     image.alt = project.coverDescription;
     image.width = 960;
     image.height = 620;
-    image.decoding = 'async';
-    image.loading = index < 3 ? 'eager' : 'lazy';
+    image.decoding = 'sync';
     face.append(image);
 
     const caption = document.createElement('span');
     caption.className = 'folio-print-meta';
     caption.textContent = project.short;
 
+    const summary = document.createElement('span');
+    summary.className = 'folio-result-summary';
+    summary.id = 'folio-summary-' + slug;
+    summary.textContent = project.summary;
+
     const finding = document.createElement('span');
     finding.className = 'folio-result-finding';
     finding.id = 'folio-finding-' + slug;
     finding.textContent = project.finding;
-    link.setAttribute('aria-describedby', finding.id);
+    link.setAttribute('aria-describedby', summary.id + ' ' + finding.id);
 
     const details = document.createElement('span');
     details.className = 'folio-result-details';
-    details.append(caption, finding);
+    details.append(caption, summary, finding);
     link.append(face, details);
     return link;
   }

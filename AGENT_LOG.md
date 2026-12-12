@@ -138,3 +138,9 @@
 - The Campus Comps comparison uses the 18 city medians, counts of usable dates and a deliberately incorrect zero-fill scenario to illustrate a missing-data error. The benefits visualization uses the aggregate counts from the individual M6b handoff.
 - Codex recalculated the Starbucks figures and fleet rankings from the course files, queried the Cambridge SQLite database, read the saved Chicago Plotly series and checked Fortune margins against the workbook data. The bedroom filter and minimum record thresholds are additional portfolio analyses.
 - Each case identifies the original work and the assistance used for this version. No raw coursework, respondent records or private repositories are required to read the site.
+
+## 2026-12-12 · Portfolio navigation and review
+
+- Kept the custom covers and existing project order. Each project now has a short description, with a finding revealed on hover or focus and both texts available on touch devices. Updated About with the background to the payments question and a visible contact address.
+- Reviewed the desktop and narrow layouts. Walked through all nine case pages at 320 CSS pixels, checked chart controls, confirmed that the reader returns to the original card and verified all four photo categories and 31 photos.
+- Checked local URLs, internal anchors, accessible control references and JavaScript syntax. Verified both Target filings on the SEC site. Changes remain local.
