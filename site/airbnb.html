@@ -1,13 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Airbnb listing economics | Zhehao Qian</title><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet"><link rel="stylesheet" href="editorial.css?v=4"></head>
-<body class="editorial"><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation">
-<a class="wordmark" href="./index.html">Zhehao Qian</a><div><a href="./index.html#work">Work</a><a href="./index.html#about">About</a></div>
-</nav></header><main id="main"><article class="detail"><a class="back" href="index.html#work">← All work</a><p class="eyebrow">Pricing analytics</p>
-<h1>Airbnb listing economics</h1><p class="lede">A SQLite view of listing supply and asking prices.</p><p class="role">Individual coursework · SQLite analysis</p>
-<section><h2>Approach</h2><p>Queried the course listings table and grouped by room type to measure supply and average listed price.</p></section>
-<section><h2>Results</h2>
-<p>Entire homes and private rooms made up nearly the same share of the sample. The mean asking price was $185.96 for an entire home and $79.40 for a private room.</p>
-<table aria-label="Airbnb listing economics results"><thead><tr><th scope="col">Room type</th><th scope="col">Listings</th><th scope="col">Average listed price</th></tr></thead><tbody><tr><th scope="row">Entire home/apt</th><td>191</td><td>$185.96</td></tr><tr><th scope="row">Private room</th><td>189</td><td>$79.40</td></tr><tr><th scope="row">Shared room</th><td>1</td><td>$41.00</td></tr></tbody></table>
-<p class="source">Source: ACCY 593 course SQLite database. Table recomputed from listings.</p></section>
-<section><h2>How to read these results</h2><p>Listed prices are asking prices. The shared-room group contains one listing.</p></section></article></main><footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb listing economics | Zhehao Qian</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case study study-airbnb">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Airbnb listing economics</h1>
+        <p class="lede">How much more does an entire home cost in Cambridge, Massachusetts? The average gap falls from <strong>$106.56 to $60.85</strong> when both options have one bedroom.</p>
+        <p class="study-method">I grouped 381 Airbnb listings by room type in SQLite. A second query restricts the comparison to one bedroom to see how much the mix of homes matters.</p>
+      </div>
+      <figure class="study-plot" data-views>
+        <figcaption>Mean asking price per night</figcaption>
+        <div class="measure-choice" role="group" aria-label="Bedroom filter" hidden>
+          <button type="button" aria-pressed="true">All sizes</button>
+          <button type="button" aria-pressed="false">One bedroom</button>
+        </div>
+        <div aria-live="polite">
+          <div class="price-view">
+            <div class="price-label"><span>Entire home · 191 listings</span><strong>$185.96</strong></div>
+            <div class="price-rail" aria-hidden="true"><i style="--length:0.929791"></i></div>
+            <div class="price-label"><span>Private room · 189 listings</span><strong>$79.40</strong></div>
+            <div class="price-rail" aria-hidden="true"><i style="--length:0.396984"></i></div>
+            <div class="price-difference"><span>Average gap per night</span><strong>$106.56</strong></div>
+          </div>
+          <div class="price-view" hidden>
+            <div class="price-label"><span>Entire home · 80 listings</span><strong>$139.74</strong></div>
+            <div class="price-rail" aria-hidden="true"><i style="--length:0.698688"></i></div>
+            <div class="price-label"><span>Private room · 186 listings</span><strong>$78.89</strong></div>
+            <div class="price-rail" aria-hidden="true"><i style="--length:0.394462"></i></div>
+            <div class="price-difference"><span>Average gap per night</span><strong>$60.85</strong></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>Who drops out of the comparison?</h2>
+        <p>The filter removes 111 of the 191 entire homes, but only 3 of the 189 private rooms. The original gap partly reflects the mix of larger properties.</p>
+        <p>A host pricing a one-bedroom listing could narrow the set further by neighborhood and guest capacity. Asking prices alone tell us little about bookings or realized revenue.</p>
+      </div>
+      <div>
+        <table class="wide-study">
+          <caption>Mean nightly asking price in Cambridge, MA</caption>
+          <thead><tr><th scope="col">Room type</th><th scope="col">Listings</th><th scope="col">All sizes</th><th scope="col">1 BR¹</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Entire home</th><td>191</td><td>$185.96</td><td>$139.74</td></tr>
+            <tr><th scope="row">Private room</th><td>189</td><td>$79.40</td><td>$78.89</td></tr>
+            <tr><th scope="row">Shared room</th><td>1</td><td>$41.00</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">¹ The one-bedroom comparison includes 80 entire homes and 186 private rooms. The single shared room is shown for completeness and excluded from both price gaps.</p>
+      </div>
+    </section>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>My individual ACCY 593 SQL work covered the room-type breakdown. For this portfolio, Codex ran the bedroom comparison against the same SQLite database and built the switch.</p>
+      <p>The <a href="https://github.com/bdi475/datasets/blob/main/case-studies/airbnb-sql/CambridgeMassachusetts.csv">Cambridge course snapshot</a> supplies listed prices. The analysis gives every listing the same weight.</p></div>
+    </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="chicago-vehicles.html">Next project <strong>Rideshare Fleet</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+</body>
+</html>

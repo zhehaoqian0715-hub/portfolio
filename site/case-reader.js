@@ -103,6 +103,11 @@
       for (const jump of source.querySelectorAll('a[href^="#"]')) {
         jump.setAttribute('href', '#case/' + slug + '/' + jump.getAttribute('href').slice(1));
       }
+      const allProjects = source.querySelector('.study-links a:first-child');
+      if (allProjects) {
+        allProjects.href = back.getAttribute('href');
+        if (entry?.fromWall) allProjects.textContent = 'Project Wall';
+      }
       content.replaceChildren(source);
       disposeInteractions = initCaseInteractions(source);
       article = source;
@@ -152,7 +157,7 @@
     if (!caseFiles.has(slug)) return;
 
     event.preventDefault();
-    entry = { link, top: window.scrollY, fromWall: !wall.hidden };
+    if (!reader.contains(link)) entry = { link, top: window.scrollY, fromWall: !wall.hidden };
     location.hash = '#case/' + slug + (section ? '/' + section : '');
   });
 

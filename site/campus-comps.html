@@ -7,70 +7,101 @@
 <link rel="stylesheet" href="style.css?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="editorial.css?v=8">
-<link rel="stylesheet" href="interaction.css?v=7">
-<script src="interaction.js?v=7" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
 </head>
-<body>
+<body class="editorial">
 <a class="skip" href="#main">Skip to content</a>
 <header><nav aria-label="Main navigation">
   <a class="wordmark" href="index.html#work">Zhehao Qian</a>
   <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
 </nav></header>
 <main id="main">
-  <article class="detail">
-    <a class="back" href="index.html#work">Back to selected work</a>
-    <h1>Campus Comps</h1>
-    <p class="lede">A comparison of 35,371 recorded home sales in 18 college-town cities from March 2023 to March 2026.</p>
-    <p class="role">ACCY 593 website project · Data analysis and interactive design</p>
-    <p>I directed the build and verification of the market comparison site with Codex. The project groups closed sales by city, reports median prices and time to contract, and lets readers compare markets using the same definitions.</p>
-    <section aria-labelledby="campus-cities">
-      <h2 id="campus-cities">Compare cities</h2>
-      <p>Davis had the highest median sale price in the sample at $889,000. Champaign’s median was $240,000.</p>
-      <figure class="city-preview" data-city-preview>
-        <div class="city-head">
-          <figcaption id="city-caption" class="city-price-label">Median sale price</figcaption>
-          <label class="city-select" hidden>
-            <span>City</span>
-            <select id="campus-city">
-              <option value="572000" data-sales="3007" data-days="7">Ann Arbor, MI</option>
-              <option value="370000" data-sales="2805" data-days="27">Athens, GA</option>
-              <option value="605000" data-sales="205" data-days="7">Carrboro, NC</option>
-              <option value="240000" data-sales="2285" data-days="7" selected>Champaign, IL</option>
-              <option value="734000" data-sales="2705" data-days="10">Chapel Hill, NC</option>
-              <option value="613000" data-sales="2759" data-days="7">Charlottesville, VA</option>
-              <option value="889000" data-sales="941" data-days="11">Davis, CA</option>
-              <option value="350000" data-sales="5467" data-days="25">Gainesville, FL</option>
-              <option value="342000" data-sales="1909" data-days="23.5">Iowa City, IA</option>
-              <option value="260000" data-sales="3053" data-days="9">Lafayette, IN</option>
-              <option value="421000" data-sales="5061" data-days="7">Madison, WI</option>
-              <option value="611000" data-sales="645" data-days="8">Middleton, WI</option>
-              <option value="439995" data-sales="152" data-days="87">Newberry, FL</option>
-              <option value="876986" data-sales="92" data-days="38">Pittsboro, NC</option>
-              <option value="402700" data-sales="247" data-days="10.5">Savoy, IL</option>
-              <option value="430000" data-sales="1348" data-days="8">State College, PA</option>
-              <option value="229900" data-sales="1131" data-days="8">Urbana, IL</option>
-              <option value="379900" data-sales="1559" data-days="11">West Lafayette, IN</option>
-            </select>
+  <article class="project-case study study-campus-comps">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Campus Comps</h1>
+        <p class="lede">How different are two markets that share a campus? Champaign’s median sale price was <strong>$10,100 higher</strong> than Urbana’s. Its median time to contract was one day shorter.</p>
+        <p class="study-method">The comparison covers 35,371 sales across 18 cities near 11 campuses. Davis had the highest median sale price at $889,000. Compare two cities to see how price and speed move together.</p>
+      </div>
+      <figure class="study-plot" data-city-preview>
+        <figcaption>Median sale price and time to contract</figcaption>
+        <div class="market">
+          <label class="study-select" hidden>City
+            <select>
+                <option value="572000" data-sales="3007" data-pairs="2448" data-days="7">Ann Arbor, MI</option>
+                <option value="370000" data-sales="2805" data-pairs="2278" data-days="27">Athens, GA</option>
+                <option value="605000" data-sales="205" data-pairs="149" data-days="7">Carrboro, NC</option>
+                <option value="240000" data-sales="2285" data-pairs="1784" data-days="7" selected>Champaign, IL</option>
+                <option value="734000" data-sales="2705" data-pairs="2202" data-days="10">Chapel Hill, NC</option>
+                <option value="613000" data-sales="2759" data-pairs="2049" data-days="7">Charlottesville, VA</option>
+                <option value="889000" data-sales="941" data-pairs="792" data-days="11">Davis, CA</option>
+                <option value="350000" data-sales="5467" data-pairs="4372" data-days="25">Gainesville, FL</option>
+                <option value="342000" data-sales="1909" data-pairs="1248" data-days="23.5">Iowa City, IA</option>
+                <option value="260000" data-sales="3053" data-pairs="2603" data-days="9">Lafayette, IN</option>
+                <option value="421000" data-sales="5061" data-pairs="4068" data-days="7">Madison, WI</option>
+                <option value="611000" data-sales="645" data-pairs="560" data-days="8">Middleton, WI</option>
+                <option value="439995" data-sales="152" data-pairs="133" data-days="87">Newberry, FL</option>
+                <option value="876985.5" data-sales="92" data-pairs="57" data-days="38">Pittsboro, NC</option>
+                <option value="402700" data-sales="247" data-pairs="212" data-days="10.5">Savoy, IL</option>
+                <option value="430000" data-sales="1348" data-pairs="908" data-days="8">State College, PA</option>
+                <option value="229900" data-sales="1131" data-pairs="872" data-days="8">Urbana, IL</option>
+                <option value="379900" data-sales="1559" data-pairs="1293" data-days="11">West Lafayette, IN</option>
+              </select>
           </label>
+          <noscript>Champaign, IL</noscript>
+          <div class="market-numbers"><strong>$240,000</strong><span>2,285 sales</span></div>
+          <div class="city-track" aria-hidden="true"><i style="--share:0.269966"></i></div>
+          <p><b>7 days</b> to contract across <span>1,784</span> sales with dates</p>
         </div>
-        <output class="city-price" for="campus-city" aria-labelledby="city-caption">$240,000</output>
-        <div class="city-track" aria-hidden="true"><i></i></div>
-        <p class="city-scale">Scale: $0 to $889,000 across all cities</p>
-        <dl class="city-measures">
-          <div><dt>Included sales</dt><dd data-city-sales>2,285</dd></div>
-          <div><dt>Median days on market</dt><dd data-city-days>7</dd></div>
-        </dl>
-        <noscript><p>Market shown: Champaign, IL.</p></noscript>
+        <div class="market">
+          <label class="study-select" hidden>Compare with
+            <select></select>
+          </label>
+          <noscript>Urbana, IL</noscript>
+          <div class="market-numbers"><strong>$229,900</strong><span>1,131 sales</span></div>
+          <div class="city-track" aria-hidden="true"><i style="--share:0.258605"></i></div>
+          <p><b>8 days</b> to contract across <span>872</span> sales with dates</p>
+        </div>
+        <output>Champaign · $10,100 higher and 1 day faster</output>
       </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>Missing dates can cut the median by five days</h2>
+        <p>Only 28,028 sales have both listing and contract dates. The median time between them was 11 days. If every missing interval were filled with zero, the median would fall to 6 days.</p>
+        <p>In Pittsboro, only 57 of 92 sales had both dates. I’d check that coverage before treating the city’s 38-day median as typical. Sale prices also reflect the mix of properties in each city.</p>
+      </div>
+      <div>
+        <table class="wide-study">
+          <caption>Median days to contract under two date rules</caption>
+          <thead><tr><th scope="col">Market</th><th scope="col">Sales</th><th scope="col">Dated</th><th scope="col">Valid¹</th><th scope="col">Zero²</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Champaign</th><td>2,285</td><td>1,784</td><td>7</td><td>4</td></tr>
+            <tr><th scope="row">Urbana</th><td>1,131</td><td>872</td><td>8</td><td>5</td></tr>
+            <tr><th scope="row">Davis</th><td>941</td><td>792</td><td>11</td><td>8</td></tr>
+            <tr><th scope="row">Pittsboro</th><td>92</td><td>57</td><td>38</td><td>4</td></tr>
+            <tr><th scope="row">All cities</th><td>35,371</td><td>28,028</td><td>11</td><td>6</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">¹ Median for sales with both dates, including true same-day contracts. ² Illustrative error if every missing interval were counted as zero days. The city selector uses the first rule.</p>
+      </div>
     </section>
-    <section aria-labelledby="campus-method">
-      <h2 id="campus-method">Data and method</h2>
-      <p>The analysis retained sales from $10,000 through $5 million, excluding 71 records outside those bounds. The median across all retained sales was $410,000. Time on market runs from listing to contract and uses the 28,028 retained records with usable dates. Its overall median was 11 days.</p>
-      <p class="source">Source: College-town Home Sales v1.0, University of Illinois–Deloitte Foundation Center for Business Emerging Technologies.</p>
-      <p><a class="subtle-link" href="https://zhehaoqian0715-hub.github.io/campustown-home-sales/" target="_blank" rel="noopener">Full Campus Comps site</a></p>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>For my ACCY 593 website project, I directed the design and verification of <a href="https://zhehaoqian0715-hub.github.io/campustown-home-sales/">Campus Comps</a>. Codex implemented the analysis and interactive views. This page adds a two-city comparison and a check on missing dates.</p>
+      <p>The <a href="https://github.com/zhehaoqian0715-hub/campustown-home-sales/blob/main/docs/data_description_sheet.md">College-town home sales dataset v1.0</a> comes from the University of Illinois–Deloitte Foundation Center for Business Emerging Technologies. Known closing dates run from March 2023 to March 2026. Six retained sales lack a closing date. A $10,000 to $5 million price filter excluded 71 of 35,442 sales. The retained median was $410,000.</p></div>
     </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="workforce.html">Next project <strong>Benefits Warehouse</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
   </article>
 </main>
 <footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>

@@ -1,13 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Starbucks Rewards spending | Zhehao Qian</title><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet"><link rel="stylesheet" href="editorial.css?v=4"></head>
-<body class="editorial"><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation">
-<a class="wordmark" href="./index.html">Zhehao Qian</a><div><a href="./index.html#work">Work</a><a href="./index.html#about">About</a></div>
-</nav></header><main id="main"><article class="detail"><a class="back" href="index.html#work">← All work</a><p class="eyebrow">Customer analytics</p>
-<h1>Starbucks Rewards spending</h1><p class="lede">How does transaction size vary across income bands?</p><p class="role">Individual coursework · Pandas analysis</p>
-<section><h2>Approach</h2><p>Isolated purchase events, joined them to customer profiles, and compared spend per transaction across income bands.</p></section>
-<section><h2>Results</h2>
-<p>Mean spend per matched transaction ranged from $6.20 in the lowest income band to $30.90 in the highest. Median spend rose from $4.30 to $26.57 across those same groups.</p>
-<table aria-label="Starbucks Rewards spending results"><thead><tr><th scope="col">Income band</th><th scope="col">Matched transactions</th><th scope="col">Mean spend</th></tr></thead><tbody><tr><th scope="row">≤ $40k</th><td>21,768</td><td>$6.20</td></tr><tr><th scope="row">$40k–$60k</th><td>42,337</td><td>$9.35</td></tr><tr><th scope="row">$60k–$80k</th><td>37,513</td><td>$15.19</td></tr><tr><th scope="row">$80k–$100k</th><td>16,212</td><td>$27.45</td></tr><tr><th scope="row">&gt; $100k</th><td>6,127</td><td>$30.90</td></tr></tbody></table>
-<p class="source">Source: ACCY 593 Starbucks Rewards course dataset. Table recomputed from the course inputs.</p></section>
-<section><h2>How to read these results</h2><p>The table uses matched, complete profiles. Frequent purchasers can contribute multiple transactions, and the comparisons are descriptive.</p></section></article></main><footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starbucks Rewards spending | Zhehao Qian</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case study study-starbucks">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Starbucks Rewards spending</h1>
+        <p class="lede">Which group would you design a loyalty offer for? Shoppers earning over $100k had the largest typical purchase. The <strong>$60k–$80k group</strong> accounted for the most dollars.</p>
+        <p class="study-method">In pandas, I linked purchase events to member profiles by ID and grouped 123,957 matched transactions by reported income.</p>
+      </div>
+      <figure class="study-plot" data-bars="purchases" data-columns="3 2 4" hidden>
+        <figcaption>Spending by annual income</figcaption>
+        <div class="measure-choice" role="group" aria-label="Comparison metric" hidden>
+          <button type="button" aria-pressed="true">Median</button>
+          <button type="button" aria-pressed="false">Mean</button>
+          <button type="button" aria-pressed="false">Total</button>
+        </div>
+        <div class="measure-rows"></div>
+        <div class="measure-notes" aria-live="polite"><p hidden>Half of purchases in the lowest band were $4.30 or less. A $10 threshold would be well above that midpoint.</p><p hidden>Average purchases exceeded the median in all five groups. Large orders pull the mean up.</p><p hidden>The $60k–$80k group made 37,513 purchases, over six times the number in the highest band.</p></div>
+      </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>Six times as many orders</h2>
+        <p>Orders in the highest income band averaged $30.90, about twice the average in the $60k–$80k band. Yet they added up to just $189,306, compared with $569,704 in the middle band.</p>
+        <p>I’d test whether lowering a $10 reward threshold changes behavior among members who usually spend less. I’d randomly hold out some members and compare extra spend per member after reward costs.</p>
+      </div>
+      <div>
+        <table id="purchases" class="wide-study">
+          <caption>Matched purchases by annual income</caption>
+          <thead><tr><th scope="col">Income</th><th scope="col">Orders</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">≤ $40k</th><td>21,768</td><td>$6.20</td><td>$4.30</td><td>$134,927</td></tr>
+            <tr><th scope="row">$40–60k</th><td>42,337</td><td>$9.35</td><td>$6.97</td><td>$396,012</td></tr>
+            <tr><th scope="row">$60–80k</th><td>37,513</td><td>$15.19</td><td>$14.01</td><td>$569,704</td></tr>
+            <tr><th scope="row">$80–100k</th><td>16,212</td><td>$27.45</td><td>$23.26</td><td>$444,993</td></tr>
+            <tr><th scope="row">&gt; $100k</th><td>6,127</td><td>$30.90</td><td>$26.57</td><td>$189,306</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">Each cutoff belongs to the lower band. Totals use unrounded purchases and are shown to the nearest dollar. Repeat buyers contribute once per transaction.</p>
+      </div>
+    </section>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>My individual ACCY 593 notebook covered the event filter, profile join and income groups. Codex checked the aggregates against the source files and built this interactive comparison.</p>
+      <p>The <a href="https://github.com/bdi475/datasets/tree/main/starbucks-rewards">course files</a> adapt the Udacity Starbucks Rewards dataset. The course filter excluded profiles without a recorded gender. I excluded offer events. The comparisons alone cannot establish how an offer changed purchases.</p></div>
+    </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="fortune.html">Next project <strong>Fortune 1000</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+</body>
+</html>

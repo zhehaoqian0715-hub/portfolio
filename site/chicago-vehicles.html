@@ -1,13 +1,117 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chicago rideshare vehicles | Zhehao Qian</title><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet"><link rel="stylesheet" href="editorial.css?v=4"></head>
-<body class="editorial"><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation">
-<a class="wordmark" href="./index.html">Zhehao Qian</a><div><a href="./index.html#work">Work</a><a href="./index.html#about">About</a></div>
-</nav></header><main id="main"><article class="detail"><a class="back" href="index.html#work">← All work</a><p class="eyebrow">Operations analytics</p>
-<h1>Chicago rideshare vehicles</h1><p class="lede">Comparing vehicle make counts and trip activity.</p><p class="role">Individual coursework · Pandas analysis</p>
-<section><h2>Approach</h2><p>Grouped records by make and separated record counts from mean trips per record. The table shows the five makes with the most records.</p></section>
-<section><h2>Results</h2>
-<p>Toyota had 702,188 records, about 2.7 times Nissan’s count. It also had the highest mean trip count among the five makes shown.</p>
-<table aria-label="Chicago rideshare vehicles results"><thead><tr><th scope="col">Make</th><th scope="col">Records counted</th><th scope="col">Mean trips</th></tr></thead><tbody><tr><th scope="row">Toyota</th><td>702,188</td><td>269.0</td></tr><tr><th scope="row">Nissan</th><td>258,408</td><td>233.4</td></tr><tr><th scope="row">Honda</th><td>214,145</td><td>237.0</td></tr><tr><th scope="row">Chevrolet</th><td>175,259</td><td>215.1</td></tr><tr><th scope="row">Hyundai</th><td>163,474</td><td>241.0</td></tr></tbody></table>
-<p class="source">Source: saved ACCY 593 registered-vehicle notebook output.</p></section>
-<section><h2>How to read these results</h2><p>Counts refer to the records in the notebook aggregation. Average rides are sensitive to the source reporting period.</p></section></article></main><footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago rideshare vehicles | Zhehao Qian</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case study study-chicago-vehicles">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Chicago rideshare vehicles</h1>
+        <p class="lede">Which make averages the most rides per monthly record? <strong>BYD leads with only 94 records.</strong> Require at least 1,000 records per make and Tesla moves into first place.</p>
+        <p class="study-method">I used pandas to group 2,322,471 Chicago vehicle records by make. The ranking divides each make’s total trips by its monthly records from March 2015 through July 2024.</p>
+      </div>
+      <figure class="study-plot" data-views>
+        <figcaption>Minimum records per make</figcaption>
+        <div class="measure-choice" role="group" aria-label="Minimum records across the study period" hidden>
+          <button type="button" aria-pressed="true">Any</button>
+          <button type="button" aria-pressed="false">1,000</button>
+          <button type="button" aria-pressed="false">50,000</button>
+        </div>
+        <div aria-live="polite">
+          <div>
+            <table>
+              <caption>Top five of 52 eligible makes</caption>
+              <thead><tr><th scope="col">Make</th><th scope="col">Records</th><th scope="col">Trips / record</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">BYD</th><td>94</td><td>288.10</td></tr>
+                <tr><th scope="row">Polestar</th><td>410</td><td>287.50</td></tr>
+                <tr><th scope="row">Tesla</th><td>22,894</td><td>287.49</td></tr>
+                <tr><th scope="row">Mercedes</th><td>71</td><td>269.49</td></tr>
+                <tr><th scope="row">Toyota</th><td>702,188</td><td>269.01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div hidden>
+            <table>
+              <caption>Top five of 34 eligible makes</caption>
+              <thead><tr><th scope="col">Make</th><th scope="col">Records</th><th scope="col">Trips / record</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tesla</th><td>22,894</td><td>287.49</td></tr>
+                <tr><th scope="row">Toyota</th><td>702,188</td><td>269.01</td></tr>
+                <tr><th scope="row">Lincoln</th><td>41,938</td><td>266.93</td></tr>
+                <tr><th scope="row">Hyundai</th><td>163,474</td><td>240.96</td></tr>
+                <tr><th scope="row">Honda</th><td>214,145</td><td>237.03</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div hidden>
+            <table>
+              <caption>Top five of 10 eligible makes</caption>
+              <thead><tr><th scope="col">Make</th><th scope="col">Records</th><th scope="col">Trips / record</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Toyota</th><td>702,188</td><td>269.01</td></tr>
+                <tr><th scope="row">Hyundai</th><td>163,474</td><td>240.96</td></tr>
+                <tr><th scope="row">Honda</th><td>214,145</td><td>237.03</td></tr>
+                <tr><th scope="row">Ford</th><td>143,669</td><td>235.73</td></tr>
+                <tr><th scope="row">Volkswagen</th><td>59,907</td><td>233.57</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>One car can generate 12 records a year</h2>
+        <p>A car reported every month for a year can appear 12 times. Toyota accounts for 30.2% of the monthly records, with 269 trips per record. The file cannot tell us how many distinct Toyotas that represents.</p>
+        <p>For fleet planning, I’d compare makes in the same months and check driver hours before drawing conclusions about productivity. The sample excludes vehicle records with fewer than 100 monthly trips.</p>
+      </div>
+      <div>
+        <table class="wide-study">
+          <caption>Five most frequently reported makes</caption>
+          <thead><tr><th scope="col">Make</th><th scope="col">Records</th><th scope="col">Total trips</th><th scope="col">Mean trips</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Toyota</th><td>702,188</td><td>188,895,048</td><td>269.0</td></tr>
+            <tr><th scope="row">Nissan</th><td>258,408</td><td>60,317,213</td><td>233.4</td></tr>
+            <tr><th scope="row">Honda</th><td>214,145</td><td>50,758,111</td><td>237.0</td></tr>
+            <tr><th scope="row">Chevrolet</th><td>175,259</td><td>37,702,454</td><td>215.1</td></tr>
+            <tr><th scope="row">Hyundai</th><td>163,474</td><td>39,390,000</td><td>241.0</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">These ranks use the number of records. The filter above changes eligibility for the activity ranking only. The two thresholds are sensitivity checks chosen for this page.</p>
+      </div>
+    </section>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>My individual ACCY 593 analysis grouped makes by frequency and average trip count. Codex verified the source totals and added the minimum-record comparison.</p>
+      <p>The <a href="https://github.com/bdi475/datasets/blob/main/chicago-ridesharing-vehicles-202409.zip">course extract</a> is a filtered version of the <a href="https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Vehicles/bc6b-sq4u">City of Chicago vehicle reports</a>. Make names follow the extract.</p></div>
+    </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="chicago-procurement-reconciliation.html">Next project <strong>Chicago Payments</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+</body>
+</html>

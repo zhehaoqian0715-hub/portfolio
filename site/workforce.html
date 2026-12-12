@@ -1,13 +1,106 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workforce benefits warehouse | Zhehao Qian</title><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet"><link rel="stylesheet" href="editorial.css?v=4"></head>
-<body class="editorial"><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation">
-<a class="wordmark" href="./index.html">Zhehao Qian</a><div><a href="./index.html#work">Work</a><a href="./index.html#about">About</a></div>
-</nav></header><main id="main"><article class="detail"><a class="back" href="index.html#work">← All work</a><p class="eyebrow">Data warehousing</p>
-<h1>Workforce benefits warehouse</h1><p class="lede">Designing an auditable reporting table for benefits coverage.</p><p class="role">Individual pipeline contribution · BADM 554 team project</p>
-<section><h2>Approach</h2><p>Prepared the supplemental fact and two dimensions for a classroom sample. The fact uses occupation, employer region, and reference year as its grain. I documented its keys, valid denominators, and rerun checks for the team.</p></section>
-<section><h2>Results</h2>
-<p>Paid leave was the most common benefit shown at 88.9% of employed respondents. Profit sharing was the least common at 23.6%.</p>
-<table aria-label="Workforce benefits warehouse results"><thead><tr><th scope="col">Benefit</th><th scope="col">Yes / valid</th><th scope="col">Coverage</th></tr></thead><tbody><tr><th scope="row">Health insurance</th><td>741 / 845</td><td>87.7%</td></tr><tr><th scope="row">Retirement plan</th><td>650 / 845</td><td>76.9%</td></tr><tr><th scope="row">Paid leave</th><td>751 / 845</td><td>88.9%</td></tr><tr><th scope="row">Profit sharing</th><td>199 / 845</td><td>23.6%</td></tr></tbody></table>
-<p class="source">Source: aggregate figures from the individual BADM 554 M6b handoff.</p></section>
-<section><h2>How to read these results</h2><p>The results describe an unweighted classroom sample of 845 employed respondents. Small cells limit subgroup interpretation.</p></section></article></main><footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce benefits warehouse | Zhehao Qian</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case study study-workforce">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Workforce benefits warehouse</h1>
+        <p class="lede">A benefits dashboard can understate paid leave by using the wrong denominator. Of 845 employed graduates, <strong>88.9%</strong> reported paid leave. Dividing by all 1,000 respondents would give 75.1%.</p>
+        <p class="study-method">I designed a reporting table that tracks who could answer each question. Each dot represents one respondent in our classroom sample of the 2023 National Survey of College Graduates.</p>
+      </div>
+      <figure class="study-plot" data-benefits>
+        <figcaption>Benefit availability in the sample</figcaption>
+        <label class="study-select" hidden>Benefit
+          <select>
+            <option value="751">Paid leave</option>
+            <option value="741">Health insurance</option>
+            <option value="650">Retirement plan</option>
+            <option value="199">Profit sharing</option>
+          </select>
+        </label>
+        <svg class="benefit-map" viewBox="0 0 500 200" aria-hidden="true">
+          <defs>
+            <pattern id="respondent" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle fill="white" cx="5" cy="5" r="3.35"/>
+            </pattern>
+            <mask id="sample-dots"><rect width="500" height="200" fill="url(#respondent)"/></mask>
+          </defs>
+          <g mask="url(#sample-dots)">
+            <rect width="500" height="200" fill="var(--skip)"/>
+            <path d="M0 0H500V160H450V170H0Z" fill="var(--no)"/>
+            <path data-yes d="M0 0H500V150H10V160H0Z" fill="var(--series)"/>
+          </g>
+        </svg>
+        <div class="benefit-key">
+          <span>Yes <strong>751</strong></span><span>No <strong>94</strong></span><span>Skipped <strong>155</strong></span>
+        </div>
+        <output>Paid leave · 751 of 845 workers (88.9%)</output>
+      </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>155 graduates skipped the question</h2>
+        <p>The survey only asked employed respondents about benefits. Treating the remaining answers as “no” would understate paid leave availability by 13.8 percentage points.</p>
+        <p>In the warehouse, I kept counts of yes, valid and missing responses for each benefit. A dashboard can add up the yes counts and divide by the total valid responses, keeping larger groups in proportion.</p>
+      </div>
+      <div>
+        <table id="benefit-counts">
+          <caption>Availability among employed respondents</caption>
+          <thead><tr><th scope="col">Benefit</th><th scope="col">Yes</th><th scope="col">Valid</th><th scope="col">Rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Paid leave</th><td>751</td><td>845</td><td>88.9%</td></tr>
+            <tr><th scope="row">Health insurance</th><td>741</td><td>845</td><td>87.7%</td></tr>
+            <tr><th scope="row">Retirement plan</th><td>650</td><td>845</td><td>76.9%</td></tr>
+            <tr><th scope="row">Profit sharing</th><td>199</td><td>845</td><td>23.6%</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">These unweighted rates measure reported availability. They tell us neither enrollment nor the dollar value of benefits.</p>
+      </div>
+    </section>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>Only six groups had ten or more respondents</h2>
+        <p>The table contains 427 combinations of occupation, employer region and year. Two lookup tables describe 111 occupation categories and 10 regions. The survey supports regional comparisons, so I kept it separate from county-level estimates.</p>
+        <p>I flagged 421 small groups so the team could aggregate before reporting. Two complete runs produced identical content with no missing or repeated keys.</p>
+      </div>
+      <div>
+        <img class="model-print" src="assets/project-covers/workforce.webp" width="960" height="620" loading="lazy" alt="The occupation and employer region tables join to the 427-row benefits table.">
+      </div>
+    </section>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>For BADM 554 Team 6, my M6b handoff covered the supplemental benefits table, two lookup tables and checks for the team. Codex assisted with the transformations, tests, documentation and this visualization.</p>
+      <p>The source is the 1,000-person classroom extract of the 2023 NSCG. Its unweighted results describe this sample only. The team’s final warehouse is outside the scope of this page.</p></div>
+    </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="retail-operating-risk.html">Next project <strong>Retail Risk</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+</body>
+</html>

@@ -130,3 +130,11 @@
 
 - Put Chicago Payments and Campus Comps first, followed by Benefits Warehouse and Retail Risk. Ordered the other homepage cards by the depth of the demonstrated work and its relevance to financial and business analytics.
 - Verified the nine-card order and the first two case links in the browser. The no-script links follow the same homepage order.
+
+## 2026-12-12 · Case studies and analysis
+
+- The request was “深化个人作品集”. I used Codex on the local desktop for the analysis, writing, implementation and browser checks. Impeccable helped review the layouts.
+- Codex checked Chicago’s payment example against the frozen contract table and summarized the five review categories. The retail comparison uses matched weekly review counts. The original projects and their source records were left unchanged.
+- The Campus Comps comparison uses the 18 city medians, counts of usable dates and a deliberately incorrect zero-fill scenario to illustrate a missing-data error. The benefits visualization uses the aggregate counts from the individual M6b handoff.
+- Codex recalculated the Starbucks figures and fleet rankings from the course files, queried the Cambridge SQLite database, read the saved Chicago Plotly series and checked Fortune margins against the workbook data. The bedroom filter and minimum record thresholds are additional portfolio analyses.
+- Each case identifies the original work and the assistance used for this version. No raw coursework, respondent records or private repositories are required to read the site.

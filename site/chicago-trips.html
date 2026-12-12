@@ -1,15 +1,95 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chicago rideshare trip volume | Zhehao Qian</title><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet"><link rel="stylesheet" href="editorial.css?v=4"></head>
-<body class="editorial"><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation">
-<a class="wordmark" href="./index.html">Zhehao Qian</a><div><a href="./index.html#work">Work</a><a href="./index.html#about">About</a></div>
-</nav></header><main id="main"><article class="detail"><a class="back" href="index.html#work">← All work</a><p class="eyebrow">Mobility analytics</p>
-<h1>Chicago rideshare trip volume</h1><p class="lede">A two-year comparison using the course trip sample.</p><p class="role">Individual coursework · Python and Plotly</p>
-<section><h2>Approach</h2><p>Extracted calendar fields from trip timestamps, aggregated trip counts by year and month, and compared yearly volume.</p></section>
-<section><h2>Results</h2>
-<p>The course sample contained 544,499 fewer trips in 2020 than in 2019, a decrease of 56.35%.</p>
-<figure class="results-chart"><figcaption>Number of trips in the sample</figcaption>
-<div class="chart-row"><span>2019</span><div class="chart-track" aria-hidden="true"><span style="width:100%"></span></div><span>966,346</span></div>
-<div class="chart-row"><span>2020</span><div class="chart-track" aria-hidden="true"><span style="width:43.65%"></span></div><span>421,847</span></div></figure><table aria-label="Chicago rideshare trip volume results"><thead><tr><th scope="col">Year</th><th scope="col">Trips in sample</th></tr></thead><tbody><tr><th scope="row">2019</th><td>966,346</td></tr><tr><th scope="row">2020</th><td>421,847</td></tr></tbody></table>
-<p class="source">Source: saved ACCY 593 Chicago rideshare trip notebook output.</p></section>
-<section><h2>How to read these results</h2><p>The two-year difference describes the course sample. It does not isolate the causal effect of COVID-19.</p></section></article></main><footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago rideshare trip volume | Zhehao Qian</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case study study-chicago-trips">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Chicago rideshare trip volume</h1>
+        <p class="lede">The 2020 sample had <strong>544,499 fewer trips</strong> than 2019. The first two months were almost level with the year before. By April, trips had fallen 84.2%.</p>
+        <p class="study-method">I grouped 1,388,193 trip starts by year and month in pandas and plotted both years on the same scale to compare like seasons.</p>
+      </div>
+      <figure class="study-plot" data-months>
+        <figcaption>Chicago trips by start month</figcaption>
+        <div class="trip-values">
+          <span>2019 <strong>79,829</strong></span>
+          <span>2020 <strong>12,612</strong></span>
+        </div>
+        <div class="trip-graph" aria-hidden="true">
+          <span>100k</span><span>50k</span><span>0</span>
+          <svg viewBox="0 0 440 200" preserveAspectRatio="none" fill="none">
+            <path d="M0 0h440M0 100h440M0 200h440" stroke="var(--line)"/>
+            <polyline points="0,45.374 40,45.252 80,20.624 120,40.342 160,31.664 200,39.302 240,41.986 280,37.718 320,46.968 360,35.742 400,41.210 440,41.126" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>
+            <polyline points="0,47.490 40,42.548 80,108.870 120,174.776 160,168.764 200,155.816 240,143.742 280,141.980 320,139.470 360,133.024 400,150.998 440,148.828" stroke="var(--series)" stroke-width="3"/>
+          </svg>
+          <i style="left:27.2727%"><b style="top:20.171%"></b><b style="top:87.388%"></b></i>
+        </div>
+        <input type="range" min="1" max="12" value="4" aria-label="Compare trips by month" aria-valuetext="April" hidden>
+        <div class="trip-months" aria-hidden="true"><span>Jan</span><span>Dec</span></div>
+        <output>April · 84.2% fewer trips</output>
+      </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>The slowdown began in March</h2>
+        <p>January and February 2020 together had 294 more trips than the same months in 2019. March fell 49.2% year over year. April recorded just 12,612 rides, the lowest count in either year.</p>
+        <p>By October, volume had more than doubled from April but was still 59.2% below October 2019. A dispatcher using the full-year decline to adjust every month would miss both the spring low and the partial recovery.</p>
+        <p>For staffing, I’d start with the same month a year earlier and update that baseline with recent weeks. This comparison alone cannot isolate the effect of pandemic restrictions.</p>
+      </div>
+      <div>
+        <table id="trip-counts">
+          <caption>Trips in the sample</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">2019</th><th scope="col">2020</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Jan</th><td>77,313</td><td>76,255</td><td>−1.4%</td></tr>
+            <tr><th scope="row">Feb</th><td>77,374</td><td>78,726</td><td>+1.7%</td></tr>
+            <tr><th scope="row">Mar</th><td>89,688</td><td>45,565</td><td>−49.2%</td></tr>
+            <tr><th scope="row">Apr</th><td>79,829</td><td>12,612</td><td>−84.2%</td></tr>
+            <tr><th scope="row">May</th><td>84,168</td><td>15,618</td><td>−81.4%</td></tr>
+            <tr><th scope="row">Jun</th><td>80,349</td><td>22,092</td><td>−72.5%</td></tr>
+            <tr><th scope="row">Jul</th><td>79,007</td><td>28,129</td><td>−64.4%</td></tr>
+            <tr><th scope="row">Aug</th><td>81,141</td><td>29,010</td><td>−64.2%</td></tr>
+            <tr><th scope="row">Sep</th><td>76,516</td><td>30,265</td><td>−60.4%</td></tr>
+            <tr><th scope="row">Oct</th><td>82,129</td><td>33,488</td><td>−59.2%</td></tr>
+            <tr><th scope="row">Nov</th><td>79,395</td><td>24,501</td><td>−69.1%</td></tr>
+            <tr><th scope="row">Dec</th><td>79,437</td><td>25,586</td><td>−67.8%</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Year</th><td>966,346</td><td>421,847</td><td>−56.35%</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>My individual ACCY 593 notebook covered timestamp extraction, aggregation and Plotly charts. Codex read the monthly series from the saved plot and built the month selector.</p>
+      <p>The course prepared a roughly 1% random sample of <a href="https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips/m6dm-c72p">Chicago rideshare trips</a> and retained 2019 and 2020. Counts refer to sampled trips throughout.</p></div>
+    </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="airbnb.html">Next project <strong>Airbnb Listings</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+</body>
+</html>

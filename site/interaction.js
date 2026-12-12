@@ -118,26 +118,151 @@ function bindPeriodTabs(group) {
   list.hidden = false;
 }
 
-function bindCityPreview(preview) {
-  const select = preview.querySelector('select');
-  const price = preview.querySelector('output');
-  const bar = preview.querySelector('.city-track i');
-  const sales = preview.querySelector('[data-city-sales]');
-  const days = preview.querySelector('[data-city-days]');
-  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  const quantity = new Intl.NumberFormat('en-US');
-  const maximum = Math.max(...Array.from(select.options, option => Number(option.value)));
+// Comparative figures take their labels and values from the tables in the article.
+function bindMeasureChoice(figure, render) {
+  const choices = figure.querySelector('.measure-choice');
+  const buttons = Array.from(choices.querySelectorAll('button'));
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+      render(index, true);
+    });
+  });
+  render(0, false);
+  choices.hidden = false;
+}
 
+function bindComparison(figure) {
+  const table = figure.closest('article').querySelector('#' + figure.dataset.bars);
+  const columns = figure.dataset.columns.split(' ').map(Number);
+  const list = figure.querySelector('.measure-rows');
+  const notes = Array.from(figure.querySelectorAll('.measure-notes p'));
+  const rows = Array.from(table.tBodies[0].rows, row => {
+    const item = document.createElement('div');
+    const label = document.createElement('span');
+    const bar = document.createElement('i');
+    const value = document.createElement('strong');
+    label.textContent = row.cells[0].textContent;
+    bar.setAttribute('aria-hidden', 'true');
+    item.append(label, bar, value);
+    list.append(item);
+    return { item, value, cells: row.cells };
+  });
+
+  bindMeasureChoice(figure, (index, animate) => {
+    for (const row of rows) {
+      row.top = row.item.getBoundingClientRect().top;
+      row.text = row.cells[columns[index]].textContent;
+      row.amount = Number(row.text.replace(/[$,%B]/g, ''));
+    }
+    const max = Math.max(...rows.map(row => row.amount));
+    if (figure.hasAttribute('data-sort')) rows.sort((a, b) => b.amount - a.amount);
+    for (const row of rows) {
+      row.value.textContent = row.text;
+      row.item.style.setProperty('--share', row.amount / max);
+      row.item.classList.toggle('is-high', row.amount === max);
+      if (figure.hasAttribute('data-sort')) list.append(row.item);
+    }
+    if (animate && !reduceMotion.matches && figure.hasAttribute('data-sort')) {
+      for (const row of rows) {
+        row.motion?.cancel();
+        const move = row.top - row.item.getBoundingClientRect().top;
+        if (move) row.motion = row.item.animate?.(
+          [{ transform: 'translateY(' + move + 'px)' }, { transform: 'none' }],
+          { duration: 340, easing: 'cubic-bezier(.18,.86,.2,1)' }
+        );
+      }
+    }
+    notes.forEach((note, i) => { note.hidden = i !== index; });
+  });
+  figure.hidden = false;
+}
+
+function bindViews(figure) {
+  const views = Array.from(figure.querySelector('[aria-live]').children);
+  bindMeasureChoice(figure, (index, animate) => {
+    views.forEach((view, i) => { view.hidden = i !== index; });
+    if (animate) appear(views[index], 210);
+  });
+}
+
+function bindTripMonths(figure) {
+  const slider = figure.querySelector('input');
+  const values = figure.querySelectorAll('.trip-values strong');
+  const cursor = figure.querySelector('.trip-graph i');
+  const summary = figure.querySelector('output');
+  const rows = figure.closest('article').querySelector('#trip-counts').tBodies[0].rows;
+  const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' });
   function render() {
-    const city = select.selectedOptions[0];
-    const value = Number(city.value);
-    price.textContent = usd.format(value);
-    bar.style.setProperty('--share', value / maximum);
-    sales.textContent = quantity.format(Number(city.dataset.sales));
-    days.textContent = quantity.format(Number(city.dataset.days));
+    const index = slider.valueAsNumber - 1;
+    const month = monthName.format(new Date(2020, index, 1));
+    const cells = rows[index].cells;
+    const counts = [1, 2].map(column => Number(cells[column].textContent.replaceAll(',', '')));
+    cursor.style.left = (100 * index / (rows.length - 1)) + '%';
+    values.forEach((label, i) => {
+      label.textContent = cells[i + 1].textContent;
+      cursor.children[i].style.top = (100 - counts[i] / 1000) + '%';
+    });
+    const difference = (Math.abs(counts[1] / counts[0] - 1) * 100).toFixed(1);
+    const direction = counts[1] > counts[0] ? 'more' : 'fewer';
+    summary.textContent = month + ' · ' + difference + '% ' + direction + ' trips';
+    slider.setAttribute('aria-valuetext', month + ', ' + cells[1].textContent + ' in 2019, ' + cells[2].textContent + ' in 2020');
+  }
+  slider.addEventListener('input', render);
+  slider.hidden = false;
+  render();
+}
+
+function bindBenefits(figure) {
+  const select = figure.querySelector('select');
+  const dots = figure.querySelector('[data-yes]');
+  const legend = figure.querySelectorAll('.benefit-key strong');
+  const result = figure.querySelector('output');
+  function render() {
+    const yes = Number(select.value);
+    const rowEnd = Math.floor(yes / 50) * 10;
+    dots.setAttribute('d', 'M0 0H500V' + rowEnd + 'H' + (yes % 50 * 10) + 'v10H0Z');
+    legend[0].textContent = yes;
+    legend[1].textContent = 845 - yes;
+    result.textContent = select.selectedOptions[0].text + ' · ' + yes + ' of 845 workers (' + (100 * yes / 845).toFixed(1) + '%)';
   }
   select.closest('label').hidden = false;
-  select.addEventListener('input', render);
+  select.addEventListener('change', render);
+  render();
+}
+
+function bindCityPreview(preview) {
+  const cities = Array.from(preview.querySelectorAll('select'));
+  const result = preview.querySelector('output');
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' });
+  const quantity = new Intl.NumberFormat('en-US');
+  const options = Array.from(cities[0].options);
+  const maximum = Math.max(...options.map(option => Number(option.value)));
+  cities[1].replaceChildren(...options.map(option => option.cloneNode(true)));
+  cities[1].selectedIndex = options.findIndex(option => option.text === 'Urbana, IL');
+
+  function render() {
+    const [a, b] = cities.map(select => {
+      const city = select.selectedOptions[0];
+      const panel = select.closest('.market');
+      panel.querySelector('.market-numbers strong').textContent = usd.format(city.value);
+      panel.querySelector('.market-numbers span').textContent = quantity.format(city.dataset.sales) + ' sales';
+      panel.querySelector('.city-track i').style.setProperty('--share', city.value / maximum);
+      panel.querySelector('p b').textContent = city.dataset.days + ' days';
+      panel.querySelector('p span').textContent = quantity.format(city.dataset.pairs);
+      return city;
+    });
+    const price = a.value - b.value;
+    const days = a.dataset.days - b.dataset.days;
+    const cost = price ? usd.format(Math.abs(price)) + (price > 0 ? ' higher' : ' lower') : 'equal price';
+    const speed = days ? Math.abs(days) + (Math.abs(days) === 1 ? ' day' : ' days') + (days < 0 ? ' faster' : ' slower') : 'same time to contract';
+    result.textContent = a.text === b.text ? 'Choose a different city to compare markets.' : a.text.split(',')[0] + ' · ' + cost + ' and ' + speed;
+  }
+  cities.forEach(select => {
+    select.closest('label').hidden = false;
+    select.addEventListener('change', render);
+  });
   render();
 }
 
@@ -240,6 +365,10 @@ function initCaseInteractions(root = document) {
   const photoViewers = Array.from(root.querySelectorAll('.photo-viewer'), bindPhotoViewer);
   const photoNavigations = Array.from(root.querySelectorAll('.photo-category-nav'), bindPhotoCategoryNavigation);
   root.querySelectorAll('[data-periods]').forEach(bindPeriodTabs);
+  root.querySelectorAll('[data-bars]').forEach(bindComparison);
+  root.querySelectorAll('[data-views]').forEach(bindViews);
+  root.querySelectorAll('[data-months]').forEach(bindTripMonths);
+  root.querySelectorAll('[data-benefits]').forEach(bindBenefits);
   root.querySelectorAll('[data-city-preview]').forEach(bindCityPreview);
 
   let observer;

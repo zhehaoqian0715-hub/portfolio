@@ -195,27 +195,6 @@
   transition: transform .32s var(--ease);
 }
 .period-switch button:active { transform: scale(.975); }
-.city-head { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
-.city-price-label { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 650; }
-.city-select { display: flex; align-items: center; gap: .5rem; min-width: 0; color: var(--muted); font-size: .88rem; }
-.city-select select { min-width: 0; }
-.city-scale { margin: .45rem 0 1.05rem; color: var(--muted); font-size: .82rem; }
-.city-measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
-.city-measures div { border-top: 1px solid var(--line); padding-top: .68rem; }
-.city-measures dt { font-size: .84rem; line-height: 1.35; color: var(--muted); }
-.city-measures dd { margin: .16rem 0 0; font-size: 1.24rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.city-select select {
-  max-width: 100%;
-  min-height: 2.65rem;
-  color: var(--ink);
-  background: white;
-  border: 1px solid #dce2ec;
-  border-radius: .55rem;
-  padding: .3rem .6rem;
-  font-size: .87rem;
-  font-weight: 650;
-}
-.city-price { display: block; margin: .38rem 0 .56rem; font-size: clamp(2.65rem,5.4vw,4.45rem); font-variant-numeric: tabular-nums; line-height: 1.05; letter-spacing: -.065em; font-weight: 690; }
 .city-track { background: #eaedf4; height: .46rem; overflow: hidden; border-radius: .24rem; }
 .city-track i { transform: scaleX(var(--share,.27)); }
 
@@ -283,14 +262,11 @@
 .timing-panel .figure-note { margin: .8rem 0 0; }
 @media (hover:hover) and (pointer:fine) {
   .period-switch button:hover { color: var(--accent-hover); background-color: #dce4ff66; }
-  .city-select select:hover { border-color: #aebeed; }
 }
 @media (max-width: 730px) {
   .period-panel { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 390px) {
-  .city-head { align-items: start; flex-direction: column; gap: .3rem; }
-  .city-select, .city-select select { width: 100%; }
   .period-switch { width: 100%; }
   .period-switch button { font-size: .8rem; padding-inline: .3rem; }
 }

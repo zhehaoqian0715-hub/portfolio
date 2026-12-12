@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="editorial.css?v=7">
-<link rel="stylesheet" href="interaction.css?v=6">
-<script src="interaction.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,13 +21,12 @@
   <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
 </nav></header>
 <main id="main">
-  <article class="project-case">
+  <article class="project-case payments">
     <div class="case-hero case-intro">
       <div>
         <a class="back" href="index.html#work">Back to selected work</a>
-        <p class="eyebrow">Financial operations · SQL and Python</p>
         <h1>Chicago Procurement Payment Reconciliation</h1>
-        <p class="lede">Which contract version can be verified for a payment on its check date?</p>
+        <p class="lede">Joining Chicago’s 2025 payments to every contract revision inflated a test report by <strong>$23.22 billion</strong>. Which version could a reviewer have verified on the check date?</p>
         <nav class="case-nav" aria-label="Case study sections">
           <a class="pill" href="#comparison">Compare the methods</a>
           <a href="#case">See a payment example</a>
@@ -40,7 +40,7 @@
           <div><dt>Direct vouchers</dt><dd>45,990</dd></div>
           <div><dt>Contract review</dt><dd>15,913</dd></div>
         </dl>
-        <p class="figure-note">The three groups tie to the source line count and net amount across all 248 observed check dates.</p>
+        <p class="figure-note">The ledger matches the source line count and net amount on all 248 check dates.</p>
       </figure>
     </div>
 
@@ -57,7 +57,7 @@
         <section class="period-panel" id="panel-contract-join" role="tabpanel" aria-labelledby="tab-contract-join">
           <div class="period-evidence">
             <h3>Contract-number join</h3>
-            <p>Each payment was joined to all versions with the same contract number. This produced <strong>306,830 extra join rows</strong> and <strong>$23.22B</strong> of net reporting inflation in the test query.</p>
+            <p>60,053 payment lines matched several contract rows. The join added <strong>306,830 rows</strong> to the test report, counting the same dollars repeatedly. The discrepancy arose in the query and provides no evidence of actual overpayment.</p>
           </div>
           <figure class="timing-panel">
             <figcaption>Baseline output</figcaption>
@@ -85,7 +85,7 @@
         <p>The analysis uses 2025 payment lines from Chicago’s open data and contract histories frozen on December 6, 2026.</p>
       </div>
       <div class="workflow-grid">
-        <div><h3>Preserve the source line</h3><p>Use the published payment ID to keep each source row distinct. Voucher numbers can repeat.</p></div>
+        <div><h3>Preserve the source line</h3><p>The 116,130 lines share just 97,374 voucher numbers. Keep the published row ID so a voucher with multiple lines retains each amount.</p></div>
         <div><h3>Check the contract history</h3><p>Check the latest approval strictly before the payment date for uniqueness, contract term, and vendor agreement.</p></div>
         <div><h3>Route uncertain records</h3><p>Keep vendor conflicts, expired terms, and ambiguous approval dates in a review queue with a primary reason. Trace totals back to the source by check date.</p></div>
       </div>
@@ -98,7 +98,7 @@
           <tr><th scope="row">Total</th><td>116,130</td><td>$10,683,172,863.51</td></tr>
         </tbody>
       </table>
-      <p class="figure-note">The rule linked <strong>77.31%</strong> of the 70,140 non-direct-voucher payment lines to an eligible contract version. The review queue records the items that need further evidence.</p>
+      <p class="figure-note">The rule linked <strong>77.31%</strong> of the 70,140 non-direct-voucher payment lines to an eligible contract version. Those matches cover 83.62% of the net dollars in that group.</p>
     </section>
 
     <section class="case-section" id="case" aria-labelledby="example-title">
@@ -106,19 +106,48 @@
         <h2 id="example-title">One payment, four contract rows</h2>
         <p>On January 16, 2025, a <strong>$10,515,483.69</strong> payment under contract 173521 joined to four contract rows. The result showed <strong>$42,061,934.76</strong> for that line.</p>
       </div>
-      <p>The date-based rule retained revision 2, approved December 1, 2023. Revision 3 was approved on January 6, 2026, after the check date.</p>
+      <ol class="revision-order" aria-label="Approvals and payment for contract 173521, in date order">
+        <li><time datetime="2021-11-09">Nov 9, 2021</time><strong>Original</strong>Term ended in 2022</li>
+        <li><time datetime="2023-01-06">Jan 6, 2023</time><strong>Revision 1</strong>Later superseded</li>
+        <li class="chosen"><time datetime="2023-12-01">Dec 1, 2023</time><strong>Revision 2</strong>Latest prior approval</li>
+        <li class="chosen"><time datetime="2025-01-16">Jan 16, 2025</time><strong>Check issued</strong>$10,515,483.69</li>
+        <li><time datetime="2026-01-06">Jan 6, 2026</time><strong>Revision 3</strong>Approved after payment</li>
+      </ol>
+      <p>Revision 2 was the last approval before the check and its term ran through December 2025. Choosing the newest version in today’s file would bring in a revision approved almost a year after payment.</p>
       <p class="case-sources"><a href="https://webapps1.chicago.gov/vcsearch/city/contracts/173521">Chicago contract 173521</a></p>
+    </section>
+
+    <section class="case-section" aria-labelledby="review-title">
+      <div class="case-heading">
+        <h2 id="review-title">Where I’d start the review</h2>
+        <p>Two checks account for 14,495 of the 15,913 open lines. I’d separate vendor identity questions from contract timing so each reviewer can request the right evidence.</p>
+      </div>
+      <table aria-label="First review steps for all 15,913 lines">
+        <thead><tr><th scope="col">Primary reason</th><th scope="col">Lines</th><th scope="col">Evidence to request</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Name differs on selected version</th><td>8,880</td><td>Vendor master and remittance instructions</td></tr>
+          <tr><th scope="row">Check after recorded end date</th><td>5,615</td><td>Invoice dates, service period and closeout terms</td></tr>
+          <tr><th scope="row">Name appears on an earlier version</th><td>875</td><td>Approved payee change or assignment</td></tr>
+          <tr><th scope="row">Tied or same-day approvals</th><td>527</td><td>Approval sequence and payment timestamps</td></tr>
+          <tr><th scope="row">No public contract</th><td>16</td><td>Purchase order in the accounting system</td></tr>
+        </tbody>
+      </table>
+      <p>Removing periods and commas would make 1,124 flagged names agree, including a $45 million line with a single comma difference. I’d prioritize those records for a payee check and require confirmation before accepting a match.</p>
     </section>
 
     <section class="case-section" aria-labelledby="evidence-title">
       <div class="case-heading">
-        <h2 id="evidence-title">Verification and scope</h2>
+        <h2 id="evidence-title">What the public record can prove</h2>
         <p>An independent replay checked accepted links and the review population. Fourteen selected payment lines matched City API records during a separate sample check.</p>
       </div>
       <p>The results measure source reconciliation and contract traceability. Assessing payment compliance would require approved invoices, vendor master records, and authorization records.</p>
-      <p class="figure-note">I chose this project to show how a payment control can be tested against public records and directed the portfolio presentation. Codex implemented and ran the reconciliation against the frozen public-data snapshot.</p>
+      <p class="figure-note">Checking vouchers and reconciling accounts during a finance internship led me to ask which contract revision supported a payment. I chose the question and directed this case study. Codex implemented and ran the Python and SQLite reconciliation on public records.</p>
       <p class="case-sources"><a href="https://data.cityofchicago.org/Administration-Finance/Payments/s4vu-giwb">City of Chicago payments</a><a href="https://data.cityofchicago.org/Administration-Finance/Contracts/rsxa-ify5">City of Chicago contracts</a></p>
     </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="campus-comps.html">Next project <strong>Campus Comps</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
   </article>
 </main>
 <footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>

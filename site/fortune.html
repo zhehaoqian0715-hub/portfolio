@@ -1,13 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fortune 1000 profitability | Zhehao Qian</title><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet"><link rel="stylesheet" href="editorial.css?v=4"></head>
-<body class="editorial"><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation">
-<a class="wordmark" href="./index.html">Zhehao Qian</a><div><a href="./index.html#work">Work</a><a href="./index.html#about">About</a></div>
-</nav></header><main id="main"><article class="detail"><a class="back" href="index.html#work">← All work</a><p class="eyebrow">Financial visualization</p>
-<h1>Fortune 1000 profitability</h1><p class="lede">A ranked view of profits with revenue as context.</p><p class="role">Individual coursework · Tableau workbook</p>
-<section><h2>Approach</h2><p>Prepared worksheets for profit, losses, sector composition, employees, and rank. This web view reproduces the top-profit ranking from the source CSV.</p></section>
-<section><h2>Results</h2>
-<p>Berkshire Hathaway led this sample by profit at $81.42 billion. Apple reported slightly more revenue and $55.26 billion in profit.</p>
-<figure class="results-chart labelled-chart"><figcaption>Profit for the five highest-profit companies ($B)</figcaption><div class="chart-row"><span>Berkshire Hathaway</span><div class="chart-track" aria-hidden="true"><span style="width:100.00%"></span></div><span>81.42</span></div><div class="chart-row"><span>Apple</span><div class="chart-track" aria-hidden="true"><span style="width:67.87%"></span></div><span>55.26</span></div><div class="chart-row"><span>Microsoft</span><div class="chart-track" aria-hidden="true"><span style="width:48.19%"></span></div><span>39.24</span></div><div class="chart-row"><span>JPMorgan Chase</span><div class="chart-track" aria-hidden="true"><span style="width:44.74%"></span></div><span>36.43</span></div><div class="chart-row"><span>Alphabet</span><div class="chart-track" aria-hidden="true"><span style="width:42.18%"></span></div><span>34.34</span></div></figure><table aria-label="Fortune 1000 profitability results"><thead><tr><th scope="col">Company</th><th scope="col">Profit ($B)</th><th scope="col">Revenue ($B)</th></tr></thead><tbody><tr><th scope="row">Berkshire Hathaway</th><td>81.42</td><td>254.62</td></tr><tr><th scope="row">Apple</th><td>55.26</td><td>260.17</td></tr><tr><th scope="row">Microsoft</th><td>39.24</td><td>125.84</td></tr><tr><th scope="row">JPMorgan Chase</th><td>36.43</td><td>142.42</td></tr><tr><th scope="row">Alphabet</th><td>34.34</td><td>161.86</td></tr></tbody></table>
-<p class="source">Source: ACCY 593 Fortune 1000 CSV and saved Tableau worksheets.</p></section>
-<section><h2>How to read these results</h2><p>This is a single dataset snapshot. Absolute profit is sensitive to company size, so margins answer a separate question.</p></section></article></main><footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune 1000 profitability | Zhehao Qian</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css?v=9">
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation">
+  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
+  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
+</nav></header>
+<main id="main">
+  <article class="project-case study study-fortune">
+    <div class="case-hero case-intro">
+      <div>
+        <a class="back" href="index.html#work">Back to selected work</a>
+        <h1>Fortune 1000 profitability</h1>
+        <p class="lede">Apple earned <strong>$16.02 billion more</strong> than Microsoft. For each $100 of revenue, Microsoft kept about $9.94 more in profit. Which measure belongs in a peer comparison?</p>
+        <p class="study-method">I ranked companies by reported profit in Tableau, then compared the same five firms on profit divided by revenue. Switching measures keeps the peer group fixed.</p>
+      </div>
+      <figure class="study-plot" data-bars="profit-leaders" data-columns="2 3" data-sort hidden>
+        <figcaption>Five profit leaders, ranked two ways</figcaption>
+        <div class="measure-choice" role="group" aria-label="Comparison metric" hidden>
+          <button type="button" aria-pressed="true">Profit</button>
+          <button type="button" aria-pressed="false">Profit margin</button>
+        </div>
+        <div class="measure-rows"></div>
+        <div class="measure-notes" aria-live="polite"><p hidden>Apple ranks second by profit. Its revenue was more than twice Microsoft’s.</p><p hidden>Microsoft moves up to second. Apple and Alphabet are just 0.02 percentage points apart.</p></div>
+      </figure>
+    </div>
+
+    <section class="case-section study-evidence">
+      <div>
+        <h2>Scale changes the story</h2>
+        <p>Berkshire Hathaway earned $26.16 billion more than Apple on $5.56 billion less revenue. It leads on both measures within this group.</p>
+        <p>For a capital allocation review, I’d use dollar profit to size the business, then compare margins with firms in the same industry. A bank and a technology company earn revenue in very different ways.</p>
+      </div>
+      <div>
+        <table id="profit-leaders" class="wide-study">
+          <caption>The five largest reported profits</caption>
+          <thead><tr><th scope="col">Company</th><th scope="col">Revenue</th><th scope="col">Profit</th><th scope="col">Margin</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Berkshire Hathaway</th><td>$254.62B</td><td>$81.42B</td><td>31.98%</td></tr>
+            <tr><th scope="row">Apple</th><td>$260.17B</td><td>$55.26B</td><td>21.24%</td></tr>
+            <tr><th scope="row">Microsoft</th><td>$125.84B</td><td>$39.24B</td><td>31.18%</td></tr>
+            <tr><th scope="row">JPMorgan Chase</th><td>$142.42B</td><td>$36.43B</td><td>25.58%</td></tr>
+            <tr><th scope="row">Alphabet</th><td>$161.86B</td><td>$34.34B</td><td>21.22%</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">Margins use the original values in millions before rounding. Of 1,000 companies, 998 reported a profit figure and 144 of those reported a loss.</p>
+      </div>
+    </section>
+
+    <section class="case-section study-credit" aria-labelledby="credits">
+      <h2 id="credits">Sources &amp; my role</h2>
+      <div><p>My individual ACCY 593 Tableau workbook examines profit, losses and company rankings. Codex recalculated these five rows from the workbook’s CSV and built the web comparison.</p>
+      <p>The historical Fortune 1000 file supplied for the course is labeled 2021. The figures describe that file and do not reflect current earnings.</p></div>
+    </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="chicago-trips.html">Next project <strong>Chicago Trips</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+</body>
+</html>

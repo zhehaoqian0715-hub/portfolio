@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="editorial.css?v=9">
-<link rel="stylesheet" href="interaction.css?v=6">
-<script src="interaction.js?v=7" defer></script>
+<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="studies.css?v=1">
+<script src="interaction.js?v=11" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,9 +25,8 @@
     <div class="case-intro case-hero motion-intro">
       <div>
         <a class="back" href="index.html#work">Back to selected work</a>
-        <p class="eyebrow">Independent project · Financial analytics</p>
         <h1 class="motion-heading"><span>U.S. Retail Operating</span> <span>Risk Early Warning</span></h1>
-        <p class="lede">Can earnings releases move up a weekly analyst review without expanding review capacity?</p>
+        <p class="lede">Can analysts spot a potential margin decline sooner? At equal capacity, early earnings releases moved <strong>135 of 669 shared reviews</strong> forward. Those cases gained a median of seven days.</p>
         <nav class="case-nav" aria-label="Case study sections">
           <a class="pill" href="#results">Explore results</a><a href="#method">Method</a><a href="#case">SEC filings</a>
         </nav>
@@ -73,7 +73,7 @@
     <section class="case-section" id="results" aria-labelledby="results-title">
       <div class="case-heading">
         <h2 id="results-title">Earlier review at equal capacity</h2>
-        <p>Across both periods, the two-stage policy moved some shared cases forward by a median of <strong>7 calendar days</strong>. The number of confirmed declines caught was close under the two policies.</p>
+        <p>Both queues reviewed the same number of cases each Friday for a potential decline of at least one percentage point in operating margin. One used early releases. The other waited for quarterly or annual filings.</p>
       </div>
 
       <div class="results-workbench" data-periods data-reveal>
@@ -84,10 +84,9 @@
 
         <section class="period-panel" id="panel-backtest" role="tabpanel" aria-labelledby="tab-backtest">
           <div class="period-evidence">
-            <p class="eyebrow">2022–2025 · Out-of-sample backtest</p>
             <h3>745 reviews per policy</h3>
             <p>The two-stage queue caught <strong>366 of 468</strong> observed declines, versus <strong>365 of 468</strong> for the formal-only queue. That is 102 versus 103 misses across 1,180 labeled forecasts from 80 scored issuers.</p>
-            <p>The issuer-resampled 95% interval for the change in recall was <strong>−2.7 to +3.1 percentage points</strong>. At caps of 3 and 8 matched reviews per week, the two-stage queue missed 4 and 2 more events, respectively.</p>
+            <p>Resampling companies gave a 95% interval of <strong>−2.7 to +3.1 percentage points</strong> for the change in the share of declines caught. The interval includes zero, so the one additional catch could reflect sampling variation.</p>
           </div>
           <figure class="timing-panel">
             <figcaption>Timing for 669 shared cases</figcaption>
@@ -100,7 +99,6 @@
 
         <section class="period-panel" id="panel-holdout" role="tabpanel" aria-labelledby="tab-holdout">
           <div class="period-evidence">
-            <p class="eyebrow">2026 · Frozen-model time holdout</p>
             <h3>159 reviews per policy</h3>
             <p>The frozen models scored 247 previously unscored issuer-quarters from 70 issuers. By December 2, 2026 (ET), <strong>181 outcomes were known</strong> and <strong>66 were still unresolved</strong>.</p>
             <p>The two-stage queue caught <strong>24 of 26</strong> confirmed declines and missed 2. The formal-only queue caught <strong>23 of 26</strong> and missed 3. The resampled interval included zero, so the one-event difference remains uncertain.</p>
@@ -116,10 +114,27 @@
       </div>
     </section>
 
+    <section class="case-section" aria-labelledby="capacity">
+      <div class="case-heading">
+        <h2 id="capacity">Would I change the review process?</h2>
+        <p>I’d pilot the earlier queue for teams that can use the extra preparation time. I’d keep the formal filing check and track delayed reviews alongside early ones.</p>
+      </div>
+      <p>In the 2022–2025 backtest, the advantage in declines caught disappears when staffing changes. With a cap of five, the early queue gained one catch. With three or eight, it lost ground.</p>
+      <table aria-label="Confirmed declines caught at matched weekly review volumes in the backtest">
+        <thead><tr><th scope="col">Weekly cap</th><th scope="col">Reviews per policy</th><th scope="col">Formal only</th><th scope="col">Two-stage</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">3</th><td>499</td><td>269</td><td>265</td><td>−4</td></tr>
+          <tr><th scope="row">5</th><td>745</td><td>365</td><td>366</td><td>+1</td></tr>
+          <tr><th scope="row">8</th><td>986</td><td>432</td><td>430</td><td>−2</td></tr>
+        </tbody>
+      </table>
+      <p class="figure-note">Each row uses matched actual review counts for both policies. At five slots, 23 shared cases moved later, including 10 confirmed declines.</p>
+    </section>
+
     <section class="case-section" id="method" aria-labelledby="method-title">
       <div class="case-heading">
         <h2 id="method-title">How the comparison worked</h2>
-        <p>I focused this research project on whether earlier filing data could improve review timing at equal capacity. I used Codex to implement the filing pipeline and compare the two review policies using public SEC disclosures.</p>
+        <p>I set the research question and chose review timing at equal capacity as the comparison. Codex implemented the filing pipeline and replayed the two queues using public SEC disclosures.</p>
       </div>
       <div class="workflow-grid" data-reveal>
         <div><h3>Define the risk</h3><p>Predict whether next quarter’s GAAP operating margin will fall by at least 1 percentage point versus the same fiscal quarter a year earlier.</p></div>
@@ -142,6 +157,10 @@
       <p>The filing also shows adjusted operating margin rising from 3.7% to 4.5%, as the prior-year adjustment removed a settlement benefit. That difference illustrates why a flagged case still calls for a review of filing details.</p>
       <p class="case-sources"><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm">Target earnings exhibit</a><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000022/tgt-20260502.htm">Target outcome filing</a></p>
     </section>
+    <nav class="study-links" aria-label="More work">
+      <a href="index.html#work">All projects</a>
+      <a data-read href="starbucks.html">Next project <strong>Rewards Spending</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
+    </nav>
   </article>
 </main>
 <footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
