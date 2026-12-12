@@ -1,10 +1,8 @@
-html:has(.photography) { --paper: #faf9f6; }
 html:has(.photo-viewer[open]) { overflow: hidden; }
 
 .photography {
   --photo-gap: clamp(1rem, 2.45vw, 2.15rem);
   --photo-navigation-height: 2.75rem;
-  max-width: 1120px;
   margin-inline: auto;
   padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
 }

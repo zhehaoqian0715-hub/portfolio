@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
 <title>Starbucks Rewards spending | Zhehao Qian</title>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="editorial.css?v=9">
-<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="editorial.css?v=11">
+<link rel="stylesheet" href="interaction.css?v=9">
 <link rel="stylesheet" href="studies.css?v=1">
 <script src="interaction.js?v=11" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main navigation">
-  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
-  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
-</nav></header>
+<header class="folio-masthead">
+  <a class="folio-monogram" href="index.html#work" aria-label="Zhehao Qian home">ZQ</a>
+  <nav class="folio-nav" aria-label="Portfolio">
+    <a href="index.html#selected-work" aria-current="page">Work</a>
+    <a href="photography.html">Photos</a>
+    <a href="index.html#about">About</a>
+  </nav>
+</header>
 <main id="main">
   <article class="project-case study study-starbucks">
     <div class="case-hero case-intro">
       <div>
-        <a class="back" href="index.html#work">Back to selected work</a>
+        <a class="back" href="index.html#selected-work">All projects</a>
         <h1>Starbucks Rewards spending</h1>
         <p class="lede">Which group would you design a loyalty offer for? Shoppers earning over $100k had the largest typical purchase. The <strong>$60k–$80k group</strong> accounted for the most dollars.</p>
         <p class="study-method">In pandas, I linked purchase events to member profiles by ID and grouped 123,957 matched transactions by reported income.</p>
@@ -68,7 +70,7 @@
       <p>The <a href="https://github.com/bdi475/datasets/tree/main/starbucks-rewards">course files</a> adapt the Udacity Starbucks Rewards dataset. The course filter excluded profiles without a recorded gender. I excluded offer events. The comparisons alone cannot establish how an offer changed purchases.</p></div>
     </section>
     <nav class="study-links" aria-label="More work">
-      <a href="index.html#work">All projects</a>
+      <a href="index.html#selected-work">All projects</a>
       <a data-read href="fortune.html">Next project <strong>Fortune 1000</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </article>

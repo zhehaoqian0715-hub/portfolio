@@ -9,7 +9,8 @@
   let switchId = 0;
 
   function preserveScrollPosition() {
-    const offset = window.scrollY;
+    if (home.hidden) return;
+    const offset = window.scrollY - home.offsetTop;
     home.style.minBlockSize = offset > 0 ? `calc(100dvh + ${Math.ceil(offset)}px)` : '';
   }
 
@@ -21,7 +22,10 @@
     link.dataset.read = '';
     link.setAttribute('aria-label', project.title);
     link.style.setProperty('--print-delay', Math.min(index, 5) * 18 + 'ms');
+    link.style.setProperty('--print-ink', project.color);
 
+    const sleeve = document.createElement('span');
+    sleeve.className = 'folio-sleeve';
     const face = document.createElement('span');
     face.className = 'folio-print-face';
     const image = document.createElement('img');
@@ -32,6 +36,7 @@
     image.height = 620;
     image.decoding = 'sync';
     face.append(image);
+    sleeve.append(face);
 
     const caption = document.createElement('span');
     caption.className = 'folio-print-meta';
@@ -51,13 +56,11 @@
     const details = document.createElement('span');
     details.className = 'folio-result-details';
     details.append(caption, summary, finding);
-    link.append(face, details);
+    link.append(sleeve, details);
     return link;
   }
 
-  const orderedProjects = [...projects].sort((first, second) =>
-    (first.homeOrder ?? Number.MAX_SAFE_INTEGER) - (second.homeOrder ?? Number.MAX_SAFE_INTEGER)
-  );
+  const orderedProjects = [...projects].sort((a, b) => a.homeOrder - b.homeOrder);
   grid.append(...orderedProjects.map(makePrint));
 
   bindTabs(tabs, (index, animate) => {
@@ -99,5 +102,4 @@
   });
 
   tablist.hidden = false;
-  document.getElementById('folio-wall-link').hidden = false;
 })();

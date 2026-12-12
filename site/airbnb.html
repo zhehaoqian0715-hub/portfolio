@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
 <title>Airbnb listing economics | Zhehao Qian</title>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="editorial.css?v=9">
-<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="editorial.css?v=11">
+<link rel="stylesheet" href="interaction.css?v=9">
 <link rel="stylesheet" href="studies.css?v=1">
 <script src="interaction.js?v=11" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main navigation">
-  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
-  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
-</nav></header>
+<header class="folio-masthead">
+  <a class="folio-monogram" href="index.html#work" aria-label="Zhehao Qian home">ZQ</a>
+  <nav class="folio-nav" aria-label="Portfolio">
+    <a href="index.html#selected-work" aria-current="page">Work</a>
+    <a href="photography.html">Photos</a>
+    <a href="index.html#about">About</a>
+  </nav>
+</header>
 <main id="main">
   <article class="project-case study study-airbnb">
     <div class="case-hero case-intro">
       <div>
-        <a class="back" href="index.html#work">Back to selected work</a>
+        <a class="back" href="index.html#selected-work">All projects</a>
         <h1>Airbnb listing economics</h1>
         <p class="lede">How much more does an entire home cost in Cambridge, Massachusetts? The average gap falls from <strong>$106.56 to $60.85</strong> when both options have one bedroom.</p>
         <p class="study-method">I grouped 381 Airbnb listings by room type in SQLite. A second query restricts the comparison to one bedroom to see how much the mix of homes matters.</p>
@@ -79,7 +81,7 @@
       <p>The <a href="https://github.com/bdi475/datasets/blob/main/case-studies/airbnb-sql/CambridgeMassachusetts.csv">Cambridge course snapshot</a> supplies listed prices. The analysis gives every listing the same weight.</p></div>
     </section>
     <nav class="study-links" aria-label="More work">
-      <a href="index.html#work">All projects</a>
+      <a href="index.html#selected-work">All projects</a>
       <a data-read href="chicago-vehicles.html">Next project <strong>Rideshare Fleet</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </article>

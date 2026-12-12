@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
 <title>Chicago rideshare vehicles | Zhehao Qian</title>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="editorial.css?v=9">
-<link rel="stylesheet" href="interaction.css?v=8">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="editorial.css?v=11">
+<link rel="stylesheet" href="interaction.css?v=9">
 <link rel="stylesheet" href="studies.css?v=1">
 <script src="interaction.js?v=11" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main navigation">
-  <a class="wordmark" href="index.html#work">Zhehao Qian</a>
-  <div><a href="index.html#work">Work</a><a href="index.html#about">About</a></div>
-</nav></header>
+<header class="folio-masthead">
+  <a class="folio-monogram" href="index.html#work" aria-label="Zhehao Qian home">ZQ</a>
+  <nav class="folio-nav" aria-label="Portfolio">
+    <a href="index.html#selected-work" aria-current="page">Work</a>
+    <a href="photography.html">Photos</a>
+    <a href="index.html#about">About</a>
+  </nav>
+</header>
 <main id="main">
   <article class="project-case study study-chicago-vehicles">
     <div class="case-hero case-intro">
       <div>
-        <a class="back" href="index.html#work">Back to selected work</a>
+        <a class="back" href="index.html#selected-work">All projects</a>
         <h1>Chicago rideshare vehicles</h1>
         <p class="lede">Which make averages the most rides per monthly record? <strong>BYD leads with only 94 records.</strong> Require at least 1,000 records per make and Tesla moves into first place.</p>
         <p class="study-method">I used pandas to group 2,322,471 Chicago vehicle records by make. The ranking divides each make’s total trips by its monthly records from March 2015 through July 2024.</p>
@@ -107,7 +109,7 @@
       <p>The <a href="https://github.com/bdi475/datasets/blob/main/chicago-ridesharing-vehicles-202409.zip">course extract</a> is a filtered version of the <a href="https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Vehicles/bc6b-sq4u">City of Chicago vehicle reports</a>. Make names follow the extract.</p></div>
     </section>
     <nav class="study-links" aria-label="More work">
-      <a href="index.html#work">All projects</a>
+      <a href="index.html#selected-work">All projects</a>
       <a data-read href="chicago-procurement-reconciliation.html">Next project <strong>Chicago Payments</strong><svg aria-hidden="true" width="21" height="13" viewBox="0 0 21 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h20m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </article>

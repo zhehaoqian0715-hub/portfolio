@@ -144,3 +144,27 @@
 - Kept the custom covers and existing project order. Each project now has a short description, with a finding revealed on hover or focus and both texts available on touch devices. Updated About with the background to the payments question and a visible contact address.
 - Reviewed the desktop and narrow layouts. Walked through all nine case pages at 320 CSS pixels, checked chart controls, confirmed that the reader returns to the original card and verified all four photo categories and 31 photos.
 - Checked local URLs, internal anchors, accessible control references and JavaScript syntax. Verified both Target filings on the SEC site. Changes remain local.
+
+## 2026-12-12 · One project index
+
+The owner approved retiring Project Wall. Codex worked locally on the homepage, shared navigation, and case reader. The homepage is the project index. Existing links to `#project-wall` lead to Selected work. Direct case and gallery pages share the homepage masthead, paper color and local fonts. The nine covers, project order, research and photo groups are unchanged.
+
+### Motion review
+
+| Before | After | Why |
+| --- | --- | --- |
+| The covers moved up 3 px while an additional book interaction lived in the separate wall. | The selected cover lifts 10 px in 220 ms and the finding appears in 235 ms after a 35 ms pause (`site/portfolio-home.css:285–303,337–351`). | Visitors can read the result where they choose the project. The title stays in place. |
+| A page swap separated a cover from its detail. | The cover opens into the first chart in 360 ms. The return takes 270 ms. A shorter movement brings the card back when the chart is offscreen (`site/case-reader.js:36–63`, `site/portfolio-home.css:442–495`). | The chart identifies the selected project and the navigation stays still. |
+| Focus could animate the finding. | Keyboard focus reveals it immediately. Keyboard navigation and reduced motion bypass the cover movement (`site/portfolio-home.css:277–303`, `site/case-reader.js:38–41`). | Readers can tab through the projects without waiting for motion. |
+
+**Verdict**
+
+- **Interruptibility and timing.** A new route cancels the previous transition and clears both snapshot markers. The reader keeps the current screen in place while it loads the article.
+- **Origin and cohesion.** The Impeccable motion reviewer returned **ship** for Chicago Payments hover, leave, open and return at 1000 × 760. The sampled frames show a brief background fade on return. The chart remains legible throughout.
+- **Accessibility.** The four reduced-motion captures changed state immediately. All nine cases opened at 320 CSS pixels with no horizontal page overflow and returned focus to their originating cards.
+
+**Approve** for the sampled interactions. The captures do not measure live frame rates or physical phone performance.
+
+### Navigation checks
+
+Codex checked the old wall link, desktop and mobile layouts, browser history, section anchors, the next project link, the About dialog during reading, and the photo viewer. The local check covered 93 URLs, both fonts, the license file, the nine-case sequence, the no-script order, ARIA references and 31 distinct photographs. No deployment or submission was made.
