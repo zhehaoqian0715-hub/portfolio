@@ -42,6 +42,20 @@
   // The stack waits for the visitor. Changing a print never starts a timer.
   const deck = document.querySelector('.prints');
   const slides = Array.from(deck.querySelectorAll('.print-stack a'));
+  const portrait = deck.querySelector('.portrait-link');
+  const viewer = document.querySelector('.portrait-view');
+  if (typeof viewer.showModal === 'function') {
+    portrait.setAttribute('aria-haspopup', 'dialog');
+    portrait.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.showModal();
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+
   const controls = deck.querySelector('.print-controls');
   const caption = deck.querySelector('.print-caption');
   const count = deck.querySelector('.print-count');

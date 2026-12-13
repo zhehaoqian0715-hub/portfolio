@@ -1,6 +1,6 @@
 ---
 name: "Zhehao Qian | Life and work"
-description: "A personal portfolio of photographs, records, writing and analytical work on cool white paper."
+description: "A personal portfolio of photographs, records, experiments and analytical work on cool white paper."
 colors:
   accent: "#1645d8"
   accent-hover: "#0d32a9"
@@ -32,12 +32,6 @@ typography:
     fontWeight: 730
     lineHeight: 1.3
     letterSpacing: "-.03em"
-  essay:
-    fontFamily: '"Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif'
-    fontSize: "clamp(1.42rem, 2.3vw, 2rem)"
-    fontWeight: 600
-    lineHeight: 1.45
-    letterSpacing: ".01em"
   introduction:
     fontFamily: 'Manrope, "Helvetica Neue", Arial, sans-serif'
     fontSize: "clamp(1.04rem, 1.47vw, 1.28rem)"
@@ -167,7 +161,6 @@ Manrope is the local variable face for English text, with Helvetica Neue, Arial 
 
 - **Display** (790, 4.5–6rem, 0.98) sets the English name. The smaller Chinese name (550, .22em) stays together beside the surname.
 - **Headline** (790, 2.4–3.6rem, 1.08) marks a section. **Title** (730, 1.15–1.54rem, 1.3) identifies an individual venture.
-- **Essay** (600, 1.42–2rem, 1.45) uses Songti SC with Source Han Serif SC and Noto Serif CJK SC fallbacks. It leaves room around Chinese punctuation.
 - **Introduction** (485, 1.04–1.28rem, 1.55) fits a short paragraph (38ch). **Body** (400, 1rem, 1.55) carries descriptions. Longer passages have more width (60–62ch).
 - **Label** (650, .94rem) serves navigation and print captions. **Link** (680, .94rem) adds weight to actions. **Detail** (400, .9rem, 1.45) keeps case summaries compact.
 - **Counter** (400, .78rem) uses JetBrains Mono with system monospace fallbacks for the current photo and total.
@@ -183,7 +176,7 @@ The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
 - At 900px and below, use three album columns. Move each case description below its title and keep its cover at the left.
 - At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem) and use two columns of square photo previews. Reduce the masthead height (4.9rem to 3.7rem).
-- At 640px and below, distribute the six navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
+- At 640px and below, distribute the five navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
 ## Elevation & Depth
 
@@ -199,7 +192,7 @@ Photographs, release covers and case graphics have square corners. The two photo
 
 ### Masthead and links
 
-Pair the original ZQ drawing with six text links. The current link has a cobalt underline (2px). Hover turns links blue. Keyboard focus has a visible outline (2px with 4px offset). A horizontal arrow leads to a gallery or case, and a diagonal arrow signals a release, external site or email.
+Pair the original ZQ drawing with five text links. The current link has a cobalt underline (2px). Hover turns links blue. Keyboard focus has a visible outline (2px with 4px offset). A horizontal arrow leads to a gallery or case, and a diagonal arrow signals a release, external site or email.
 
 ### Experience and education
 
@@ -207,7 +200,7 @@ A native disclosure keeps the biography short. Rotate its plus sign (45°) when 
 
 ### Photographs
 
-Five prints share one live caption and count. Show the front photo and two edges behind it. Only the front print links to the gallery. Keep the buttons, left and right arrow keys and horizontal swipe available for changing photographs. The circular controls turn cobalt with a white arrow on hover or focus.
+Six prints share one live caption and count. Show the front photo and two edges behind it. The first print opens the full portrait of Zhehao. The other five link to their gallery entries. Keep the buttons, left and right arrow keys and horizontal swipe available for changing photographs. The circular controls turn cobalt with a white arrow on hover or focus.
 
 The category previews link to Portraits, Landscapes, Architecture and Wildlife. Hover or keyboard focus reveals a second frame. Keep the portrait sequences together and the original aspect ratios in the full gallery.
 
