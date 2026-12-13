@@ -1,105 +1,95 @@
 (() => {
-  const home = document.getElementById('work');
-  const grid = document.getElementById('folio-project-grid');
-  const tablist = document.getElementById('folio-tabs');
-  const collections = tablist.closest('.folio-collections');
-  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  let active = 0;
-  let switchId = 0;
-
-  function preserveScrollPosition() {
-    if (home.hidden) return;
-    const offset = window.scrollY - home.offsetTop;
-    home.style.minBlockSize = offset > 0 ? `calc(100dvh + ${Math.ceil(offset)}px)` : '';
-  }
-
-  function makePrint(project, index) {
+  const list = document.getElementById('folio-project-grid');
+  function makeProject(project) {
     const slug = project.caseFile.replace(/\.html$/, '');
     const link = document.createElement('a');
     link.href = project.caseFile;
-    link.className = 'folio-print folio-result-print';
+    link.className = 'folio-result-print';
     link.dataset.read = '';
-    link.setAttribute('aria-label', project.title);
-    link.style.setProperty('--print-delay', Math.min(index, 5) * 18 + 'ms');
     link.style.setProperty('--print-ink', project.color);
 
-    const sleeve = document.createElement('span');
-    sleeve.className = 'folio-sleeve';
     const face = document.createElement('span');
     face.className = 'folio-print-face';
     const image = document.createElement('img');
-    image.className = 'folio-result-cover';
     image.src = 'assets/project-covers/' + slug + '.webp';
     image.alt = project.coverDescription;
     image.width = 960;
     image.height = 620;
-    image.decoding = 'sync';
+    image.loading = 'lazy';
     face.append(image);
-    sleeve.append(face);
 
-    const caption = document.createElement('span');
-    caption.className = 'folio-print-meta';
-    caption.textContent = project.short;
-
-    const summary = document.createElement('span');
-    summary.className = 'folio-result-summary';
-    summary.id = 'folio-summary-' + slug;
-    summary.textContent = project.summary;
-
-    const finding = document.createElement('span');
-    finding.className = 'folio-result-finding';
-    finding.id = 'folio-finding-' + slug;
-    finding.textContent = project.finding;
-    link.setAttribute('aria-describedby', summary.id + ' ' + finding.id);
-
+    const title = document.createElement('strong');
+    title.id = 'title-' + slug;
+    title.textContent = project.short;
+    link.setAttribute('aria-labelledby', title.id);
     const details = document.createElement('span');
-    details.className = 'folio-result-details';
-    details.append(caption, summary, finding);
-    link.append(sleeve, details);
+    details.className = 'project-detail';
+    for (const kind of ['summary', 'finding']) {
+      const text = document.createElement('span');
+      text.className = 'folio-result-' + kind;
+      text.id = kind + '-' + slug;
+      text.textContent = project[kind];
+      details.append(text);
+    }
+    link.setAttribute('aria-describedby', 'summary-' + slug + ' finding-' + slug);
+    const arrow = document.querySelector('.life .text-link svg').cloneNode(true);
+    link.append(face, title, details, arrow);
     return link;
   }
+  const ordered = [...projects].sort((a, b) => a.homeOrder - b.homeOrder);
+  list.append(...ordered.map(makeProject));
 
-  const orderedProjects = [...projects].sort((a, b) => a.homeOrder - b.homeOrder);
-  grid.append(...orderedProjects.map(makePrint));
+  // The stack waits for the visitor. Changing a print never starts a timer.
+  const deck = document.querySelector('.prints');
+  const slides = Array.from(deck.querySelectorAll('.print-stack a'));
+  const controls = deck.querySelector('.print-controls');
+  const caption = deck.querySelector('.print-caption');
+  const count = deck.querySelector('.print-count');
+  const pad = n => String(n).padStart(2, '0');
+  let current = 0;
 
-  bindTabs(tabs, (index, animate) => {
-    if (index === active) return;
+  function show(step) {
+    const focusPrint = slides.includes(document.activeElement);
+    current = (current + step + slides.length) % slides.length;
+    for (const [at, slide] of slides.entries()) {
+      const depth = (at - current + slides.length) % slides.length;
+      slide.dataset.depth = depth;
+      slide.tabIndex = depth ? -1 : 0;
+      if (depth) slide.setAttribute('aria-hidden', 'true');
+      else slide.removeAttribute('aria-hidden');
+    }
+    if (focusPrint) slides[current].focus({ preventScroll: true });
+    caption.textContent = slides[current].dataset.caption;
+    count.textContent = pad(current + 1) + ' / ' + pad(slides.length);
+  }
 
-    const incoming = panels[index];
-    const outgoing = panels[active];
-    const currentSwitch = ++switchId;
-    const crossfade = animate && !reduceMotion.matches && 'inert' in incoming &&
-      typeof outgoing.getAnimations === 'function';
-    collections.toggleAttribute('data-crossfade', crossfade);
-    preserveScrollPosition();
-    incoming.hidden = false;
-
-    // Establish the incoming panel's invisible state before the two panels trade places.
-    if (crossfade) incoming.getBoundingClientRect();
-
-    tabs.forEach((tab, at) => {
-      const selected = index === at;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      panels[at].toggleAttribute('inert', !selected);
-      panels[at].setAttribute('aria-hidden', String(!selected));
-      panels[at].hidden = !selected && !crossfade;
-    });
-    active = index;
-    outgoing.removeAttribute('data-deal');
-
-    if (crossfade) {
-      Promise.allSettled(outgoing.getAnimations().map(animation => animation.finished)).then(() => {
-        if (currentSwitch === switchId) outgoing.hidden = true;
-      });
+  controls.hidden = false;
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-step]');
+    if (button) show(Number(button.dataset.step));
+  });
+  deck.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(event.key === 'ArrowLeft' ? -1 : 1);
     }
   });
 
-  // Release any extra space as the visitor scrolls back on the shorter collection.
-  window.addEventListener('scrollend', () => {
-    if (!home.hidden && home.style.minBlockSize) preserveScrollPosition();
-  });
-
-  tablist.hidden = false;
+  let start;
+  const stack = deck.querySelector('.print-stack');
+  stack.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  stack.addEventListener('touchend', event => {
+    if (!start || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      if (event.cancelable) event.preventDefault();
+      show(dx < 0 ? 1 : -1);
+    }
+  }, { passive: false });
 })();

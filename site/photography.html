@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Portraits, city streets, desert trails, and coastal photography by Zhehao Qian.">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#fafcff">
+<link rel="icon" href="assets/zq.svg" type="image/svg+xml">
 <title>Photography | Zhehao Qian</title>
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="photography.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="photography.css?v=8">
 <script src="interaction.js?v=11" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="folio-masthead">
-  <a class="folio-monogram" href="index.html#work" aria-label="Zhehao Qian home">ZQ</a>
+  <a class="folio-monogram" href="index.html#about" aria-label="Zhehao Qian home">
+    <img src="assets/zq.svg" width="69" height="44" alt="ZQ">
+  </a>
   <nav class="folio-nav" aria-label="Portfolio">
-    <a href="index.html#selected-work">Work</a>
-    <a href="photography.html" aria-current="page">Photos</a>
     <a href="index.html#about">About</a>
+    <a href="index.html#life" aria-current="location">Life</a>
+    <a href="index.html#notes">Notes</a>
+    <a href="index.html#ventures">Ventures</a>
+    <a href="index.html#selected-work">Work</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
 </header>
 <main id="main">
   <article class="photography" data-photo-gallery>
     <div class="photo-intro">
-      <a class="back" href="index.html#selected-work">Selected work</a>
+      <a class="back" href="index.html#life">Back to Life</a>
       <h1>Photography</h1>
       <p>Portraits, city streets, desert trails, and the coast in changing light.</p>
       <p class="photo-credit">Photographs by Zhehao Qian</p>
@@ -69,7 +75,7 @@
         </div>
 
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1.5fr .667fr .75fr">
-          <figure class="photo-tile portrait-lead">
+          <figure id="larry-desert-light" class="photo-tile portrait-lead">
             <a class="photo-frame" href="assets/photography/portraits/larry-desert-light.jpg" aria-label="Enlarge Desert Light">
               <img src="assets/photography/previews/larry-desert-light.jpg" alt="Larry catches warm light in profile in front of rounded desert boulders." width="1280" height="853" loading="lazy" decoding="async">
             </a>
@@ -138,7 +144,7 @@
             </a>
             <figcaption>Under the Dome</figcaption>
           </figure>
-          <figure class="photo-tile portrait-landscape">
+          <figure id="joya-above-the-city" class="photo-tile portrait-landscape">
             <a class="photo-frame" href="assets/photography/portraits/joya-above-the-city.jpg" aria-label="Enlarge Above the City">
               <img src="assets/photography/previews/joya-above-the-city.jpg" alt="Joya leans on a curved balcony between pale arches, with the city below." width="1280" height="853" loading="lazy" decoding="async">
             </a>
@@ -199,7 +205,7 @@
           </a>
           <figcaption>Breaking Wave</figcaption>
         </figure>
-        <figure class="photo-tile">
+        <figure id="palms-at-dusk" class="photo-tile">
           <a class="photo-frame" href="assets/photography/palms-at-dusk.jpg" aria-label="Enlarge Palms at Dusk">
             <img src="assets/photography/previews/palms-at-dusk.jpg" alt="Tall palms in silhouette rise above an orange horizon at the ocean." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
@@ -284,6 +290,6 @@
     </dialog>
   </article>
 </main>
-<footer><span>Zhehao Qian</span><a href="index.html#about">Contact</a></footer>
+<footer><span>Zhehao Qian</span><a href="index.html#contact">Contact</a></footer>
 </body>
 </html>

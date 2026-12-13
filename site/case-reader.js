@@ -1,20 +1,18 @@
 (() => {
   const root = document.documentElement;
   const home = document.getElementById('work');
-  const collection = document.getElementById('selected-work');
   const content = document.getElementById('case-content');
   const status = document.getElementById('case-status');
-  const aboutDialog = document.getElementById('about');
-  const aboutLink = document.querySelector('.folio-nav a[href="#about"]');
-  const workLink = document.querySelector('.folio-nav a[href="#selected-work"]');
-  const photoLink = document.querySelector('.folio-nav [data-read]');
+  const nav = document.querySelector('.folio-nav');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const workLink = nav.querySelector('[href="#selected-work"]');
   const portfolioTitle = document.title;
   const supportsReader = location.protocol !== 'file:';
   const caseFiles = new Map(projects.map(project => [project.caseFile.slice(0, -5), project]));
   caseFiles.set('photography', { title: 'Photography', caseFile: 'photography.html' });
   const caseMarkup = new Map();
 
-  let previousHash = '#work';
   let activeSlug;
   let request;
   let disposeInteractions;
@@ -22,11 +20,35 @@
   let cancelTurn;
   let lastEntry;
 
+  // Track the section being read without adding scroll stops to browser history.
+  let highlighted = links[0];
+  function highlight(link) {
+    if (highlighted === link) return;
+    highlighted.removeAttribute('aria-current');
+    highlighted = link;
+    link.setAttribute('aria-current', 'location');
+  }
+  let frame;
+  function trackSection() {
+    frame = null;
+    if (home.hidden) return;
+    const line = nav.getBoundingClientRect().bottom + Math.min(innerHeight * .3, 210);
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const at = bottom ? links.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+    highlight(links[Math.max(0, at)]);
+  }
+  function scheduleTracking() {
+    if (!frame && !home.hidden) frame = requestAnimationFrame(trackSection);
+  }
+  window.addEventListener('scroll', scheduleTracking, { passive: true });
+  window.addEventListener('resize', scheduleTracking);
+  document.querySelector('.background').addEventListener('toggle', scheduleTracking);
+
   function focusSection(section) {
     const target = section && content.querySelector('#' + CSS.escape(section));
     const element = target || content.querySelector('h1');
     if (!element) return;
-    if (target) target.scrollIntoView({ block: 'start' });
+    if (target) target.scrollIntoView({ block: target.matches('.photo-tile') ? 'center' : 'start' });
     else window.scrollTo(0, 0);
     element.tabIndex = -1;
     element.focus({ preventScroll: true });
@@ -62,8 +84,8 @@
     transition.finished.then(finish, finish);
   }
 
-  function showPortfolio(hash, pointer, toTop) {
-    const origin = toTop ? null : entry;
+  function showPortfolio(hash, pointer, action) {
+    const origin = action === 'return' || action === 'history' ? entry : null;
     const slug = activeSlug;
     const update = () => {
       disposeInteractions?.();
@@ -73,8 +95,6 @@
       home.hidden = false;
       activeSlug = undefined;
       document.title = portfolioTitle;
-      workLink.setAttribute('aria-current', 'page');
-      photoLink.removeAttribute('aria-current');
 
       if (origin && origin.link.getClientRects().length) {
         window.scrollTo(0, origin.top);
@@ -83,15 +103,21 @@
           origin.link.scrollIntoView({ block: 'center' });
         }
         origin.link.focus({ preventScroll: true });
-      } else if (hash === '#selected-work') {
-        collection.scrollIntoView({ block: 'start' });
-        collection.querySelector('[role="tab"][aria-selected="true"]').focus({ preventScroll: true });
       } else {
-        window.scrollTo(0, 0);
-        if (slug || toTop) document.getElementById('folio-title').focus({ preventScroll: true });
+        const target = document.getElementById(hash.slice(1));
+        const section = target && home.contains(target) && target !== home ? target : sections[0];
+        const behavior = pointer && action === 'jump' && !slug && !reduceMotion.matches ? 'smooth' : 'instant';
+        if (section === sections[0]) window.scrollTo({ top: 0, behavior });
+        else section.scrollIntoView({ behavior, block: 'start' });
+        if (action !== 'load') {
+          const heading = section.querySelector('h1, h2, h3') || section;
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
       }
-      lastEntry = entry;
+      if (entry) lastEntry = entry;
       entry = undefined;
+      scheduleTracking();
     };
     changeView('close', slug, pointer && Boolean(origin), update);
   }
@@ -117,8 +143,14 @@
       for (const jump of source.querySelectorAll('a[href^="#"]')) {
         jump.setAttribute('href', '#case/' + slug + '/' + jump.hash.slice(1));
       }
-      for (const link of source.querySelectorAll('a[href="index.html#selected-work"]')) {
-        link.setAttribute('href', '#selected-work');
+      for (const link of source.querySelectorAll('a[href^="index.html#"]')) {
+        if (slug === 'photography' && entry?.link.closest('.prints')) {
+          link.textContent = 'Back to About';
+          link.setAttribute('href', '#about');
+        } else {
+          link.setAttribute('href', link.hash);
+        }
+        link.dataset.return = '';
       }
       caseMarkup.set(slug, markup);
       changeView('open', slug, pointer && !home.hidden && !section, () => {
@@ -129,9 +161,7 @@
         content.replaceChildren(source);
         activeSlug = slug;
         document.title = project.title + ' | Zhehao Qian';
-        const photos = slug === 'photography';
-        (photos ? photoLink : workLink).setAttribute('aria-current', 'page');
-        (photos ? workLink : photoLink).removeAttribute('aria-current');
+        highlight(slug === 'photography' ? nav.querySelector('[href="#life"]') : workLink);
         disposeInteractions = initCaseInteractions(source);
         focusSection(section);
       });
@@ -149,27 +179,20 @@
     }
   }
 
-  function route(pointer = false, toTop = false) {
-    if (location.hash === '#about') {
-      if (!aboutDialog.open) aboutDialog.showModal();
-      return;
-    }
+  function route(pointer = false, action = 'load') {
     cancelTurn?.();
-    if (aboutDialog.open) aboutDialog.close();
     request?.abort();
     status.replaceChildren();
-
     if (location.hash === '#project-wall') {
       history.replaceState(null, '', '#selected-work');
-      document.getElementById('folio-projects-tab').click();
-      entry = undefined;
+      action = 'jump';
     }
-    previousHash = location.hash || '#work';
-    const match = /^#case\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/.exec(previousHash);
+    const hash = location.hash || '#about';
+    const match = /^#case\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/.exec(hash);
     const slug = match?.[1];
     const project = caseFiles.get(slug);
     if (!supportsReader || !project) {
-      showPortfolio(previousHash, pointer, toTop);
+      showPortfolio(hash, pointer, action);
     } else if (slug !== activeSlug) {
       if (!entry && lastEntry?.slug === slug) entry = lastEntry;
       showCase(slug, project, match[2], pointer);
@@ -183,46 +206,29 @@
         event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href]');
     if (!link) return;
+    if (link.matches('.skip')) {
+      event.preventDefault();
+      const heading = (home.hidden ? content : home).querySelector('h1');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      return;
+    }
     let hash = link.getAttribute('href');
     if (link.hasAttribute('data-read')) {
       if (!supportsReader) return;
       const [file, section] = hash.split('#');
       const slug = file.slice(0, -5);
       if (!caseFiles.has(slug)) return;
-      if (!home.hidden) {
-        entry = { link, top: window.scrollY, slug, pointer: event.detail > 0 };
-        document.getElementById('folio-projects').removeAttribute('data-deal');
-      }
+      if (!home.hidden) entry = { link, top: window.scrollY, slug, pointer: event.detail > 0 };
       hash = '#case/' + slug + (section ? '/' + section : '');
-    } else if (link !== aboutLink && hash !== '#work' && hash !== '#selected-work' && !hash.startsWith('#case/')) {
-      return;
-    }
+    } else if (!hash.startsWith('#')) return;
+
     event.preventDefault();
-    if (link === workLink) document.getElementById('folio-projects-tab').click();
-    // Work always leads to the projects grid, even after opening Photos from the masthead.
-    if (hash === '#selected-work' && entry?.slug === 'photography' &&
-        (link === workLink || entry.link === photoLink)) entry = undefined;
-    // Keep the viewport in place until the incoming article is ready.
-    if (location.hash !== hash) history.pushState(link === aboutLink ? { about: true } : null, '', hash);
-    route(event.detail > 0, hash === '#work');
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    route(event.detail > 0, link.hasAttribute('data-return') ? 'return' : 'jump');
   });
 
-  aboutDialog.addEventListener('close', () => {
-    if (location.hash !== '#about') return;
-    if (history.state?.about) history.back();
-    else {
-      history.replaceState(null, '', previousHash);
-      aboutLink.focus({ preventScroll: true });
-    }
-  });
-  window.addEventListener('hashchange', event => {
-    // Dismiss the overlay without resetting the reading position or adding a duplicate visit.
-    if (event.oldURL.endsWith('#about') && (location.hash || '#work') === previousHash) {
-      aboutDialog.close();
-      aboutLink.focus({ preventScroll: true });
-      return;
-    }
-    route(entry?.pointer);
-  });
+  window.addEventListener('hashchange', () => route(entry?.pointer, 'history'));
   route();
 })();
