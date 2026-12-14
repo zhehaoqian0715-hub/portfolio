@@ -1,9 +1,7 @@
 (() => {
   const list = document.getElementById('folio-project-grid');
-  function makeProject(project) {
+  function addProjectDetails(link, project) {
     const slug = project.caseFile.replace(/\.html$/, '');
-    const link = document.createElement('a');
-    link.href = project.caseFile;
     link.className = 'folio-result-print';
     link.dataset.read = '';
     link.style.setProperty('--print-ink', project.color);
@@ -33,11 +31,14 @@
     }
     link.setAttribute('aria-describedby', 'summary-' + slug + ' finding-' + slug);
     const arrow = document.querySelector('.life .text-link svg').cloneNode(true);
-    link.append(face, title, details, arrow);
-    return link;
+    link.replaceChildren(face, title, details, arrow);
   }
-  const ordered = [...projects].sort((a, b) => a.homeOrder - b.homeOrder);
-  list.append(...ordered.map(makeProject));
+  // The HTML owns the two groups, so all nine links work without scripting.
+  const byFile = new Map(projects.map(project => [project.caseFile, project]));
+  for (const link of list.querySelectorAll('a')) {
+    const project = byFile.get(link.getAttribute('href'));
+    if (project) addProjectDetails(link, project);
+  }
 
   // The stack waits for the visitor. Changing a print never starts a timer.
   const deck = document.querySelector('.prints');

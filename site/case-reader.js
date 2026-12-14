@@ -32,9 +32,18 @@
   function trackSection() {
     frame = null;
     if (home.hidden) return;
-    const line = nav.getBoundingClientRect().bottom + Math.min(innerHeight * .3, 210);
+    const navBottom = nav.getBoundingClientRect().bottom;
+    const line = navBottom + Math.min(innerHeight * .3, 210);
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const at = bottom ? links.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+    // Work and Contact can both fit on screen when the other six cases are closed.
+    if (bottom) {
+      const requested = sections.findIndex(section =>
+        '#' + section.id === location.hash && section.getBoundingClientRect().top >= navBottom - 2
+      );
+      highlight(links[requested] || links.at(-1));
+      return;
+    }
+    const at = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
     highlight(links[Math.max(0, at)]);
   }
   function scheduleTracking() {
@@ -42,7 +51,7 @@
   }
   window.addEventListener('scroll', scheduleTracking, { passive: true });
   window.addEventListener('resize', scheduleTracking);
-  document.querySelector('.background').addEventListener('toggle', scheduleTracking);
+  home.addEventListener('toggle', scheduleTracking, true);
 
   function focusSection(section) {
     const target = section && content.querySelector('#' + CSS.escape(section));
@@ -182,6 +191,7 @@
   function route(pointer = false, action = 'load') {
     cancelTurn?.();
     request?.abort();
+    if (action === 'history') document.querySelector('dialog[open]')?.close();
     status.replaceChildren();
     if (location.hash === '#project-wall') {
       history.replaceState(null, '', '#selected-work');

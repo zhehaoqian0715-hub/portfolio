@@ -106,7 +106,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   gap: .6rem;
 }
 
-.photo-view-bar h2 { margin: 0; font-size: clamp(1rem, 2.5vw, 1.25rem); letter-spacing: -.015em; }
+.photo-view-bar :is(h2, h3) { margin: 0; font-size: clamp(1rem, 2.5vw, 1.25rem); letter-spacing: -.015em; }
 .photo-view-bar form { margin: 0; }
 .photo-view-image { width: 100%; height: min(72dvh, 45rem); object-fit: contain; background: #131518; }
 

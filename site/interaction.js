@@ -271,7 +271,7 @@ function bindPhotoViewer(viewer) {
 
   const frames = Array.from(viewer.closest('[data-photo-gallery]').querySelectorAll('.photo-frame'));
   const image = viewer.querySelector('.photo-view-image');
-  const title = viewer.querySelector('#photo-view-title');
+  const title = viewer.querySelector('.photo-view-bar :is(h2, h3)');
   const position = viewer.querySelector('.photo-view-position');
   let index = 0;
   let opener;
@@ -312,7 +312,8 @@ function bindPhotoViewer(viewer) {
   });
 
   viewer.addEventListener('close', () => {
-    opener?.focus({ preventScroll: true });
+    // History navigation may already have focused a different section.
+    if (document.activeElement === document.body) opener?.focus({ preventScroll: true });
     opener = undefined;
   });
 

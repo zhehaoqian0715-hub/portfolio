@@ -171,11 +171,11 @@ Manrope is the local variable face for English text, with Helvetica Neue, Arial 
 
 Center the main content and masthead on the same measure (1192px maximum). The combined side margins grow with the viewport (2.25rem to 10rem at 10vw). Separate chapters with fine rules (1px) and generous vertical padding (2.5–4.75rem). Use smaller gaps within a row (.35–1rem).
 
-The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). A row of four photographic previews varies the widths while aligning the lower edges. The six records occupy equal columns.
+The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The six records occupy equal columns.
 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
 - At 900px and below, use three album columns. Move each case description below its title and keep its cover at the left.
-- At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem) and use two columns of square photo previews. Reduce the masthead height (4.9rem to 3.7rem).
+- At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Let the horizontal photo span both columns above two pairs of vertical photos. Reduce the masthead height (4.9rem to 3.7rem).
 - At 640px and below, distribute the five navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
 ## Elevation & Depth
@@ -202,7 +202,7 @@ A native disclosure keeps the biography short. Rotate its plus sign (45°) when 
 
 Six prints share one live caption and count. Show the front photo and two edges behind it. The first print opens the full portrait of Zhehao. The other five link to their gallery entries. Keep the buttons, left and right arrow keys and horizontal swipe available for changing photographs. The circular controls turn cobalt with a white arrow on hover or focus.
 
-The category previews link to Portraits, Landscapes, Architecture and Wildlife. Hover or keyboard focus reveals a second frame. Keep the portrait sequences together and the original aspect ratios in the full gallery.
+Life presents five individual photographs with captions. Each opens in a viewer that cycles through the five selections. The full gallery keeps all 31 photographs at their original aspect ratios, grouped by Portraits, Landscapes, Architecture and Wildlife. Keep each portrait sequence together.
 
 ### Record shelf
 
@@ -210,7 +210,9 @@ Each link pairs a complete square cover with the album title and artist below. T
 
 ### Ventures and work
 
-A venture has a title, plain type label and short explanation. Only a public destination receives a link. A work row combines the original graphic, short title, summary, finding and arrow. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show both. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
+A venture has a title, a current status in small type and a short explanation. Only a public destination receives a link.
+
+Lead with Chicago Payments, Campus Comps and Retail Risk. Keep the remaining six cases under the native More work disclosure. A work row combines the original graphic, short title, summary, finding and arrow. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show both. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
 
 ### Case controls
 
@@ -222,7 +224,7 @@ The filled action leads into a case and darkens on hover. Study buttons underlin
 
 - **Do** use Zhehao’s photographs and preserve the order of each portrait series.
 - **Do** keep the six chosen album editions intact, with artist credits and direct release links.
-- **Do** preserve the order of all nine cases, their original graphics and their individual findings.
+- **Do** keep the nine cases in the same order in the index and in the Next project links. Preserve the original graphics and findings.
 - **Do** provide keyboard access and retain the same information when reduced motion is enabled.
 
 ### Don't
