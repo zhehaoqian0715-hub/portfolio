@@ -171,11 +171,12 @@ Manrope is the local variable face for English text, with Helvetica Neue, Arial 
 
 Center the main content and masthead on the same measure (1192px maximum). The combined side margins grow with the viewport (2.25rem to 10rem at 10vw). Separate chapters with fine rules (1px) and generous vertical padding (2.5–4.75rem). Use smaller gaps within a row (.35–1rem).
 
-The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The six records occupy equal columns.
+The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The ten records form two rows of five. Jay Chou’s five albums appear together in release order.
 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
-- At 900px and below, use three album columns. Move each case description below its title and keep its cover at the left.
+- At 900px and below, move each case description below its title and keep its cover at the left.
 - At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Let the horizontal photo span both columns above two pairs of vertical photos. Reduce the masthead height (4.9rem to 3.7rem).
+- At 700px and below, show the records in two columns.
 - At 640px and below, distribute the five navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
 ## Elevation & Depth
@@ -229,7 +230,7 @@ The filled action leads into a case and darkens on hover. Study buttons underlin
 ### Do
 
 - **Do** use Zhehao’s photographs and preserve the order of each portrait series.
-- **Do** keep the six chosen album editions intact, with artist credits and direct release links.
+- **Do** keep the chosen album editions intact, with artist credits and direct release links.
 - **Do** keep the ten listed cases in the same order in the index and in the Next project links. Preserve the original graphics and findings.
 - **Do** provide keyboard access and retain the same information when reduced motion is enabled.
 
