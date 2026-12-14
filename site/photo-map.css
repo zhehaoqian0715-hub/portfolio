@@ -39,7 +39,7 @@
   height: 1px;
   width: var(--distance);
   transform-origin: left;
-  transform: rotate(var(--direction));
+  transform: translate(var(--x), var(--y)) rotate(var(--direction));
   background: currentColor;
   opacity: .62;
   pointer-events: none;

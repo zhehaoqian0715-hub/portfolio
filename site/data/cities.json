@@ -34,5 +34,17 @@
     "state": "NY",
     "lat": 40.66,
     "lon": -73.94
+  },
+  {
+    "city": "Anaheim",
+    "state": "CA",
+    "lat": 33.86,
+    "lon": -117.76
+  },
+  {
+    "city": "San Diego",
+    "state": "CA",
+    "lat": 32.83,
+    "lon": -117.12
   }
 ]

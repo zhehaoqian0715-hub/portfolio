@@ -118,6 +118,31 @@
       const x = place.point[0] * width / 975, y = place.point[1] * height / 610;
       return { place, x, y, px: limit(x, width), py: limit(y, height) };
     });
+    // Pack tight groups into neighboring touch areas before separating pairs.
+    // Sorting columns west to east and rows north to south keeps coastal
+    // cities in order even when their projected centers are only pixels apart.
+    const packed = new Set();
+    for (const anchor of pins) {
+      if (packed.has(anchor.place)) continue;
+      const group = pins.filter(pin => !packed.has(pin.place) &&
+        Math.max(Math.abs(pin.x-anchor.x), Math.abs(pin.y-anchor.y)) < 44);
+      if (group.length < 3) continue;
+      const columns = Math.ceil(Math.sqrt(group.length));
+      const center = key => group.reduce((sum, pin) => sum + pin[key], 0) / group.length;
+      const first = (middle, n, size) => limit(middle - 22.5*(n-1), size - 45*(n-1));
+      const left = first(center('x'), columns, width);
+      const middle = center('y');
+      group.sort((a,b) => a.x - b.x);
+      for (let i = 0; i < columns; i++) {
+        const column = group.splice(0, Math.ceil(group.length / (columns-i)));
+        const top = first(middle, column.length, height);
+        column.sort((a,b) => a.y - b.y).forEach((pin, row) => {
+          pin.px = left + 45*i;
+          pin.py = top + 45*row;
+          packed.add(pin.place);
+        });
+      }
+    }
     // Move hit areas apart equally, along the shortest axis. Keep the actual
     // mark at the city center wherever that still leaves a safe touch margin.
     for (let pass = 0; pass < 16; pass++) {
@@ -139,13 +164,13 @@
     }
     for (const { place, x, y, px, py } of pins) {
       const dist = Math.hypot(x-px, y-py);
-      const reach = Math.min(1, 13 / (dist || 1));
+      const reach = Math.min(packed.has(place) ? 0.6 : 1, 13 / Math.max(1, Math.abs(x-px), Math.abs(y-py)));
       const style = place.button.style;
       style.setProperty('--x', (x-px)*reach + 'px');
       style.setProperty('--y', (y-py)*reach + 'px');
       style.left = px + 'px';
       style.top = py + 'px';
-      style.setProperty('--distance', (dist <= 13 ? 0 : dist) + 'px');
+      style.setProperty('--distance', (dist * (1-reach)) + 'px');
       style.setProperty('--direction', Math.atan2(y-py,x-px) + 'rad');
       const hint = place.button.lastElementChild;
       const half = hint.offsetWidth / 2;
