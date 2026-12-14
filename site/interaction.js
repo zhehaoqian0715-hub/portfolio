@@ -108,7 +108,7 @@ function bindPeriodTabs(group) {
       panels[i].hidden = !selected;
       panels[i].tabIndex = selected ? 0 : -1;
     });
-    list.style.setProperty('--selected-period', index);
+    group.style.setProperty('--selected-period', index);
     if (animate) animation = appear(panels[index], 200);
     active = index;
   }

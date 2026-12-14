@@ -9,16 +9,22 @@
     const face = document.createElement('span');
     face.className = 'folio-print-face';
     const image = document.createElement('img');
-    image.src = 'assets/project-covers/' + slug + '.webp';
+    image.src = project.cover?.src ?? 'assets/project-covers/' + slug + '.webp';
     image.alt = project.coverDescription;
-    image.width = 960;
-    image.height = 620;
+    image.width = project.cover?.width ?? 960;
+    image.height = project.cover?.height ?? 620;
     image.loading = 'lazy';
     face.append(image);
 
     const title = document.createElement('strong');
     title.id = 'title-' + slug;
     title.textContent = project.short;
+    if (project.chinese) {
+      const chinese = document.createElement('span');
+      chinese.lang = 'zh-Hans';
+      chinese.textContent = project.chinese;
+      title.append(' ', chinese);
+    }
     link.setAttribute('aria-labelledby', title.id);
     const details = document.createElement('span');
     details.className = 'project-detail';
@@ -33,7 +39,7 @@
     const arrow = document.querySelector('.life .text-link svg').cloneNode(true);
     link.replaceChildren(face, title, details, arrow);
   }
-  // The HTML owns the two groups, so all nine links work without scripting.
+  // The HTML owns the two groups, so all project links work without scripting.
   const byFile = new Map(projects.map(project => [project.caseFile, project]));
   for (const link of list.querySelectorAll('a')) {
     const project = byFile.get(link.getAttribute('href'));

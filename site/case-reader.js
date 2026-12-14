@@ -35,7 +35,7 @@
     const navBottom = nav.getBoundingClientRect().bottom;
     const line = navBottom + Math.min(innerHeight * .3, 210);
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    // Work and Contact can both fit on screen when the other six cases are closed.
+    // Work and Contact can both fit on screen when More work is closed.
     if (bottom) {
       const requested = sections.findIndex(section =>
         '#' + section.id === location.hash && section.getBoundingClientRect().top >= navBottom - 2
@@ -193,7 +193,7 @@
     request?.abort();
     if (action === 'history') document.querySelector('dialog[open]')?.close();
     status.replaceChildren();
-    if (location.hash === '#project-wall') {
+    if (location.hash === '#project-wall' || location.hash === '#ventures') {
       history.replaceState(null, '', '#selected-work');
       action = 'jump';
     }

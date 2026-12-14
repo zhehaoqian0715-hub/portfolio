@@ -6,8 +6,8 @@ Static web portfolio. HTML pages work independently, with JavaScript for in-page
 
 ## Readers and purpose
 
-Visitors want to meet Zhehao through photographs, music and experiments. Recruiters and course reviewers need to reach the original analytical work, sources, individual and team contributions, and contact information quickly. The homepage is the common entry point.
+Visitors want to meet Zhehao through photographs, music and projects. Recruiters and course reviewers need to reach the original analytical work, sources, individual and team contributions, and contact information quickly. The homepage is the common entry point.
 
 ## Commitments
 
-Use a personal English voice, preserving Chinese titles and names. Lead with the supplied portrait of Zhehao, followed by his own photographs and the six album editions he chose, with links to the artists' releases. Keep the albums distinct from his own work. Distinguish a concept, a private tool, a public site, and a research prototype. Do not expose private dashboards, contact logs or coursework. Retain the nine analytical cases in order, their original cover graphics and findings, the four photo categories and portrait sequences. Keep permanent links, keyboard access and reduced-motion alternatives. Local work does not imply public release.
+Use a personal English voice, preserving Chinese titles and names. Lead with the supplied portrait of Zhehao, followed by his own photographs and the six album editions he chose, with links to the artists' releases. Keep the albums distinct from his own work. Mention current work briefly in About. Use the public Pathways site and an overview of the private planner without course or schedule details. Keep the planner URL, contact logs and coursework private. Retain the relative order of the nine analytical cases, their original cover graphics and findings, the four photo categories and portrait sequences. Keep permanent links, keyboard access and reduced-motion alternatives. Local work does not imply public release.

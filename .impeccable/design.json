@@ -309,8 +309,8 @@
       "name": "Portfolio navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "The hand-drawn monogram and five section links share one baseline.",
-      "html": "<header class=\"ds-mast\"><a class=\"ds-logo\" aria-label=\"Zhehao Qian home\" href=\"#about\"><svg width=\"52\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 69 44\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4.2\">\n  <path d=\"M7 11Q23 6 34 6C25 13 11 24 3 34L33 28M48 8C39 10 29 24 34 31C40 40 61 25 61 12C61 5 55 3 48 8Z\"/>\n  <path d=\"M44 24Q53 34 66 39\"/>\n</svg></a><nav class=\"ds-nav\" aria-label=\"Portfolio\">\n    <a href=\"#about\" aria-current=\"location\">About</a>\n    <a href=\"#life\">Life</a>\n    <a href=\"#ventures\">Ventures</a>\n    <a href=\"#selected-work\">Work</a>\n    <a href=\"#contact\">Contact</a>\n  </nav></header>",
+      "description": "The hand-drawn monogram and four section links share one baseline.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-logo\" aria-label=\"Zhehao Qian home\" href=\"#about\"><svg width=\"52\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 69 44\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4.2\">\n  <path d=\"M7 11Q23 6 34 6C25 13 11 24 3 34L33 28M48 8C39 10 29 24 34 31C40 40 61 25 61 12C61 5 55 3 48 8Z\"/>\n  <path d=\"M44 24Q53 34 66 39\"/>\n</svg></a><nav class=\"ds-nav\" aria-label=\"Portfolio\">\n    <a href=\"#about\" aria-current=\"location\">About</a>\n    <a href=\"#life\">Life</a>\n    <a href=\"#selected-work\">Work</a>\n    <a href=\"#contact\">Contact</a>\n  </nav></header>",
       "css": ".ds-mast{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;background:var(--paper,#fafcff);display:flex;align-items:center;justify-content:space-between;gap:1.25rem;border-bottom:1px solid var(--line,#d8dfeb);min-height:var(--nav-height,4.9rem);flex-wrap:wrap}.ds-logo{color:var(--accent,#1645d8);display:grid;align-items:center;min-height:44px}.ds-nav{display:flex;gap:clamp(1rem,2.65vw,2.4rem);font-size:.94rem;font-weight:650;color:#343b4a;flex-wrap:wrap}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;text-decoration:none}.ds-nav a:is(:hover,[aria-current]){color:var(--accent,#1645d8)}.ds-nav [aria-current]::after{content:\"\";position:absolute;inset:auto 0 .18rem;height:2px;background:currentColor}@media(max-width:640px){.ds-nav{flex:1;justify-content:space-between;gap:.25rem;font-size:clamp(.735rem,3.4vw,.89rem)}.ds-mast{gap:.62rem}.ds-logo svg{width:2rem}}.ds-mast a:focus-visible{outline:2px solid var(--accent,#1645d8);outline-offset:4px}"
     },
     {
@@ -415,7 +415,7 @@
     "dos": [
       "Do use Zhehao’s photographs and preserve the order of each portrait series.",
       "Do keep the six chosen album editions intact, with artist credits and direct release links.",
-      "Do keep the nine cases in the same order in the index and in the Next project links. Preserve the original graphics and findings.",
+      "Do keep the eleven cases in the same order in the index and in the Next project links. Preserve the original graphics and findings.",
       "Do provide keyboard access and retain the same information when reduced motion is enabled."
     ],
     "donts": [
