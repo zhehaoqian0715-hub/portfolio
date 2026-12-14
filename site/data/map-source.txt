@@ -4,9 +4,16 @@ https://github.com/topojson/us-atlas
 https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json
 
 City reference points
-The Census Bureau's 2025 Places Gazetteer provides the public representative coordinates for these cities and communities. Values are rounded to two decimal places. No location comes from a photograph.
+City and community reference points use the Census Bureau's 2025 Places Gazetteer unless listed below. Values are rounded to two decimal places. No location comes from a photograph.
 https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html
 https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip
+
+San Francisco and New York use USGS GNIS populated-place centers.
+https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/277593
+https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/975772
+
+The Florida Keys are a region. The public center of Marathon in the Middle Keys represents the region, without indicating a particular stop.
+https://visitfloridakeys.com/discover-the-keys/destinations/marathon
 
 U.S. Atlas license
 Copyright 2013-2019 Michael Bostock

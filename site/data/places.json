@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12",
+  "regionNames": { "FL": "Florida" },
+  "views": [
+    { "region": "CA", "title": "Southern California", "x": 41, "y": 335, "width": 124, "side": "east" },
+    { "region": "IL", "title": "Illinois", "x": 500, "y": 174, "width": 258, "side": "west" }
+  ],
+  "places": [
+    { "id": "los-angeles", "name": "Los Angeles", "region": "CA", "lat": 34.02, "lng": -118.41, "status": "visited", "when": "", "note": "", "side": "west" },
+    { "id": "san-diego", "name": "San Diego", "region": "CA", "lat": 32.83, "lng": -117.12, "status": "visited", "when": "", "note": "", "side": "southeast" },
+    { "id": "san-francisco", "name": "San Francisco", "region": "CA", "lat": 37.78, "lng": -122.42, "status": "visited", "when": "", "note": "", "side": "east" },
+    { "id": "anaheim", "name": "Anaheim", "region": "CA", "lat": 33.86, "lng": -117.76, "status": "visited", "when": "", "note": "", "side": "south" },
+    { "id": "joshua-tree", "name": "Joshua Tree", "region": "CA", "lat": 34.12, "lng": -116.31, "status": "visited", "when": "", "note": "", "side": "east" },
+    { "id": "chicago", "name": "Chicago", "region": "IL", "lat": 41.84, "lng": -87.68, "status": "visited", "when": "", "note": "", "side": "east" },
+    { "id": "champaign", "name": "Champaign", "region": "IL", "lat": 40.11, "lng": -88.27, "status": "visited", "when": "", "note": "", "side": "west" },
+    { "id": "indianapolis", "name": "Indianapolis", "region": "IN", "lat": 39.78, "lng": -86.15, "status": "visited", "when": "", "note": "", "pending_confirmation": true, "side": "southwest" },
+    { "id": "washington", "name": "Washington", "region": "DC", "lat": 38.90, "lng": -77.02, "status": "visited", "when": "", "note": "", "side": "south" },
+    { "id": "new-york", "name": "New York", "region": "NY", "lat": 40.71, "lng": -74.01, "status": "planned", "when": "2026-12", "note": "Christmas", "side": "northwest" },
+    { "id": "fort-lauderdale", "name": "Fort Lauderdale", "region": "FL", "lat": 26.14, "lng": -80.15, "status": "planned", "when": "2027-01", "note": "", "side": "west" },
+    { "id": "florida-keys", "name": "Florida Keys", "region": "FL", "lat": 24.73, "lng": -81.03, "status": "planned", "when": "2027-01", "note": "", "side": "southwest", "short": "Keys" },
+    { "id": "orlando", "name": "Orlando", "region": "FL", "lat": 28.47, "lng": -81.32, "status": "planned", "when": "2027-01", "note": "", "side": "northwest" }
+  ]
+}

@@ -14,7 +14,7 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 
 def offline_markup(page, html, site=SITE):
     """Only portable exports need snapshots. Browsers block file:// JSON fetches."""
-    names = {"index.html": ("photos", "cities"), "photography.html": ("photos",)}
+    names = {"index.html": ("photos", "places"), "photography.html": ("photos",)}
     blocks = []
     for name in names.get(page, ()):
         rows = json.loads((site / "data" / (name + ".json")).read_text(encoding="utf-8"))

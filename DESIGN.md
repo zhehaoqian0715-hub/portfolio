@@ -208,7 +208,7 @@ The contact sheet uses square cells and hand-drawn cobalt marks only for picks. 
 
 ### Photo map
 
-Use the inline US Atlas boundaries. Only manual city tags may activate markers from data/cities.json. Keep the route off by default and avoid drawing a path through dates with uncertain order. Keep 44px touch areas and return focus to the marker on Escape.
+Use the inline US Atlas boundaries. Read destinations, month-level status and regional views from data/places.json. Use dark blue for visited places and light blue for bookings. A thin ring indicates photographs matched by the city name in data/photos.json. Only ringed points open an album or a region. Keep the route off by default and avoid drawing a path through dates with uncertain order. Keep 44px touch areas and return focus to the marker on Escape.
 
 ### Record shelf
 

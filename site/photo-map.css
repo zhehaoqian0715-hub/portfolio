@@ -1,11 +1,14 @@
 .photo-map {
+  --visited: #1e3a8a;
+  --planned: #99b4f5;
+  --dot: 10px;
   display: grid;
   grid-template-columns: minmax(0, 35fr) minmax(0, 60fr);
   grid-template-rows: auto 1fr;
   gap: 1.15rem 5%;
   align-items: start;
 }
-#map-heading { margin-top: clamp(0rem, calc(14vw - 7rem), 6rem); max-width: 10ch; line-height: 1.04; }
+#map-heading { max-width: 10ch; line-height: 1.04; }
 .map-art {
   grid-area: 1 / 2 / 3;
   align-self: start;
@@ -30,7 +33,7 @@
 .state-lines path { stroke-width: .88; vector-effect: non-scaling-stroke; }
 .city-route { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 4; opacity: .67; vector-effect: non-scaling-stroke; }
 
-.map-back, .map-pin {
+.map-back, button.map-pin {
   position: absolute;
   display: flex;
   align-items: center;
@@ -55,12 +58,12 @@
   outline-offset: -2px;
 }
 .city-pins { position: absolute; inset: 0; pointer-events: none; }
+/* Static labels also intercept hits so a nearby zoom control cannot steal a tap. */
 .city-pins:not([inert]) .map-pin { pointer-events: auto; }
 .city-pins[inert] { opacity: 0; visibility: hidden; }
 .regional-pins { transform-origin: 0 0; }
 .regional-pins[inert] { transform: var(--crop); }
-.map-pin {
-  --dot: 12px;
+button.map-pin {
   --reach: 12px;
   width: max-content;
   gap: .55rem;
@@ -72,15 +75,44 @@
   white-space: nowrap;
   line-height: 1.25;
 }
+/* The legend and points share their actual mark. The outer ring means photos. */
 .pin-dot {
-  display: grid;
-  place-items: center;
   flex: none;
+  display: block;
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 2px var(--paper);
+  background: var(--visited);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+[data-status="planned"] .pin-dot, [data-filter="planned"] .pin-dot {
+  background: var(--planned);
+  border: 1px solid #668ae5;
+}
+button.map-pin .pin-dot {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--visited);
+}
+span.map-pin {
+  position: absolute;
+  cursor: default;
+  transform: translate(-50%, -50%);
+  font: 620 clamp(.65rem, 2.85cqw, .81rem)/1.15 Manrope, sans-serif;
+  color: #344362;
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 2px var(--paper);
+}
+span.map-pin .pin-name { position: absolute; top: 50%; left: calc(100% + 5px); transform: translateY(-50%); }
+span:is(.pin-west,.pin-northwest,.pin-southwest) .pin-name { left: auto; right: calc(100% + 5px); }
+span.pin-northwest .pin-name { top: 0; transform: translateY(-75%); }
+span.pin-southwest .pin-name { top: 100%; transform: translateY(-15%); }
+span.pin-south .pin-name { left: 50%; top: calc(100% + 4px); transform: translateX(-50%); }
+span.map-pin.is-highlighted { z-index: 1; color: var(--accent); }
+.is-highlighted .pin-dot {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--accent), 0 0 0 6px rgb(22 69 216 / 9%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  span.map-pin .pin-dot { transition: box-shadow 150ms ease; }
 }
 .pin-count {
   display: block;
@@ -89,29 +121,28 @@
   font: 500 clamp(.67rem, 2cqw, .76rem)/1.25 var(--mono);
   letter-spacing: 0;
 }
-.region-pin {
-  --dot: clamp(20px, 4cqw, 25px);
+button.region-pin {
   --reach: 16px;
   cursor: zoom-in;
   font-size: clamp(.83rem, 2.8cqw, 1.06rem);
   gap: .7rem;
 }
-.region-pin .pin-dot::before {
-  content: "";
-  width: 48%;
-  height: 48%;
-  background: linear-gradient(white,white) center/100% 1.6px no-repeat,
-              linear-gradient(white,white) center/1.6px 100% no-repeat;
+button.pin-west { flex-direction: row-reverse; text-align: right; transform: translate(calc(-100% + var(--reach)), -50%); }
+/* Keep a full 44px button, but put the label above its western side. */
+button.region-pin.pin-west {
+  --reach: 8px;
+  align-items: flex-end;
+  padding-bottom: 5px;
+  transform: translate(calc(-100% + var(--reach)), calc(-100% + 10px));
 }
-.pin-west { flex-direction: row-reverse; text-align: right; transform: translate(calc(-100% + var(--reach)), -50%); }
-.pin-south, .pin-north {
+button.pin-south, button.pin-north {
   flex-direction: column;
   padding: calc(var(--reach) - var(--dot) / 2) 0;
   transform: translate(-50%, calc(-1 * var(--reach)));
   text-align: center;
   gap: .38rem;
 }
-.pin-north { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + var(--reach))); }
+button.pin-north { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + var(--reach))); }
 .map-pin[aria-expanded=true], .map-pin:focus-visible { color: var(--accent); }
 .map-pin[aria-expanded=true] .pin-dot, .map-pin:focus-visible .pin-dot {
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent);
@@ -119,24 +150,26 @@
 
 @container (max-width: 460px) {
   .map-back { font-size: .8rem; padding-inline: .5rem; }
-  .map-pin { gap: .38rem; font-size: clamp(.76rem, 4cqw, .88rem); }
-  .region-pin { gap: .45rem; }
-  .pin-south {
+  button.map-pin { gap: .38rem; font-size: clamp(.76rem, 4cqw, .88rem); }
+  button.region-pin { gap: .5rem; font-size: clamp(.71rem, 3.5cqw, .85rem); }
+  .map-overview .pin-count { font-size: .62rem; }
+  .map-overview .pin-south .pin-name { top: calc(100% + 6px); }
+  button.pin-south {
     align-items: flex-start;
     padding-left: calc(var(--reach) - var(--dot) / 2);
     padding-bottom: 0;
     text-align: left;
     transform: translate(calc(-1 * var(--reach)), calc(-1 * var(--reach)));
   }
-  .pin-southeast {
+  button.pin-southeast {
     align-items: flex-start;
     transform: translate(calc(-1 * var(--reach)), calc(-1 * var(--reach)));
   }
-  .pin-southeast .pin-dot { margin-top: calc(var(--reach) - var(--dot) / 2); }
+  button.pin-southeast .pin-dot { margin-top: calc(var(--reach) - var(--dot) / 2); }
 }
 @media (hover:hover) and (pointer:fine) {
-  .map-pin:hover { color: var(--accent); }
-  .map-pin:hover .pin-dot { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent); }
+  button.map-pin:hover { color: var(--accent); }
+  button.map-pin:hover .pin-dot { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent); }
   .map-sheet:hover, .map-back:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
 
@@ -162,12 +195,53 @@
 }
 
 .map-index { min-width: 0; }
-.map-status { margin: 0; color: var(--muted); font-size: 1rem; }
-.map-sheet { margin-top: .6rem; }
+.map-legend {
+  display: flex;
+  gap: clamp(.8rem, 2vw, 1.85rem);
+  align-items: start;
+  flex-wrap: wrap;
+}
+.map-legend button {
+  font-size: .94rem;
+  font-weight: 700;
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.legend-count, .next-trips span, .map-updated, .map-aside {
+  font: 400 .76rem/1.6 var(--mono);
+  color: var(--quiet);
+}
+.map-legend button:disabled { color: var(--quiet); cursor: default; }
+.map-legend button:enabled:hover, .map-legend button[aria-pressed=true] { color: var(--accent); }
+.map-legend button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .38rem; }
+.map-aside, .map-updated { margin: 0; color: #63728b; }
+.map-aside { margin-top: .4rem; }
+.map-status { margin: 1.55rem 0 0; color: var(--muted); font-size: 1rem; }
+.map-status:empty { margin: 0; }
+.next-trips { margin-top: 1.45rem; }
+.next-trips h3 { font-size: 1.14rem; font-weight: 770; margin: 0 0 .48rem; }
+.next-trips li {
+  padding: .67rem 0;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: clamp(.84rem, 1.15vw, .91rem);
+  letter-spacing: -.01em;
+  line-height: 1.55;
+}
+.next-trips strong { color: var(--ink); font-weight: 700; }
+.next-trips li:is(:hover,:focus-visible) strong { color: var(--accent); }
+.map-sheet { margin-top: .75rem; }
+
 .route-switch, .city-heading { display: flex; gap: .6rem; align-items: center; min-height: 44px; }
 .route-switch { font-size: .89rem; cursor: pointer; width: fit-content; }
 .route-switch input { accent-color: var(--accent); margin: 0; width: 1rem; height: 1rem; }
-.city-result:not([hidden]) + .map-sheet { display: none; }
 .city-heading { justify-content: space-between; margin-block: .4rem .65rem; }
 .city-heading h3 { font-size: 1.32rem; letter-spacing: -.025em; }
 .city-heading button { width: 44px; height: 44px; background: none; border: none; color: var(--accent); }
@@ -193,6 +267,9 @@
   }
   #map-heading { margin-top: 0; max-width: none; font-size: clamp(1.85rem,9.2vw,2.6rem); }
   .map-art { grid-area: auto; }
+  .map-index { min-height: 17.5rem; }
+  .next-trips { margin-top: 1rem; }
+  .next-trips li { text-wrap: pretty; }
   .map-status { font-size: .92rem; }
   .state-lines path { stroke-width: .7; }
 }

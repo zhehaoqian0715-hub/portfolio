@@ -1,13 +1,17 @@
 // The maintained files live in data/. A double-click export embeds their exact contents.
 const PhotoData = (() => {
-  async function load(name) {
+  async function loadText(name) {
     if (location.protocol === 'file:') {
       const snapshot = document.getElementById('offline-' + name);
-      return snapshot ? JSON.parse(snapshot.textContent) : [];
+      return snapshot ? snapshot.textContent : '[]';
     }
     const response = await fetch('data/' + name + '.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Missing photo data');
-    return response.json();
+    return response.text();
+  }
+
+  async function load(name) {
+    return JSON.parse(await loadText(name));
   }
 
   const byFile = new Map();
@@ -66,5 +70,5 @@ const PhotoData = (() => {
     });
   }
 
-  return { ready, load, of, describe, caption, label };
+  return { ready, load, loadText, of, describe, caption, label };
 })();
