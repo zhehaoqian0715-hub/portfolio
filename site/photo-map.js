@@ -126,7 +126,7 @@
   const usa = { x: 0, y: 0, width: 975, height: 610 };
   const art = section.querySelector('.map-art');
   const svg = art.querySelector('.state-map');
-  const usLabel = svg.getAttribute('aria-label');
+  let usLabel = svg.getAttribute('aria-label');
   const camera = svg.querySelector('.map-camera');
   const back = art.querySelector('.map-back');
   const outlines = new Map(Array.from(svg.querySelectorAll('.state-lines path'), path => [path.dataset.region, path]));
@@ -316,24 +316,37 @@
     }
   }
 
+  // Map units shrink with the viewport. Keep the same 5px hatch pitch
+  // on the map and its key, which both reference one SVG pattern.
+  const hatch = svg.querySelector('pattern');
+  const swatch = legend.querySelector('[data-filter="planned"] .state-swatch');
+  new ResizeObserver(([{ contentRect }]) => {
+    if (!contentRect.width) return;
+    const units = usa.width / contentRect.width;
+    hatch.setAttribute('patternTransform', 'scale(' + units + ') rotate(45)');
+    const side = swatch.width.baseVal.value * units;
+    swatch.setAttribute('viewBox', '0 0 ' + side + ' ' + side);
+  }).observe(art);
+
   // Paths carry the postal codes of their outlines. Travel data comes only
   // from the effective monthly statuses, never from a city name or a pin.
-  function stateOutlines(states) {
+  function stateOutlines(states, places) {
     const areas = [];
-    for (const [code, status] of states) {
-      const path = outlines.get(code);
+    for (const [region, status] of states) {
+      const path = outlines.get(region);
       if (!path) continue;
       const title = document.createElementNS(svg.namespaceURI, 'title');
       title.textContent = path.dataset.name;
-      areas.push({ path, title, status });
+      const isDC = region === 'DC';
+      const label = isDC ? places.find(place => place.region === region).name + ' ' + region : title.textContent;
+      areas.push({ path, title, status, isDC, label });
     }
     return areas;
   }
 
   function paintStates(areas) {
     const names = { visited: [], planned: [] };
-    const districts = [];
-    for (const { path, title, status } of areas) {
+    for (const { path, title, status, label } of areas) {
       if (filter && status !== filter) {
         delete path.dataset.status;
         title.remove();
@@ -341,29 +354,28 @@
       }
       path.dataset.status = status;
       if (!title.parentNode) path.append(title);
-      if (path.hasAttribute('data-district')) {
-        districts.push(title.textContent + (status === 'visited' ? ' visited.' : ' booked.'));
-      } else {
-        names[status].push(title.textContent);
-      }
+      names[status].push(label);
     }
-    svg.querySelector('desc').textContent = [
-      names.visited.length && 'Visited states: ' + names.visited.join(', ') + '.',
-      names.planned.length && 'Booked: ' + names.planned.join(', ') + '.',
-      ...districts
+    usLabel = [
+      names.visited.length ? 'Map of places Zhehao has visited.' : 'Map of Zhehao’s booked trips.',
+      names.visited.length && 'Visited: ' + names.visited.join(', ') + '.',
+      names.planned.length && 'Booked: ' + names.planned.join(', ') + '.'
     ].filter(Boolean).join(' ');
+    svg.setAttribute('aria-label', usLabel);
   }
 
   function showLegend(places, states) {
-    const areas = stateOutlines(states);
+    const areas = stateOutlines(states, places);
     paintStates(areas);
     const buttons = legend.querySelectorAll('button');
     for (const button of buttons) {
       const key = button.dataset.filter;
       const total = places.filter(place => place.status === key).length;
-      const regions = areas.filter(area => area.status === key).length;
-      button.querySelector('.legend-count').textContent = ' · ' + regions +
-        (regions === 1 ? ' state' : ' states') + ' · ' + total + (total === 1 ? ' place' : ' places');
+      const regions = areas.filter(area => area.status === key);
+      const stateCount = regions.filter(area => !area.isDC).length;
+      const district = regions.some(area => area.isDC) ? ' + DC' : '';
+      button.querySelector('.legend-count').textContent = ' · ' + stateCount +
+        (stateCount === 1 ? ' state' : ' states') + district + ' · ' + total + (total === 1 ? ' place' : ' places');
       button.disabled = total === 0;
       button.addEventListener('click', event => {
         filter = filter === key ? '' : key;

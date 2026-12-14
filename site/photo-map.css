@@ -2,8 +2,8 @@
   --visited: #1e3a8a;
   --planned: #99b4f5;
   --land: #f0f4fb;
-  --land-visited: color-mix(in srgb, var(--visited) 21%, var(--land));
-  --land-planned: color-mix(in srgb, var(--accent) 10%, var(--land));
+  --state-visited: #becdf5;
+  --state-planned: url(#zq-photo-map-booked);
   --dot: 10px;
   display: grid;
   grid-template-columns: minmax(0, 35fr) minmax(0, 60fr);
@@ -45,8 +45,10 @@
 .map-camera { transform-box: view-box; transform-origin: 0 0; }
 .state-lines { fill: var(--land); fill-rule: evenodd; stroke: #c9d3e3; }
 .state-lines path { stroke-width: .88; vector-effect: non-scaling-stroke; }
-.state-lines [data-status="visited"] { fill: var(--land-visited); stroke: #a8b8d4; }
-.state-lines [data-status="planned"] { fill: var(--land-planned); stroke: #b9c9e4; }
+.state-lines [data-status="visited"], [data-filter="visited"] .state-swatch rect { fill: var(--state-visited); }
+.state-lines [data-status="planned"], [data-filter="planned"] .state-swatch rect { fill: var(--state-planned); }
+.state-lines [data-status="visited"] { stroke: #94afe5; }
+.state-lines [data-status="planned"] { stroke: #a6bdf1; }
 .city-route { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 4; opacity: .67; vector-effect: non-scaling-stroke; }
 
 .map-back, button.map-pin {
@@ -228,12 +230,7 @@ button.pin-north { flex-direction: column-reverse; transform: translate(-50%, ca
   font-weight: 700;
   text-align: left;
 }
-.state-swatch {
-  width: 15px;
-  height: 15px;
-  background: var(--land-visited);
-}
-[data-filter="planned"] .state-swatch { background: var(--land-planned); }
+.map-legend .state-swatch { stroke: none; }
 .legend-count, .next-trips span, .map-updated, .map-aside {
   font: 400 .76rem/1.6 var(--mono);
   color: var(--quiet);
