@@ -198,3 +198,9 @@ Codex checked the old wall link, desktop and mobile layouts, browser history, se
 - The Pathways cover shows the public product. The three pastry steps use the original mobile walkthrough. All three public product links responded successfully. The private planner uses only an overview excerpt, with no private site link, class list, calendar address or assignment details.
 - Five owner-supplied photographs open Portraits as Evans & Ivy. Three desert frames lead into the Ferris wheel and the ocean at dusk. The four gallery categories and five homepage selections are unchanged.
 - Codex checked the gallery and viewer on desktop and narrow screens, the keyboard walkthrough, all eleven project transitions and focus on return from More work. The extracted local ZIP passed the resource checks for 124 files, including 36 photographs and their previews. No public release.
+
+## 2026-12-13 · Contact sheet and photo map
+
+- Work opens with a temporary Pathways cover and the v16 live link. Six additional analyses remain under More work. The previous planner detail stays unlisted. All case study text and data are retained.
+- Added manual photo data for the owner portrait and 36 gallery files. City, state, date and note are blank and no picks are assumed. The inline map uses public city reference points and no external tiles. Screenshot checks cover 1440px and 375px. Marker, pick, route and reduced-motion checks use isolated test data.
+- Optimized 24 JPEG files after backing up the original assets. The current pier image was already below the target. Static social links use SITE_URL in scripts/export-site.py. The portable copy embeds its JSON during export for offline file access. No public release.

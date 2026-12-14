@@ -176,7 +176,7 @@ The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
 - At 900px and below, use three album columns. Move each case description below its title and keep its cover at the left.
 - At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Let the horizontal photo span both columns above two pairs of vertical photos. Reduce the masthead height (4.9rem to 3.7rem).
-- At 640px and below, distribute the four navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
+- At 640px and below, distribute the five navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
 ## Elevation & Depth
 
@@ -192,7 +192,7 @@ Photographs, release covers and case graphics have square corners. The two photo
 
 ### Masthead and links
 
-Pair the original ZQ drawing with four text links. The current link has a cobalt underline (2px). Hover turns links blue. Keyboard focus has a visible outline (2px with 4px offset). A horizontal arrow leads to a gallery or case, and a diagonal arrow signals a release, external site or email.
+Pair the original ZQ drawing with five text links. The current link has a cobalt underline (2px). Hover turns links blue. Keyboard focus has a visible outline (2px with 4px offset). A horizontal arrow leads to a gallery or case, and a diagonal arrow signals a release, external site or email.
 
 ### Experience and education
 
@@ -204,15 +204,21 @@ Six prints share one live caption and count. Show the front photo and two edges 
 
 Life presents five individual photographs with captions. Each opens in a viewer that cycles through the five selections. The full gallery keeps all 36 photographs at their original aspect ratios, grouped by Portraits, Landscapes, Architecture and Wildlife. Keep the Evans & Ivy, Larry and Joya series together.
 
+The contact sheet uses square cells and hand-drawn cobalt marks only for picks. Frame 00 belongs to Zhehao. Gallery frames start at 01 in the order of data/photos.json. Chapters have an independent count. Both use JetBrains Mono. Use a light, 5px perforation strip and a 125ms shutter fade, disabled with reduced motion.
+
+### Photo map
+
+Use the inline US Atlas boundaries. Only manual city tags may activate markers from data/cities.json. Keep the route off by default and avoid drawing a path through dates with uncertain order. Keep 44px touch areas and return focus to the marker on Escape.
+
 ### Record shelf
 
 Each link pairs a complete square cover with the album title and artist below. The covers tilt independently. With a fine pointer and motion enabled, the hovered sleeve straightens and lifts (7px). The release opens in a new tab.
 
 ### Work
 
-A single sentence in About mentions Pathways and the AI recommendation tests. Pathways links to the live Chinese product. The planner stays private. Use only its overview screenshot.
+A single sentence in About mentions Pathways and the AI recommendation tests. Pathways links to the live Chinese product. Keep the planner out of the homepage and the next-project sequence.
 
-Lead with Pathways, Chicago Payments, Campus Comps and Retail Risk. Keep MSBA Planner and six analyses under the native More work disclosure. Product pages use their own screenshots. A work row combines the original graphic, short title, summary, finding and arrow. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show both. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
+Lead with Pathways, Chicago Payments, Campus Comps and Retail Risk. Keep six analyses under the native More work disclosure. Product pages use their own screenshots. A work row combines the original graphic, short title, summary, finding and arrow. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show both. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
 
 ### Case controls
 
@@ -224,7 +230,7 @@ The filled action leads into a case and darkens on hover. Study buttons underlin
 
 - **Do** use Zhehao’s photographs and preserve the order of each portrait series.
 - **Do** keep the six chosen album editions intact, with artist credits and direct release links.
-- **Do** keep the eleven cases in the same order in the index and in the Next project links. Preserve the original graphics and findings.
+- **Do** keep the ten listed cases in the same order in the index and in the Next project links. Preserve the original graphics and findings.
 - **Do** provide keyboard access and retain the same information when reduced motion is enabled.
 
 ### Don't

@@ -7,18 +7,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Photography | Zhehao Qian">
 <meta property="og:description" content="Portraits, city streets, desert trails, and coastal photography by Zhehao Qian.">
-<meta property="og:url" content="photography.html">
-<meta property="og:image" content="assets/photography/under-the-pier.jpg">
+<meta property="og:url" content="https://example.com/photography.html">
+<meta property="og:image" content="https://example.com/assets/photography/under-the-pier.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1800">
-<meta property="og:image:alt" content="Waves breaking beneath the pier at Santa Monica.">
+<meta property="og:image:alt" content="Waves breaking beneath a pier.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafcff">
 <link rel="icon" href="assets/zq.svg" type="image/svg+xml">
 <title>Photography | Zhehao Qian</title>
-<link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="photography.css?v=9">
-<script src="interaction.js?v=13" defer></script>
+<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="photography.css?v=21">
+<script src="photo-data.js?v=2" defer></script>
+<script src="interaction.js?v=21" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +30,7 @@
   <nav class="folio-nav" aria-label="Portfolio">
     <a href="index.html#about">About</a>
     <a href="index.html#life" aria-current="location">Life</a>
+    <a href="index.html#map">Map</a>
     <a href="index.html#selected-work">Work</a>
     <a href="index.html#contact">Contact</a>
   </nav>
@@ -38,17 +40,25 @@
     <div class="photo-intro">
       <a class="back" href="index.html#life">Back to Life</a>
       <h1>Photography</h1>
-      <p>Portraits, city streets, desert trails, and the coast in changing light.</p>
-      <p class="photo-credit">Photographs by Zhehao Qian</p>
     </div>
 
-    <nav class="photo-category-nav" aria-label="Photography categories">
+    <div class="photo-tools">
+      <div class="view-switch" role="group" aria-label="Photography view" hidden>
+        <button type="button" aria-pressed="true" data-layout="gallery">
+          <svg aria-hidden="true" width="17" height="15" viewBox="0 0 17 15"><path d="M1 1h6v13H1zM10 1h6v5h-6zM10 9h6v5h-6z"/></svg>Gallery
+        </button>
+        <button type="button" aria-pressed="false" data-layout="sheet">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>Contact sheet
+        </button>
+      </div>
+      <nav class="photo-category-nav" aria-label="Photography categories">
       <a class="subtle-link" href="#portraits">Portraits</a>
       <a class="subtle-link" href="#landscapes">Landscapes</a>
       <a class="subtle-link" href="#architecture">Architecture</a>
       <a class="subtle-link" href="#wildlife">Wildlife</a>
-    </nav>
-
+      </nav>
+    </div>
+    <div class="gallery-frames" id="contact-sheet">
     <section class="photo-category" aria-labelledby="portraits">
       <h2 id="portraits">Portraits</h2>
 
@@ -56,36 +66,36 @@
         <h3 id="portraits-evans-ivy">Evans &amp; Ivy</h3>
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1fr 1fr">
           <figure id="evans-ivy-joshua-tree" class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-joshua-tree.jpg" aria-label="Enlarge Leaning In">
+            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-joshua-tree.jpg">
               <img src="assets/photography/previews/evans-ivy-joshua-tree.jpg" alt="Evans leans against a Joshua tree as Ivy reaches over to rest a hand on his head." width="1440" height="960" loading="lazy" decoding="async">
             </a>
-            <figcaption>Leaning In</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure id="evans-ivy-behind-the-shot" class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-behind-the-shot.jpg" aria-label="Enlarge Behind the Shot">
+            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-behind-the-shot.jpg">
               <img src="assets/photography/previews/evans-ivy-behind-the-shot.jpg" alt="A photographer frames Evans and Ivy among the boulders while a friend watches from the foreground." width="1440" height="960" loading="lazy" decoding="async">
             </a>
-            <figcaption>Behind the Shot</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1.5fr .667fr .667fr">
           <figure id="evans-ivy-side-by-side" class="photo-tile portrait-lead">
-            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-side-by-side.jpg" aria-label="Enlarge Side by Side">
+            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-side-by-side.jpg">
               <img src="assets/photography/previews/evans-ivy-side-by-side.jpg" alt="Evans and Ivy sit side by side on a sunlit rock facing the desert boulders." width="1440" height="960" loading="lazy" decoding="async">
             </a>
-            <figcaption>Side by Side</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure id="evans-ivy-ferris-wheel" class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-ferris-wheel.jpg" aria-label="Enlarge At the Ferris Wheel">
+            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-ferris-wheel.jpg">
               <img src="assets/photography/previews/evans-ivy-ferris-wheel.jpg" alt="Evans and Ivy stand in silhouette beside the water as the sun sets behind a Ferris wheel." width="1280" height="1920" loading="lazy" decoding="async">
             </a>
-            <figcaption>At the Ferris Wheel</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure id="evans-ivy-after-sunset" class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-after-sunset.jpg" aria-label="Enlarge After Sunset">
+            <a class="photo-frame" href="assets/photography/portraits/evans-ivy-after-sunset.jpg">
               <img src="assets/photography/previews/evans-ivy-after-sunset.jpg" alt="Evans and Ivy stand close together, silhouetted against the last band of color above the ocean." width="1280" height="1920" loading="lazy" decoding="async">
             </a>
-            <figcaption>After Sunset</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
       </section>
@@ -94,76 +104,76 @@
         <h3 id="portraits-larry">Larry</h3>
         <div class="portrait-prints portrait-prints--four">
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/larry-between-columns.jpg" aria-label="Enlarge Between Columns">
+            <a class="photo-frame" href="assets/photography/portraits/larry-between-columns.jpg">
               <img src="assets/photography/previews/larry-between-columns.jpg" alt="Larry looks back over his shoulder in sunglasses beside sunlit stone columns." width="1200" height="1800" loading="lazy" decoding="async">
             </a>
-            <figcaption>Between Columns</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-landscape">
-            <a class="photo-frame" href="assets/photography/portraits/larry-cornfield.jpg" aria-label="Enlarge Cornfield">
+            <a class="photo-frame" href="assets/photography/portraits/larry-cornfield.jpg">
               <img src="assets/photography/previews/larry-cornfield.jpg" alt="Larry stands in profile among dry corn stalks, with the sun high behind him." width="1536" height="1024" loading="lazy" decoding="async">
             </a>
-            <figcaption>Cornfield</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-landscape">
-            <a class="photo-frame" href="assets/photography/portraits/larry-pumpkin-patch.jpg" aria-label="Enlarge Pumpkin Patch">
+            <a class="photo-frame" href="assets/photography/portraits/larry-pumpkin-patch.jpg">
               <img src="assets/photography/previews/larry-pumpkin-patch.jpg" alt="Larry folds his arms beside a white fence lined with pumpkins in late sunlight." width="1600" height="1066" loading="lazy" decoding="async">
             </a>
-            <figcaption>Pumpkin Patch</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/larry-at-the-fair.jpg" aria-label="Enlarge At the Fair">
+            <a class="photo-frame" href="assets/photography/portraits/larry-at-the-fair.jpg">
               <img src="assets/photography/previews/larry-at-the-fair.jpg" alt="Larry looks toward the camera on a busy amusement park walkway beneath palm trees." width="1440" height="1920" loading="lazy" decoding="async">
             </a>
-            <figcaption>At the Fair</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
 
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1.5fr .667fr .75fr">
           <figure id="larry-desert-light" class="photo-tile portrait-lead">
-            <a class="photo-frame" href="assets/photography/portraits/larry-desert-light.jpg" aria-label="Enlarge Desert Light">
+            <a class="photo-frame" href="assets/photography/portraits/larry-desert-light.jpg">
               <img src="assets/photography/previews/larry-desert-light.jpg" alt="Larry catches warm light in profile in front of rounded desert boulders." width="1280" height="853" loading="lazy" decoding="async">
             </a>
-            <figcaption>Desert Light</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/larry-between-the-trees.jpg" aria-label="Enlarge Between the Trees">
+            <a class="photo-frame" href="assets/photography/portraits/larry-between-the-trees.jpg">
               <img src="assets/photography/previews/larry-between-the-trees.jpg" alt="Larry rests a hand on a tree trunk with pale boulders behind him." width="853" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>Between the Trees</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/larry-desert-clearing.jpg" aria-label="Enlarge Desert Clearing">
+            <a class="photo-frame" href="assets/photography/portraits/larry-desert-clearing.jpg">
               <img src="assets/photography/previews/larry-desert-clearing.jpg" alt="A full-length portrait of Larry beside a branching desert tree in a clearing." width="960" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>Desert Clearing</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
 
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: .667fr .667fr .75fr 1.5fr">
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/larry-looking-up.jpg" aria-label="Enlarge Looking Up">
+            <a class="photo-frame" href="assets/photography/portraits/larry-looking-up.jpg">
               <img src="assets/photography/previews/larry-looking-up.jpg" alt="Larry looks up at a towering sculpture in a windblown white dress against a blue sky." width="853" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>Looking Up</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/larry-the-overlook.jpg" aria-label="Enlarge The Overlook">
+            <a class="photo-frame" href="assets/photography/portraits/larry-the-overlook.jpg">
               <img src="assets/photography/previews/larry-the-overlook.jpg" alt="Larry pauses on a curved staircase above green hills with mountains in the distance." width="853" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>The Overlook</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-narrow">
-            <a class="photo-frame" href="assets/photography/portraits/larry-sculpture-study.jpg" aria-label="Enlarge Sculpture Study">
+            <a class="photo-frame" href="assets/photography/portraits/larry-sculpture-study.jpg">
               <img src="assets/photography/previews/larry-sculpture-study.jpg" alt="A portrait in profile framed by the blurred folds of white sculptures." width="1440" height="1920" loading="lazy" decoding="async">
             </a>
-            <figcaption>Sculpture Study</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-landscape">
-            <a class="photo-frame" href="assets/photography/portraits/larry-after-dark.jpg" aria-label="Enlarge After Dark">
+            <a class="photo-frame" href="assets/photography/portraits/larry-after-dark.jpg">
               <img src="assets/photography/portraits/larry-after-dark.jpg" alt="A flash-lit profile against a dark hillside with a small amber light on the horizon." width="1440" height="960" loading="lazy" decoding="async">
             </a>
-            <figcaption>After Dark</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
       </section>
@@ -172,70 +182,70 @@
         <h3 id="portraits-joya">Joya</h3>
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1.334fr 1.5fr .667fr 1.5fr">
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/joya-hollywood-hills.jpg" aria-label="Enlarge Hollywood Hills">
+            <a class="photo-frame" href="assets/photography/portraits/joya-hollywood-hills.jpg">
               <img src="assets/photography/portraits/joya-hollywood-hills.jpg" alt="Joya wears a blue scarf and points toward the Hollywood sign above a lawn." width="1440" height="1079" loading="lazy" decoding="async">
             </a>
-            <figcaption>Hollywood Hills</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/joya-at-the-observatory.jpg" aria-label="Enlarge At the Observatory">
+            <a class="photo-frame" href="assets/photography/portraits/joya-at-the-observatory.jpg">
               <img src="assets/photography/previews/joya-at-the-observatory.jpg" alt="Joya holds a camera and a drink in front of the Griffith Observatory lettering." width="1280" height="853" loading="lazy" decoding="async">
             </a>
-            <figcaption>At the Observatory</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-narrow">
-            <a class="photo-frame" href="assets/photography/portraits/joya-under-the-dome.jpg" aria-label="Enlarge Under the Dome">
+            <a class="photo-frame" href="assets/photography/portraits/joya-under-the-dome.jpg">
               <img src="assets/photography/previews/joya-under-the-dome.jpg" alt="Joya holds a compact camera and an iced drink beside a white observatory building." width="1440" height="2160" loading="lazy" decoding="async">
             </a>
-            <figcaption>Under the Dome</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure id="joya-above-the-city" class="photo-tile portrait-landscape">
-            <a class="photo-frame" href="assets/photography/portraits/joya-above-the-city.jpg" aria-label="Enlarge Above the City">
+            <a class="photo-frame" href="assets/photography/portraits/joya-above-the-city.jpg">
               <img src="assets/photography/previews/joya-above-the-city.jpg" alt="Joya leans on a curved balcony between pale arches, with the city below." width="1280" height="853" loading="lazy" decoding="async">
             </a>
-            <figcaption>Above the City</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
 
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1.5fr .667fr .667fr">
           <figure class="photo-tile portrait-lead">
-            <a class="photo-frame" href="assets/photography/portraits/joya-cornfield-leap.jpg" aria-label="Enlarge Cornfield Leap">
+            <a class="photo-frame" href="assets/photography/portraits/joya-cornfield-leap.jpg">
               <img src="assets/photography/previews/joya-cornfield-leap.jpg" alt="Joya throws both arms into the air among dry corn stalks beneath a clear blue sky." width="1280" height="853" loading="lazy" decoding="async">
             </a>
-            <figcaption>Cornfield Leap</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/joya-desert-grove.jpg" aria-label="Enlarge Desert Grove">
+            <a class="photo-frame" href="assets/photography/portraits/joya-desert-grove.jpg">
               <img src="assets/photography/previews/joya-desert-grove.jpg" alt="Joya rests a hand on a tree trunk with pale desert boulders behind her." width="853" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>Desert Grove</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile">
-            <a class="photo-frame" href="assets/photography/portraits/joya-desert-moon.jpg" aria-label="Enlarge Desert Moon">
+            <a class="photo-frame" href="assets/photography/portraits/joya-desert-moon.jpg">
               <img src="assets/photography/previews/joya-desert-moon.jpg" alt="Joya looks upward from a boulder as the moon glows low over the desert." width="853" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>Desert Moon</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
 
         <div class="portrait-prints portrait-prints--sequence" style="--portrait-columns: 1.5fr 1.5fr .667fr">
           <figure class="photo-tile portrait-lead">
-            <a class="photo-frame" href="assets/photography/portraits/joya-carousel-colors.jpg" aria-label="Enlarge Carousel Colors">
+            <a class="photo-frame" href="assets/photography/portraits/joya-carousel-colors.jpg">
               <img src="assets/photography/previews/joya-carousel-colors.jpg" alt="Joya poses against a red railing in front of a carousel with colorful animal seats." width="1280" height="853" loading="lazy" decoding="async">
             </a>
-            <figcaption>Carousel Colors</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-landscape">
-            <a class="photo-frame" href="assets/photography/portraits/joya-fairground-signs.jpg" aria-label="Enlarge Fairground Signs">
+            <a class="photo-frame" href="assets/photography/portraits/joya-fairground-signs.jpg">
               <img src="assets/photography/previews/joya-fairground-signs.jpg" alt="Joya stands with hands on her hips in front of red and blue signs decorated with stars." width="1280" height="853" loading="lazy" decoding="async">
             </a>
-            <figcaption>Fairground Signs</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
           <figure class="photo-tile portrait-narrow">
-            <a class="photo-frame" href="assets/photography/portraits/joya-matcha-break.jpg" aria-label="Enlarge Matcha Break">
+            <a class="photo-frame" href="assets/photography/portraits/joya-matcha-break.jpg">
               <img src="assets/photography/previews/joya-matcha-break.jpg" alt="Joya smiles with a green ice cream cone beside a tree emblem on a warmly lit wall." width="853" height="1280" loading="lazy" decoding="async">
             </a>
-            <figcaption>Matcha Break</figcaption>
+            <figcaption class="frame-meta"></figcaption>
           </figure>
         </div>
       </section>
@@ -245,28 +255,28 @@
       <h2 id="landscapes">Landscapes</h2>
       <div class="photo-grid">
         <figure class="photo-tile" id="breaking-wave">
-          <a class="photo-frame" href="assets/photography/breaking-wave.jpg" aria-label="Enlarge Breaking Wave">
+          <a class="photo-frame" href="assets/photography/breaking-wave.jpg">
             <img src="assets/photography/previews/breaking-wave.jpg" alt="A green wave crests above layered bands of white foam and blue water." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
-          <figcaption>Breaking Wave</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure id="palms-at-dusk" class="photo-tile">
-          <a class="photo-frame" href="assets/photography/palms-at-dusk.jpg" aria-label="Enlarge Palms at Dusk">
+          <a class="photo-frame" href="assets/photography/palms-at-dusk.jpg">
             <img src="assets/photography/previews/palms-at-dusk.jpg" alt="Tall palms in silhouette rise above an orange horizon at the ocean." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
-          <figcaption>Palms at Dusk</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure class="photo-tile" id="under-the-pier">
-          <a class="photo-frame" href="assets/photography/under-the-pier.jpg" aria-label="Enlarge Under the Pier">
+          <a class="photo-frame" href="assets/photography/under-the-pier.jpg">
             <img src="assets/photography/previews/under-the-pier.jpg" alt="White surf breaks against the pilings of a pier beneath a clear blue sky." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
-          <figcaption>Under the Pier</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure class="photo-tile" id="desert-walk">
-          <a class="photo-frame" href="assets/photography/desert-walk.jpg" aria-label="Enlarge Desert Walk">
+          <a class="photo-frame" href="assets/photography/desert-walk.jpg">
             <img src="assets/photography/previews/desert-walk.jpg" alt="A walker and a dog head toward rounded boulders on a desert trail." width="853" height="1280" loading="lazy" decoding="async">
           </a>
-          <figcaption>Desert Walk</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
       </div>
     </section>
@@ -275,22 +285,22 @@
       <h2 id="architecture">Architecture</h2>
       <div class="photo-grid photo-grid--three">
         <figure class="photo-tile" id="between-the-towers">
-          <a class="photo-frame" href="assets/photography/between-the-towers.jpg" aria-label="Enlarge Between the Towers">
+          <a class="photo-frame" href="assets/photography/between-the-towers.jpg">
             <img src="assets/photography/previews/between-the-towers.jpg" alt="A skybridge spans a narrow downtown street framed by shadowed towers." width="853" height="1280" loading="lazy" decoding="async">
           </a>
-          <figcaption>Between the Towers</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure class="photo-tile">
-          <a class="photo-frame" href="assets/photography/into-the-fog.jpg" aria-label="Enlarge Into the Fog">
+          <a class="photo-frame" href="assets/photography/into-the-fog.jpg">
             <img src="assets/photography/previews/into-the-fog.jpg" alt="A glass tower disappears into fog, with sunlight catching its upper edge." width="853" height="1280" loading="lazy" decoding="async">
           </a>
-          <figcaption>Into the Fog</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure class="photo-tile" id="cross-braced-tower">
-          <a class="photo-frame" href="assets/photography/cross-braced-tower.jpg" aria-label="Enlarge Cross-Braced Tower">
+          <a class="photo-frame" href="assets/photography/cross-braced-tower.jpg">
             <img src="assets/photography/previews/cross-braced-tower.jpg" alt="Dark steel cross-braces converge toward the top of a tower against a pale sky." width="853" height="1280" loading="lazy" decoding="async">
           </a>
-          <figcaption>Cross-Braced Tower</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
       </div>
     </section>
@@ -299,25 +309,27 @@
       <h2 id="wildlife">Wildlife</h2>
       <div class="photo-grid photo-grid--three">
         <figure class="photo-tile">
-          <a class="photo-frame" href="assets/photography/gull-on-the-seawall.jpg" aria-label="Enlarge Gull on the Seawall">
+          <a class="photo-frame" href="assets/photography/gull-on-the-seawall.jpg">
             <img src="assets/photography/previews/gull-on-the-seawall.jpg" alt="A brown gull perches on a seawall with ocean surf in the background." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
-          <figcaption>Gull on the Seawall</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure class="photo-tile" id="above-the-tide">
-          <a class="photo-frame" href="assets/photography/above-the-tide.jpg" aria-label="Enlarge Above the Tide">
+          <a class="photo-frame" href="assets/photography/above-the-tide.jpg">
             <img src="assets/photography/previews/above-the-tide.jpg" alt="A pelican stands on sunlit rock beside deep blue tide pools." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
-          <figcaption>Above the Tide</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
         <figure class="photo-tile">
-          <a class="photo-frame" href="assets/photography/pelicans-at-rest.jpg" aria-label="Enlarge Pelicans at Rest">
+          <a class="photo-frame" href="assets/photography/pelicans-at-rest.jpg">
             <img src="assets/photography/previews/pelicans-at-rest.jpg" alt="A group of pelicans rests on a grassy cliff above the water." width="1200" height="1800" loading="lazy" decoding="async">
           </a>
-          <figcaption>Pelicans at Rest</figcaption>
+          <figcaption class="frame-meta"></figcaption>
         </figure>
       </div>
     </section>
+
+    </div>
 
     <dialog class="photo-viewer" aria-labelledby="photo-view-title">
       <div class="photo-viewer-inner">
@@ -326,6 +338,7 @@
           <form method="dialog"><button type="submit" autofocus>Close</button></form>
         </div>
         <img class="photo-view-image" src="assets/photography/previews/into-the-fog.jpg" alt="A glass tower disappears into fog, with sunlight catching its upper edge." loading="lazy">
+        <div class="photo-view-details"><span class="frame-meta"></span><span class="photo-note"></span></div>
         <div class="photo-view-controls" role="group" aria-label="Browse photographs">
           <button type="button" data-photo-step="-1">Previous</button>
           <span class="photo-view-position" role="status"></span>

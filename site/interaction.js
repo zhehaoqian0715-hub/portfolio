@@ -1,5 +1,39 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// A white paper backing shows through the print for a single 125 ms exposure.
+function shutter(image) {
+  if (reduceMotion.matches || !image.animate) return;
+  image.animate([{ opacity: .85 }, { opacity: 1 }], { duration: 125, easing: 'ease-out' });
+}
+
+(() => {
+  const header = document.querySelector('.folio-masthead');
+  if (!header) return;
+  let tick = 0;
+  function expose() {
+    tick = 0;
+    header.style.setProperty('--feed', ((window.scrollY * .055) % 23) + 'px');
+  }
+  function advance() {
+    if (!tick) tick = requestAnimationFrame(expose);
+  }
+  function preference() {
+    if (reduceMotion.matches) {
+      window.removeEventListener('scroll', advance);
+      cancelAnimationFrame(tick);
+      tick = 0;
+      header.style.removeProperty('--feed');
+      document.getAnimations().forEach(animation => animation.cancel());
+    } else {
+      window.addEventListener('scroll', advance, { passive: true });
+      advance();
+    }
+  }
+  preference();
+  reduceMotion.addEventListener('change', preference);
+})();
+
+
 function appear(element, duration = 230) {
   if (reduceMotion.matches || typeof element.animate !== 'function') return null;
   return element.animate(
@@ -269,7 +303,8 @@ function bindCityPreview(preview) {
 function bindPhotoViewer(viewer) {
   if (typeof viewer.showModal !== 'function') return;
 
-  const frames = Array.from(viewer.closest('[data-photo-gallery]').querySelectorAll('.photo-frame'));
+  const scope = viewer.closest('.folio-home') || viewer.closest('[data-photo-gallery]');
+  let frames;
   const image = viewer.querySelector('.photo-view-image');
   const title = viewer.querySelector('.photo-view-bar :is(h2, h3)');
   const position = viewer.querySelector('.photo-view-position');
@@ -281,19 +316,23 @@ function bindPhotoViewer(viewer) {
     const frame = frames[index];
     image.src = frame.href;
     image.alt = frame.querySelector('img').alt;
-    title.textContent = frame.nextElementSibling.textContent;
+    const photo = PhotoData.of(frame);
+    title.textContent = photo?.title || image.alt;
+    viewer.querySelector('.frame-meta').textContent = PhotoData.caption(photo);
+    viewer.querySelector('.photo-note').textContent = photo?.note || '';
+    shutter(image);
     position.textContent = `${index + 1} of ${frames.length}`;
   }
 
-  frames.forEach((frame, at) => {
-    frame.setAttribute('aria-haspopup', 'dialog');
-    frame.addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      opener = frame;
-      showPhoto(at);
-      viewer.showModal();
-    });
+  // Life and the map share a viewer, with navigation limited to the opened strip.
+  scope.addEventListener('click', event => {
+    const frame = event.target.closest('a.photo-frame');
+    if (!frame || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = frame;
+    frames = Array.from(frame.closest('[data-photo-gallery]').querySelectorAll('a.photo-frame'));
+    viewer.showModal();
+    showPhoto(frames.indexOf(frame));
   });
 
   for (const button of viewer.querySelectorAll('[data-photo-step]')) {
@@ -326,6 +365,37 @@ function bindPhotoViewer(viewer) {
 function bindPhotoCategoryNavigation(nav) {
   const gallery = nav.closest('[data-photo-gallery]');
   const links = Array.from(nav.querySelectorAll('a'));
+  const tools = gallery.querySelector('.photo-tools');
+  const modes = tools.querySelector('.view-switch');
+  const sheet = gallery.querySelector('.gallery-frames');
+  function setLayout(layout, clicked) {
+    const compact = layout === 'sheet';
+    gallery.classList.toggle('is-sheet', compact);
+    nav.hidden = compact;
+    for (const button of modes.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(layout === button.dataset.layout));
+    }
+    if (clicked) {
+      const inReader = Boolean(gallery.closest('#case-content'));
+      const hash = inReader ? '#case/photography' + (compact ? '/contact-sheet' : '') :
+        (compact ? '#contact-sheet' : '');
+      history.replaceState(null, '', location.pathname + location.search + hash);
+      if (sheet.getBoundingClientRect().top < tools.getBoundingClientRect().bottom - 1) {
+        sheet.scrollIntoView({ block: 'start' });
+      }
+      scheduleUpdate();
+    }
+  }
+  modes.hidden = false;
+  modes.addEventListener('click', event => {
+    const button = event.target.closest('[data-layout]');
+    if (button) setLayout(button.dataset.layout, true);
+  });
+  function followAnchor() {
+    setLayout(/(?:#|\/)contact-sheet$/.test(location.hash) ? 'sheet' : 'gallery', false);
+  }
+  followAnchor();
+  window.addEventListener('hashchange', followAnchor);
   const headings = links.map(link => {
     const id = link.hash.slice(1).split('/').pop();
     return gallery.querySelector('#' + CSS.escape(id));
@@ -335,7 +405,8 @@ function bindPhotoCategoryNavigation(nav) {
 
   function updateCategory() {
     frame = 0;
-    const categoryLine = nav.getBoundingClientRect().bottom + 22;
+    if (nav.hidden) return;
+    const categoryLine = tools.getBoundingClientRect().bottom + 22;
     const atEnd = window.scrollY > 0 &&
       window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
     const index = atEnd ? links.length - 1 :
@@ -358,10 +429,12 @@ function bindPhotoCategoryNavigation(nav) {
     cancelAnimationFrame(frame);
     window.removeEventListener('scroll', scheduleUpdate);
     window.removeEventListener('resize', scheduleUpdate);
+    window.removeEventListener('hashchange', followAnchor);
   };
 }
 
 function initCaseInteractions(root = document) {
+  if (typeof PhotoData !== 'undefined') PhotoData.describe(root);
   const timelines = Array.from(root.querySelectorAll('[data-review-timeline]'), bindReviewTimeline);
   const photoViewers = Array.from(root.querySelectorAll('.photo-viewer'), bindPhotoViewer);
   const photoNavigations = Array.from(root.querySelectorAll('.photo-category-nav'), bindPhotoCategoryNavigation);

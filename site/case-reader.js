@@ -11,6 +11,8 @@
   const supportsReader = location.protocol !== 'file:';
   const caseFiles = new Map(projects.map(project => [project.caseFile.slice(0, -5), project]));
   caseFiles.set('photography', { title: 'Photography', caseFile: 'photography.html' });
+  // Preserve old bookmarks to this unlisted case.
+  caseFiles.set('msba-planner', { title: 'MSBA Planner', caseFile: 'msba-planner.html' });
   const caseMarkup = new Map();
 
   let activeSlug;
@@ -55,6 +57,13 @@
 
   function focusSection(section) {
     const target = section && content.querySelector('#' + CSS.escape(section));
+    if (target?.classList.contains('gallery-frames')) {
+      // Start with the page title and mode switch. Focusing a 36-cell grid
+      // would put a single focus ring around several screens of photographs.
+      window.scrollTo(0, 0);
+      content.querySelector('[data-layout="sheet"]').focus({ preventScroll: true });
+      return;
+    }
     const element = target || content.querySelector('h1');
     if (!element) return;
     if (target) target.scrollIntoView({ block: target.matches('.photo-tile') ? 'center' : 'start' });
@@ -65,7 +74,7 @@
 
   // Pair just the selected print with its live chart. Fetching happens before either snapshot.
   function changeView(direction, slug, pointer, update) {
-    const face = entry && entry.slug === slug && entry.link.querySelector('.folio-print-face');
+    const face = entry && entry.slug === slug && entry.link.closest('.folio-result-print')?.querySelector('.folio-print-face');
     if (!face || slug === 'photography' || !pointer || !document.startViewTransition ||
         reduceMotion.matches || document.hidden) {
       update();
@@ -153,9 +162,10 @@
         jump.setAttribute('href', '#case/' + slug + '/' + jump.hash.slice(1));
       }
       for (const link of source.querySelectorAll('a[href^="index.html#"]')) {
-        if (slug === 'photography' && entry?.link.closest('.prints')) {
-          link.textContent = 'Back to About';
-          link.setAttribute('href', '#about');
+        if (slug === 'photography' && entry?.link.closest('.prints, .photo-map')) {
+          const fromMap = entry.link.closest('.photo-map');
+          link.textContent = fromMap ? 'Back to Map' : 'Back to About';
+          link.setAttribute('href', fromMap ? '#map' : '#about');
         } else {
           link.setAttribute('href', link.hash);
         }

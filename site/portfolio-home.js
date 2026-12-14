@@ -37,7 +37,20 @@
     }
     link.setAttribute('aria-describedby', 'summary-' + slug + ' finding-' + slug);
     const arrow = document.querySelector('.life .text-link svg').cloneNode(true);
-    link.replaceChildren(face, title, details, arrow);
+    const row = link.closest('.live-entry');
+    if (row) {
+      // Keep the product and the case as two independent keyboard targets.
+      const live = row.querySelector('.live-product');
+      const heading = document.createElement('div');
+      row.classList.add('folio-result-print');
+      row.style.setProperty('--print-ink', project.color);
+      link.className = 'case-link';
+      link.replaceChildren(title);
+      heading.append(link, live);
+      row.replaceChildren(face, heading, details, arrow);
+    } else {
+      link.replaceChildren(face, title, details, arrow);
+    }
   }
   // The HTML owns the two groups, so all project links work without scripting.
   const byFile = new Map(projects.map(project => [project.caseFile, project]));
@@ -56,7 +69,11 @@
     portrait.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      const photo = PhotoData.of(portrait);
+      viewer.querySelector('.frame-meta').textContent = PhotoData.caption(photo);
+      viewer.querySelector('.photo-note').textContent = photo?.note || '';
       viewer.showModal();
+      shutter(viewer.querySelector('img'));
     });
     viewer.addEventListener('click', event => {
       if (event.target === viewer) viewer.close();
@@ -69,6 +86,13 @@
   const pad = n => String(n).padStart(2, '0');
   let current = 0;
 
+  function updateCaption() {
+    const photo = PhotoData.of(slides[current]);
+    caption.querySelector('.print-label').textContent = photo?.title || '';
+    caption.querySelector('.frame-meta').textContent = PhotoData.caption(photo);
+  }
+  PhotoData.ready.then(updateCaption);
+
   function show(step) {
     const focusPrint = slides.includes(document.activeElement);
     current = (current + step + slides.length) % slides.length;
@@ -80,7 +104,8 @@
       else slide.removeAttribute('aria-hidden');
     }
     if (focusPrint) slides[current].focus({ preventScroll: true });
-    caption.textContent = slides[current].dataset.caption;
+    updateCaption();
+    shutter(slides[current].querySelector('img'));
     count.textContent = pad(current + 1) + ' / ' + pad(slides.length);
   }
 

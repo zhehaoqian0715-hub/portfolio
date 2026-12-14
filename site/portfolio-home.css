@@ -49,9 +49,15 @@
   max-width: 38ch;
   font-weight: 485;
 }
-.biography .lately { color: var(--muted); }
+.biography .lately {
+  color: var(--quiet);
+  font: 400 clamp(.78rem, .98vw, .875rem)/1.65 var(--mono);
+  letter-spacing: -.025em;
+  max-width: 51ch;
+  margin-block: 1.1rem .35rem;
+}
 .lately a { color: var(--accent); font-weight: 670; white-space: nowrap; }
-.lately svg { margin-left: .1em; width: .82em; height: .82em; }
+
 .background { margin-top: .45rem; }
 .disclosure summary {
   list-style: none;
@@ -106,14 +112,14 @@
 .print-stack a[data-depth="2"] { z-index: 1; opacity: 1; transform: translate(-1.3%, .6%) rotate(-5.25deg) scale(.978); }
 html:has(.portrait-view[open]) { overflow: hidden; }
 .portrait-view {
-  width: min(calc(100% - 2rem), calc(75dvh - 1.5rem));
+  width: min(calc(100% - 2rem), calc(75dvh - 4rem));
   max-width: none;
-  max-height: none;
+  max-height: calc(100dvh - 1rem);
   padding: 0;
   border: 0;
   background: var(--paper);
 }
-.portrait-view::backdrop { background: rgb(12 14 17 / 88%); }
+.portrait-view::backdrop { background: rgb(244 248 255 / 94%); }
 .portrait-view img { width: 100%; height: auto; }
 .portrait-view button {
   position: absolute;
@@ -226,8 +232,8 @@ html:has(.portrait-view[open]) { overflow: hidden; }
 .folio-result-print [lang="zh-Hans"] { display: inline-block; font-size: .73em; font-weight: 580; letter-spacing: .01em; }
 .project-detail { display: grid; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .folio-result-finding { color: var(--print-ink); font-weight: 630; }
-.folio-result-print:is(:hover,:focus-visible) :is(strong,svg) { color: var(--accent); }
-.project-list a:not(.folio-result-print) { display: block; padding-block: .7rem; color: var(--accent); }
+.folio-result-print:is(:hover,:focus-visible,:has(.case-link:focus-visible)) :is(strong,svg) { color: var(--accent); }
+.project-list > a:not(.folio-result-print), .live-entry:not(.folio-result-print) a { display: block; padding-block: .7rem; color: var(--accent); }
 .more-work { border-top: 1px solid var(--line); padding-top: .55rem; }
 .more-work summary { gap: .32rem; }
 .more-work summary span { font-weight: 540; }
@@ -245,8 +251,8 @@ html:has(.portrait-view[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .project-detail > span { grid-area: 1 / 1; align-content: center; }
   .folio-result-finding { clip-path: inset(0 0 100%); }
-  .folio-result-print:is(:hover, :focus-visible) .folio-result-summary { clip-path: inset(100% 0 0); }
-  .folio-result-print:is(:hover, :focus-visible) .folio-result-finding { clip-path: inset(0); }
+  .folio-result-print:is(:hover, :focus-visible, :has(.case-link:focus-visible)) .folio-result-summary { clip-path: inset(100% 0 0); }
+  .folio-result-print:is(:hover, :focus-visible, :has(.case-link:focus-visible)) .folio-result-finding { clip-path: inset(0); }
   .text-link:hover, .mail:hover, .sign-off a:hover, .lately a:hover, .disclosure summary:hover { text-decoration: underline; text-underline-offset: .25em; }
   .records a:hover { color: var(--accent); }
 }
@@ -395,4 +401,57 @@ html:has(.portrait-view[open]) { overflow: hidden; }
   ::view-transition-new(root) { animation: page-in 185ms 35ms var(--ease) both; }
   @keyframes page-away { to { opacity: 0; } }
   @keyframes page-in { from { opacity: 0; } }
+}
+
+.live-entry { position: relative; }
+.case-link::after { content: ""; position: absolute; inset: 0; }
+.case-link:focus-visible { outline: 0; }
+.case-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
+.live-product {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  gap: .45rem;
+  margin: -.4rem 0 -.7rem;
+  font: 500 .76rem/1 var(--mono);
+  color: var(--accent);
+}
+.live-product:hover { text-decoration: underline; }
+.live-product span { font: 1rem Manrope, sans-serif; }
+@media (max-width: 900px) {
+  .live-entry > div { min-width: 0; }
+  .live-entry .project-detail { margin-top: .25rem; }
+  .live-product { margin-block: -.32rem -.58rem; }
+}
+
+/* Chapters and photographs use separate counters. */
+.section-frame {
+  display: inline-block;
+  margin-left: clamp(.65rem, 1.1vw, 1rem);
+  vertical-align: top;
+  margin-top: .57em;
+  font: 500 .75rem/1.3 var(--mono);
+  letter-spacing: .055em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+#folio-title { position: relative; }
+#folio-title .section-frame { margin-top: .93em; }
+.records .section-frame { margin-top: .26em; }
+.print-caption { display: grid; gap: .18rem; min-width: 0; }
+.print-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.print-controls { flex: none; }
+.portrait-view .frame-meta { padding: .6rem 0; }
+.photo-prints figure { min-width: 0; }
+@media (max-width: 760px) {
+  #folio-title .section-frame { position: absolute; right: 0; top: -.35em; font-size: .68rem; }
+  #folio-title { padding-right: 2.7rem; font-size: clamp(2.05rem, 11.15vw, 4.55rem); }
+  .section-frame { font-size: .68rem; margin-left: .55rem; }
+  .chapter-heading { gap: .45rem; }
+  .chapter-heading .text-link { gap: .24rem; }
+}
+@media (max-width: 355px) {
+  .chapter-heading .text-link { font-size: .77rem; }
 }
