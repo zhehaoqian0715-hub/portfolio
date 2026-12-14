@@ -53,6 +53,31 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .portrait-prints--sequence { grid-template-columns: var(--portrait-columns); }
 .portrait-prints + .portrait-prints { margin-top: clamp(1.4rem, 3vw, 2.5rem); }
 
+/* The 3:4 portrait and two 3:2 landscapes share the first row's baseline. */
+@media (min-width: 881px) {
+  .photography:not(.is-sheet) .portrait-gallery {
+    --portrait-gap: clamp(.75rem, 1.8vw, 1.35rem);
+    display: grid;
+    grid-template-columns: calc((100% - 2 * var(--portrait-gap)) / 5) minmax(0, 1fr);
+    column-gap: var(--portrait-gap);
+  }
+  .portrait-gallery > :is(h2, .portrait-series) { grid-column: 1 / -1; }
+  .portrait-gallery .portrait-owner { grid-area: 2 / 1 / 4; }
+  .portrait-owner + .portrait-series { display: contents; }
+  .portrait-owner + .portrait-series > h3 { margin-top: clamp(1.25rem, 3.2vw, 2.6rem); }
+  .portrait-owner + .portrait-series .portrait-prints + .portrait-prints { grid-column: 1 / -1; }
+}
+@media (max-width: 880px) {
+  .photography:not(.is-sheet) .portrait-owner {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--photo-gap);
+  }
+  .photography:not(.is-sheet) .portrait-owner .photo-tile { width: min(45%, 14rem); }
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -161,9 +186,9 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .photo-tile .frame-meta, .photo-prints .frame-meta { margin-top: .58rem; }
 /* Small prints carry a legible frame number. The full caption is available
    on hover, keyboard focus, or opening a print on touch devices. */
-:is(.is-sheet, .city-strip) .frame-meta[data-frame] { position: relative; overflow: visible; }
-:is(.is-sheet, .city-strip) .frame-meta[data-frame]::before { content: attr(data-frame); content: attr(data-frame) / ""; }
-:is(.is-sheet, .city-strip) .frame-meta > span {
+.is-sheet .frame-meta[data-frame] { position: relative; overflow: visible; }
+.is-sheet .frame-meta[data-frame]::before { content: attr(data-frame); content: attr(data-frame) / ""; }
+.is-sheet .frame-meta > span {
   position: absolute;
   inset: auto 0 0;
   white-space: normal;
@@ -173,7 +198,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   clip-path: inset(50%);
   pointer-events: none;
 }
-:is(.is-sheet, .city-strip) .photo-frame:is(:hover, :focus-visible) + .frame-meta > span {
+.is-sheet .photo-frame:is(:hover, :focus-visible) + .frame-meta > span {
   clip-path: none;
   z-index: 2;
 }

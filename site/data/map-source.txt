@@ -3,6 +3,9 @@ The inline SVG is simplified from U.S. Atlas 3.0.1 states-albers-10m.json, using
 https://github.com/topojson/us-atlas
 https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json
 
+State numeric codes, names and postal abbreviations
+https://www.census.gov/library/reference/code-lists/ansi.2010.html
+
 City reference points
 City and community reference points use the Census Bureau's 2025 Places Gazetteer unless listed below. Values are rounded to two decimal places. No location comes from a photograph.
 https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html

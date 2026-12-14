@@ -16,9 +16,9 @@ const PhotoData = (() => {
 
   const byFile = new Map();
   const ready = load('photos').then(rows => {
-    // Frame zero is the photographer. The gallery starts at 01.
+    // Every view uses the same one-based position in photos.json.
     const photos = rows.map((item, index) => ({
-      ...item, frame: 'FR ' + String(index).padStart(2, '0')
+      ...item, frame: 'No. ' + String(index + 1).padStart(2, '0')
     }));
     for (const photo of photos) byFile.set(photo.file, photo);
     return photos;
@@ -29,21 +29,21 @@ const PhotoData = (() => {
     return byFile.get(file);
   }
 
-  function caption(photo) {
+  function caption(photo, { includeDate = true } = {}) {
     if (!photo) return '';
-    const month = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(photo.date);
+    const month = includeDate && /^(\d{4})-(0[1-9]|1[0-2])$/.exec(photo.date);
     const date = month ? new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
       .format(new Date(photo.date + '-01T00:00:00Z')) : '';
     return [photo.frame, photo.city.trim(), date].filter(Boolean).join(' · ');
   }
 
-  function label(link, photo) {
+  function label(link, photo, options) {
     const meta = link.nextElementSibling;
     link.setAttribute('aria-label', 'Enlarge ' + photo.title);
     link.setAttribute('aria-haspopup', 'dialog');
-    meta.textContent = caption(photo);
+    meta.textContent = caption(photo, options);
     meta.title = meta.textContent;
-    if (meta.textContent !== photo.frame) {
+    if (meta.textContent !== photo.frame && link.closest('.photography')) {
       const full = document.createElement('span');
       full.textContent = meta.textContent;
       meta.dataset.frame = photo.frame;
@@ -56,7 +56,9 @@ const PhotoData = (() => {
   }
 
   function describe(root) {
-    ready.then(() => {
+    ready.then(photos => {
+      const total = root.querySelector('[data-photo-total]');
+      if (total && photos.length) total.textContent = 'All ' + photos.length + ' photographs';
       for (const link of root.querySelectorAll('.photo-frame, .print-stack a')) {
         const photo = of(link);
         if (!photo) continue;

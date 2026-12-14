@@ -202,13 +202,13 @@ A native disclosure keeps the biography short. Rotate its plus sign (45°) when 
 
 Six prints share one live caption and count. Show the front photo and two edges behind it. The first print opens the full portrait of Zhehao. The other five link to their gallery entries. Keep the buttons, left and right arrow keys and horizontal swipe available for changing photographs. The circular controls turn cobalt with a white arrow on hover or focus.
 
-Life presents five individual photographs with captions. Each opens in a viewer that cycles through the five selections. The full gallery keeps all 36 photographs at their original aspect ratios, grouped by Portraits, Landscapes, Architecture and Wildlife. Keep the Evans & Ivy, Larry and Joya series together.
+Life presents five individual photographs with captions. Each opens in a viewer that cycles through the five selections. The full gallery keeps all photographs at their original aspect ratios, grouped by Portraits, Landscapes, Architecture and Wildlife. Keep the Evans & Ivy, Larry and Joya series together.
 
-The contact sheet uses square cells and hand-drawn cobalt marks only for picks. Frame 00 belongs to Zhehao. Gallery frames start at 01 in the order of data/photos.json. Chapters have an independent count. Both use JetBrains Mono. Use a light, 5px perforation strip and a 125ms shutter fade, disabled with reduced motion.
+The contact sheet uses square cells and hand-drawn cobalt marks only for picks. Photographs start at No. 01 in data/photos.json order across the gallery, map strip, home page and viewer. Chapter labels use FR 01 onward. Both use JetBrains Mono. Use a light, 5px perforation strip and a 125ms shutter fade, disabled with reduced motion.
 
 ### Photo map
 
-Use the inline US Atlas boundaries. Read destinations, month-level status and regional views from data/places.json. Use dark blue for visited places and light blue for bookings. A thin ring indicates photographs matched by the city name in data/photos.json. Only ringed points open an album or a region. Keep the route off by default and avoid drawing a path through dates with uncertain order. Keep 44px touch areas and return focus to the marker on Escape.
+Use the inline US Atlas boundaries. Read destinations, month-level status and regional views from data/places.json. Use dark blue for visited places and light blue for bookings. Tint each outline by its highest current status, with visits taking precedence. Match the legend swatches to the outlines and use postal codes to keep the District of Columbia separate from Washington state. A thin ring indicates photographs matched by the city name in data/photos.json. Only ringed points open an album or a region. Keep the route off by default and avoid drawing a path through dates with uncertain order. Place city photographs in a full-width row beneath the map. Preserve each aspect ratio. Keep 44px touch areas and return focus to the selected city marker on Escape without scrolling.
 
 ### Record shelf
 

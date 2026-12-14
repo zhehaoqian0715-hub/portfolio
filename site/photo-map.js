@@ -54,29 +54,61 @@
     const portrait = photo.category === 'portraits' ? 'portraits/' : '';
     link.href = (photo.file === 'zhehao-qian.jpg' ? 'assets/' : 'assets/photography/' + portrait) + photo.file;
     image.alt = photo.title;
-    image.loading = 'lazy';
     // Use the same optimized file for the strip and viewer. Some images
     // intentionally have no separate smaller preview.
     image.src = link.href;
     meta.className = 'frame-meta';
     link.append(image);
     item.append(link, meta);
-    PhotoData.label(link, photo);
+    PhotoData.label(link, photo, { includeDate: false });
     return item;
   }
 
+  const previousPhotos = result.querySelector('.strip-prev');
+  const nextPhotos = result.querySelector('.strip-next');
+
+  function updateStripControls() {
+    if (result.hidden) return;
+    const end = strip.scrollWidth - strip.clientWidth;
+    previousPhotos.hidden = nextPhotos.hidden = end <= 1;
+    // Keep keyboard focus on the last arrow pressed at either end.
+    previousPhotos.setAttribute('aria-disabled', strip.scrollLeft <= 1);
+    nextPhotos.setAttribute('aria-disabled', strip.scrollLeft >= end - 1);
+  }
+
+  function pageStrip(direction) {
+    const arrow = direction > 0 ? nextPhotos : previousPhotos;
+    if (arrow.getAttribute('aria-disabled') === 'true') return;
+    const edge = strip.scrollLeft + direction * strip.clientWidth;
+    const target = Array.from(strip.children).find(frame => direction > 0
+      ? frame.offsetLeft + frame.offsetWidth > edge + 1
+      : frame.offsetLeft >= edge - 1);
+    strip.scrollTo({
+      left: target?.offsetLeft ?? edge,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  previousPhotos.addEventListener('click', () => pageStrip(-1));
+  nextPhotos.addEventListener('click', () => pageStrip(1));
+  strip.addEventListener('scroll', updateStripControls, { passive: true });
+  strip.addEventListener('load', updateStripControls, true);
+  new ResizeObserver(updateStripControls).observe(strip);
+
   function closeCity(restoreFocus) {
-    const button = selected?.marker;
-    if (!button) return;
-    button.setAttribute('aria-expanded', 'false');
+    const cityPin = selected?.marker;
+    if (!cityPin) return;
+    if (restoreFocus) cityPin.focus({ preventScroll: true });
+    cityPin.setAttribute('aria-expanded', 'false');
     selected = null;
     result.hidden = true;
     strip.replaceChildren();
     updateIndex();
-    if (restoreFocus) button.focus({ preventScroll: true });
   }
 
   function selectCity(place) {
+    // Pointer activation doesn't focus buttons in every browser.
+    place.marker.focus({ preventScroll: true });
     if (selected === place) return closeCity(false);
     closeCity(false);
     selected = place;
@@ -85,6 +117,7 @@
     strip.replaceChildren(...place.photos.map(thumbnail));
     result.hidden = false;
     strip.scrollLeft = 0;
+    updateStripControls();
     updateIndex();
   }
 
@@ -96,6 +129,13 @@
   const usLabel = svg.getAttribute('aria-label');
   const camera = svg.querySelector('.map-camera');
   const back = art.querySelector('.map-back');
+  const outlines = new Map(Array.from(svg.querySelectorAll('.state-lines path'), path => [path.dataset.region, path]));
+
+  // Keyboard visitors read the same state names as pointer users, without
+  // turning decorative outlines into extra stops in the tab order.
+  art.addEventListener('focusin', event => {
+    if (event.target.matches('.map-pin')) art.dataset.focusState = event.target.title;
+  });
 
   function zoomTo(region, event, focus = true) {
     const previous = active;
@@ -127,12 +167,13 @@
   }
 
   back.addEventListener('click', event => zoomTo(null, event));
-  result.querySelector('button').addEventListener('click', () => closeCity(true));
+  result.querySelector('.city-close').addEventListener('click', () => closeCity(true));
   section.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || (!selected && !active)) return;
     event.preventDefault();
-    if (selected) closeCity(true);
-    else zoomTo(null, event);
+    if (event.repeat) return;
+    if (selected) return closeCity(true);
+    zoomTo(null, event);
   });
 
   // Only ringed points have an action. Other labels are plain, readable text.
@@ -166,6 +207,7 @@
     const total = place.status === 'visited' ? place.photos.length : 0;
     const item = pin(container, view, place.point, place.name, total, place.side, place.status);
     item.classList.add('city-pin');
+    item.title = outlines.get(place.region)?.dataset.name || '';
     item.dataset.place = place.id;
     place.marker = item;
     if (!total) return;
@@ -210,6 +252,7 @@
       region.total = total;
       region.button = button;
       button.classList.add('region-pin');
+      button.title = outlines.get(region.region)?.dataset.name || '';
       button.setAttribute('aria-label', 'Zoom in on ' + title + ' · ' + group.length + ' cities · ' + count(total));
       button.setAttribute('aria-controls', pins.id);
       button.setAttribute('aria-expanded', 'false');
@@ -273,18 +316,61 @@
     }
   }
 
-  function showLegend(places) {
+  // Paths carry the postal codes of their outlines. Travel data comes only
+  // from the effective monthly statuses, never from a city name or a pin.
+  function stateOutlines(states) {
+    const areas = [];
+    for (const [code, status] of states) {
+      const path = outlines.get(code);
+      if (!path) continue;
+      const title = document.createElementNS(svg.namespaceURI, 'title');
+      title.textContent = path.dataset.name;
+      areas.push({ path, title, status });
+    }
+    return areas;
+  }
+
+  function paintStates(areas) {
+    const names = { visited: [], planned: [] };
+    const districts = [];
+    for (const { path, title, status } of areas) {
+      if (filter && status !== filter) {
+        delete path.dataset.status;
+        title.remove();
+        continue;
+      }
+      path.dataset.status = status;
+      if (!title.parentNode) path.append(title);
+      if (path.hasAttribute('data-district')) {
+        districts.push(title.textContent + (status === 'visited' ? ' visited.' : ' booked.'));
+      } else {
+        names[status].push(title.textContent);
+      }
+    }
+    svg.querySelector('desc').textContent = [
+      names.visited.length && 'Visited states: ' + names.visited.join(', ') + '.',
+      names.planned.length && 'Booked: ' + names.planned.join(', ') + '.',
+      ...districts
+    ].filter(Boolean).join(' ');
+  }
+
+  function showLegend(places, states) {
+    const areas = stateOutlines(states);
+    paintStates(areas);
     const buttons = legend.querySelectorAll('button');
     for (const button of buttons) {
       const key = button.dataset.filter;
       const total = places.filter(place => place.status === key).length;
-      button.querySelector('.legend-count').textContent = ' · ' + total;
+      const regions = areas.filter(area => area.status === key).length;
+      button.querySelector('.legend-count').textContent = ' · ' + regions +
+        (regions === 1 ? ' state' : ' states') + ' · ' + total + (total === 1 ? ' place' : ' places');
       button.disabled = total === 0;
       button.addEventListener('click', event => {
         filter = filter === key ? '' : key;
         if (active) zoomTo(null, event, false);
         else closeCity(false);
         for (const item of buttons) item.setAttribute('aria-pressed', item.dataset.filter === filter);
+        paintStates(areas);
         for (const item of layer.children) {
           item.hidden = !!filter && item.dataset.status !== filter;
           item.classList.remove('is-highlighted');
@@ -296,7 +382,7 @@
   }
 
   Promise.all([PhotoData.ready, PhotoData.loadText('places')]).then(([photos, raw]) => {
-    const { places, next, updated: month, views } = PlaceData.model(raw);
+    const { places, states, next, updated: month, views } = PlaceData.model(raw);
     if (month) {
       updated.textContent = 'Updated ' + month;
       updated.hidden = false;
@@ -312,7 +398,7 @@
     }
     groupCities(places, views);
     offerRoute(places);
-    showLegend(places);
+    showLegend(places, states);
     showTrips(next);
     updateIndex();
   }).catch(error => {

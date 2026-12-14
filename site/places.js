@@ -63,8 +63,11 @@ const PlaceData = (() => {
       places.push({ ...row, status: past ? 'visited' : row.status });
     }
 
+    // Resolve a region once, after rollover. A booking never masks a visit.
+    const states = new Map();
     const trips = new Map();
     for (const place of places) {
+      if (states.get(place.region) !== 'visited') states.set(place.region, place.status);
       if (place.status !== 'planned') continue;
       const key = place.when + '/' + place.region;
       if (!trips.has(key)) trips.set(key, []);
@@ -86,7 +89,7 @@ const PlaceData = (() => {
     ) : [];
     const updated = text(data?.updated) && month.test(data.updated) ? displayMonth(data.updated) : '';
     if (!updated) warn('Expected YYYY-MM in updated.');
-    return { places, next, updated, views };
+    return { places, states, next, updated, views };
   }
   return { model };
 })();

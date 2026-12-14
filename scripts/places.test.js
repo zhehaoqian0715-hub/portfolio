@@ -63,3 +63,28 @@ test('invalid and duplicate records warn without discarding valid neighbours', (
   assert.equal(model(damaged, feb).places.length, 2);
   assert.equal(model('invalid', feb).places.length, 0);
 });
+
+test('resolve one fill per region after date rollover, independent of place order', () => {
+  const dec = new Date(2026, 11, 14);
+  for (const mixed of [data(book, visit), data(visit, book)]) {
+    const { states, next } = model(mixed, dec);
+    assert.equal(states.size, 1);
+    assert.equal(states.get(visit.region), 'visited');
+    assert.equal(next.length, 1);
+  }
+  const trip = { ...book, until: '2027-01' };
+  assert.equal(model(data(trip), new Date(2027, 0, 31)).states.get('CA'), 'planned');
+  assert.equal(model(data(trip), feb).states.get('CA'), 'visited');
+  assert.equal(model(data({ ...trip, status_lock: true }), feb).states.get('CA'), 'planned');
+  assert.equal(model(data(trip), dec).states.get('CA'), 'planned');
+});
+
+test('each destination matches one atlas shape by postal code, not by city name', () => {
+  const html = readFileSync('site/index.html', 'utf8');
+  const paths = [...html.matchAll(/data-state="(\d+)" data-region="([A-Z]{2})" data-name="([^"]+)"/g)];
+  const ids = new Map(paths.map(([, code, region]) => [region, code]));
+  assert.equal(ids.size, 51);
+  assert.equal(ids.get('DC'), '11');
+  assert.equal(ids.get('WA'), '53');
+  for (const code of model(raw).states.keys()) assert.ok(ids.has(code), code);
+});
