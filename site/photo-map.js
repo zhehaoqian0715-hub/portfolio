@@ -61,7 +61,7 @@
     if (restoreFocus) button.focus({ preventScroll: true });
   }
 
-  function selectCity(place) {
+  function selectCity(place, event) {
     if (selected === place) return closeCity(false);
     closeCity(false);
     selected = place;
@@ -70,113 +70,143 @@
     strip.replaceChildren(...place.photos.map(thumbnail));
     result.hidden = false;
     strip.scrollLeft = 0;
-    status.textContent = count(place.photos.length) + ' in ' + place.city;
+    status.textContent = count(place.photos.length);
     // Leave the active pin in view when the lower strip opens on a phone.
     const bottom = strip.getBoundingClientRect().bottom;
     const available = place.button.getBoundingClientRect().top -
       document.querySelector('.folio-masthead').getBoundingClientRect().bottom;
     if (bottom > innerHeight && available > 0) {
-      window.scrollBy({ top: Math.min(available, bottom - innerHeight + 12), behavior: 'instant' });
+      const smooth = event.detail > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollBy({ top: Math.min(available, bottom - innerHeight + 12), behavior: smooth ? 'smooth' : 'instant' });
     }
   }
 
+  // Frame the existing Albers artwork, in its own 975 × 610 units. These
+  // rectangles control the crop only. Markers always use the city centers.
+  const usa = { x: 0, y: 0, width: 975, height: 610 };
+  const regions = [
+    { title: 'Southern California', state: 'CA', x: 41, y: 335, width: 124 },
+    { title: 'Illinois', state: 'IL', x: 500, y: 174, width: 258 }
+  ];
+  const art = section.querySelector('.map-art');
+  const svg = art.querySelector('.state-map');
+  const usLabel = svg.getAttribute('aria-label');
+  const camera = svg.querySelector('.map-camera');
+  const back = art.querySelector('.map-back');
+  let active;
+  let overviewPrompt;
+
+  function zoomTo(region, event) {
+    const previous = active;
+    closeCity(false);
+    active = region;
+    // A real click/tap has a positive click count. Keyboard and assistive
+    // activation change views immediately, including during a return trip.
+    art.toggleAttribute('data-motion', event.detail > 0);
+    art.toggleAttribute('data-zoom', !!region);
+    layer.inert = !!region;
+    back.hidden = !region;
+    if (previous) previous.pins.inert = true;
+    if (region) region.pins.inert = false;
+    const view = region || usa;
+    camera.style.transform = transform(-view.x/view.width, -view.y/view.height, usa.width/view.width);
+    svg.setAttribute('aria-label', region ? 'Map of ' + region.title : usLabel);
+    prompt = region ? region.title + ' · ' + count(region.total) : overviewPrompt;
+    status.textContent = prompt;
+    (region ? back : previous.button).focus({ preventScroll: true });
+  }
+
+  function transform(x, y, scale) {
+    return 'translate(' + x*100 + '%, ' + y*100 + '%) scale(' + scale + ')';
+  }
+
+  back.addEventListener('click', event => zoomTo(null, event));
   result.querySelector('button').addEventListener('click', () => closeCity(true));
   section.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !selected || event.defaultPrevented) return;
+    if (event.key !== 'Escape' || event.defaultPrevented || (!selected && !active)) return;
     event.preventDefault();
-    closeCity(true);
+    if (selected) closeCity(true);
+    else zoomTo(null, event);
   });
 
-  function marker(place) {
+  function pin(container, view, point, title, total, side) {
     const button = document.createElement('button');
-    const dot = document.createElement('span');
-    const hint = document.createElement('span');
-    const label = place.city + ', ' + place.state + ' · ' + count(place.photos.length);
     button.type = 'button';
-    button.className = 'city-pin';
-    button.setAttribute('aria-label', label);
-    button.setAttribute('aria-controls', result.id);
-    button.setAttribute('aria-expanded', 'false');
-    button.style.setProperty('--dot', Math.min(15, 8 + Math.sqrt(place.photos.length) * 1.6) + 'px');
-    dot.className = 'city-dot';
-    hint.className = 'pin-hint';
-    hint.textContent = label;
-    hint.setAttribute('aria-hidden', 'true');
-    button.append(dot, hint);
-    button.addEventListener('click', () => selectCity(place));
-    place.button = button;
-    layer.append(button);
+    button.className = 'map-pin pin-' + side;
+    button.style.left = (point[0] - view.x) / view.width * 100 + '%';
+    button.style.top = (point[1] - view.y) / view.height * 100 + '%';
+    const dot = document.createElement('span');
+    dot.className = 'pin-dot';
+    const caption = document.createElement('span');
+    const number = document.createElement('span');
+    caption.className = 'pin-name';
+    caption.textContent = title;
+    number.className = 'pin-count';
+    number.textContent = total + (total === 1 ? ' photo' : ' photos');
+    caption.append(number);
+    button.append(dot, caption);
+    container.append(button);
+    return button;
   }
 
-  // Separate nearby 44px targets. The end of each fine leader stays at the
-  // projected city center, even when two cities are only a pixel apart.
-  function positionPins(places) {
-    const width = layer.clientWidth, height = layer.clientHeight;
-    if (!width || !height) return;
-    const limit = (n, max) => Math.max(22, Math.min(max - 22, n));
-    const pins = places.map(place => {
-      const x = place.point[0] * width / 975, y = place.point[1] * height / 610;
-      return { place, x, y, px: limit(x, width), py: limit(y, height) };
-    });
-    // Pack tight groups into neighboring touch areas before separating pairs.
-    // Sorting columns west to east and rows north to south keeps coastal
-    // cities in order even when their projected centers are only pixels apart.
-    const packed = new Set();
-    for (const anchor of pins) {
-      if (packed.has(anchor.place)) continue;
-      const group = pins.filter(pin => !packed.has(pin.place) &&
-        Math.max(Math.abs(pin.x-anchor.x), Math.abs(pin.y-anchor.y)) < 44);
-      if (group.length < 3) continue;
-      const columns = Math.ceil(Math.sqrt(group.length));
-      const center = key => group.reduce((sum, pin) => sum + pin[key], 0) / group.length;
-      const first = (middle, n, size) => limit(middle - 22.5*(n-1), size - 45*(n-1));
-      const left = first(center('x'), columns, width);
-      const middle = center('y');
-      group.sort((a,b) => a.x - b.x);
-      for (let i = 0; i < columns; i++) {
-        const column = group.splice(0, Math.ceil(group.length / (columns-i)));
-        const top = first(middle, column.length, height);
-        column.sort((a,b) => a.y - b.y).forEach((pin, row) => {
-          pin.px = left + 45*i;
-          pin.py = top + 45*row;
-          packed.add(pin.place);
-        });
+  function marker(place, view = usa, container = layer) {
+    const total = place.photos.length;
+    // Keep the coastal labels on opposite sides of the tightly spaced dots.
+    const side = view === usa ? (place.point[0] > 680 ? 'west' : 'east')
+      : ({ 'Los Angeles': 'west', Anaheim: 'south', 'San Diego': 'southeast',
+           Champaign: 'west', 'Twentynine Palms': 'north' })[place.city] || 'east';
+    const button = pin(container, view, place.point, place.city, total, side);
+    button.classList.add('city-pin');
+    button.setAttribute('aria-label', place.city + ', ' + place.state + ' · ' + count(total));
+    button.setAttribute('aria-controls', result.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.style.setProperty('--dot', Math.min(15, 8 + Math.sqrt(total) * 1.6) + 'px');
+    button.addEventListener('click', event => selectCity(place, event));
+    place.button = button;
+  }
+
+  function groupCities(places) {
+    const remaining = new Set(places);
+    for (const region of regions) {
+      const { x, y, width, state, title } = region;
+      const height = region.height = width * usa.height / usa.width;
+      const group = places.filter(place => place.state === state &&
+        place.point[0] >= x && place.point[0] <= x + width &&
+        place.point[1] >= y && place.point[1] <= y + height);
+      if (group.length < 2) continue;
+
+      const pins = document.createElement('div');
+      region.pins = pins;
+      pins.id = 'cities-' + state;
+      pins.className = 'city-pins regional-pins';
+      pins.setAttribute('role', 'group');
+      pins.setAttribute('aria-label', title);
+      pins.inert = true;
+      // The inverse camera transform puts the unlabeled cities in exactly
+      // the same crop on the US view. Both layers then travel in sync.
+      pins.style.setProperty('--crop', transform(x/usa.width, y/usa.height, width/usa.width));
+      art.append(pins);
+      group.sort((a, b) => a.point[1] - b.point[1]);
+      for (const place of group) {
+        remaining.delete(place);
+        marker(place, region, pins);
       }
+
+      const center = [0, 1].map(i => group.reduce((sum, place) => sum + place.point[i], 0) / group.length);
+      const total = group.reduce((sum, place) => sum + place.photos.length, 0);
+      const button = pin(layer, usa, center, title, total, 'east');
+      region.total = total;
+      region.button = button;
+      button.classList.add('region-pin');
+      button.setAttribute('aria-label', 'Zoom in on ' + title + ' · ' + group.length + ' cities · ' + count(total));
+      button.setAttribute('aria-controls', pins.id);
+      button.addEventListener('click', event => zoomTo(region, event));
     }
-    // Move hit areas apart equally, along the shortest axis. Keep the actual
-    // mark at the city center wherever that still leaves a safe touch margin.
-    for (let pass = 0; pass < 16; pass++) {
-      let clear = true;
-      for (const [i, a] of pins.entries()) for (const b of pins.slice(i+1)) {
-        const dx = a.px-b.px, dy = a.py-b.py;
-        if (Math.max(Math.abs(dx), Math.abs(dy)) >= 44) continue;
-        clear = false;
-        // Fan out near-coincident locations on the other axis, so two
-        // neighboring towns do not both get pulled across a state line.
-        const nearlySame = Math.abs(a.x-b.x) < 5 && Math.abs(a.y-b.y) < 5;
-        const axis = !nearlySame && Math.abs(dx) >= Math.abs(dy) ? 'px' : 'py';
-        const last = axis === 'px' ? width : height;
-        const shift = (Math.sign(a[axis]-b[axis]) || 1) * (45-Math.abs(a[axis]-b[axis])) / 2;
-        a[axis] = limit(a[axis]+shift, last);
-        b[axis] = limit(b[axis]-shift, last);
-      }
-      if (clear) break;
-    }
-    for (const { place, x, y, px, py } of pins) {
-      const dist = Math.hypot(x-px, y-py);
-      const reach = Math.min(packed.has(place) ? 0.6 : 1, 13 / Math.max(1, Math.abs(x-px), Math.abs(y-py)));
-      const style = place.button.style;
-      style.setProperty('--x', (x-px)*reach + 'px');
-      style.setProperty('--y', (y-py)*reach + 'px');
-      style.left = px + 'px';
-      style.top = py + 'px';
-      style.setProperty('--distance', (dist * (1-reach)) + 'px');
-      style.setProperty('--direction', Math.atan2(y-py,x-px) + 'rad');
-      const hint = place.button.lastElementChild;
-      const half = hint.offsetWidth / 2;
-      style.setProperty('--nudge', Math.max(half-px, Math.min(0, width-half-px)) + 'px');
-      place.button.classList.toggle('hint-below', py < 50);
-    }
+    for (const place of remaining) marker(place);
+    overviewPrompt = regions.some(region => region.pins)
+      ? 'Choose a region to zoom in.' : 'Choose a city to see the photographs.';
+    prompt = overviewPrompt;
+    status.textContent = prompt;
   }
 
   function offerRoute(places) {
@@ -214,11 +244,7 @@
     }
     const tagged = places.filter(place => place.photos.length);
     if (!tagged.length) return;
-    prompt = 'Choose a city to see the photographs.';
-    status.textContent = prompt;
-    tagged.forEach(marker);
+    groupCities(tagged);
     offerRoute(tagged);
-    positionPins(tagged);
-    new ResizeObserver(() => positionPins(tagged)).observe(layer);
   }).catch(() => { status.textContent = 'City information is unavailable.'; });
 })();
