@@ -1,5 +1,18 @@
 # AI assistance log
 
+## Scope and attribution
+
+This log covers the design, development and review of [Zhehao Qian’s website](https://zhehaoqian.space/). The dated entries describe the work at that point in the project. Later decisions supersede some earlier drafts.
+
+| Portfolio work, Central time | Coding agent | Session |
+| --- | --- | --- |
+| Nov 30 through Dec 8, 2026 | OpenAI Codex desktop with GPT-6.2 Sol (`gpt-6.2-sol`) | Local |
+| Dec 12 through Dec 17, 2026 | OpenAI Codex desktop with GPT-6.3 Astra (`gpt-6.3-astra`) | Local |
+
+I selected the projects and photographs, supplied the personal context and location groupings, chose between design proposals, requested revisions and approved publication. Codex helped analyze source material, write and revise English copy, implement the site, check the results, and run the release and submission steps. Individual case pages describe the work behind each project and credit collaborators and sources.
+
+The model names come from the local session history. The same desktop workflow included Codex design and motion reviews, built-in ImageGen for visual explorations, and browser checks. The session ran locally and has no public chat link. I kept the prompts and replies locally for review. This public log summarizes the requests, responses and decisions without including private attachments or unrelated conversations.
+
 ## 2026-11-30 · Initial local draft
 
 - Request: “个人作品集现在开始准备吧”
@@ -204,3 +217,33 @@ Codex checked the old wall link, desktop and mobile layouts, browser history, se
 - Work opens with a temporary Pathways cover and the v16 live link. Six additional analyses remain under More work. The previous planner detail stays unlisted. All case study text and data are retained.
 - Added manual photo data for the owner portrait and 36 gallery files. City, state, date and note are blank and no picks are assumed. The inline map uses public city reference points and no external tiles. Screenshot checks cover 1440px and 375px. Marker, pick, route and reduced-motion checks use isolated test data.
 - Optimized 24 JPEG files after backing up the original assets. The current pier image was already below the target. Static social links use SITE_URL in scripts/export-site.py. The portable copy embeds its JSON during export for offline file access. No public release.
+
+## Dec 13–14, 2026 · Photo locations and map navigation
+
+- **Request.** I grouped the photos by location, corrected the location of my own portrait and asked for a way to separate the nearby Southern California markers. I wanted one photo number to follow an image across the site.
+- **Response.** Codex connected the [photo catalog](site/data/photos.json) to [places](site/data/places.json), added regional zoom, keyboard controls and a horizontal strip, and tested focus and scroll position. It also implemented the state fills, trip legend and monthly status changes I requested.
+- **Use.** The site identifies 37 photographs by catalog order. Markers use city centers. The state legend counts DC separately. I left unknown capture dates, captions and selections blank or unset. The tests use simulated dates to check changes to the travel map.
+
+## Dec 14, 2026 · Homepage, records and public address
+
+- **Request.** I supplied a darkroom layout reference and a cutout of myself, added four records, requested my English name and current contact address, and asked for a faster first impression on smaller screens.
+- **Response.** Codex built the contact strip and print interaction, shortened the developing effect, used a static font for the outlined name and adjusted the crop. It restored photo titles and aligned their second lines. It also prepared the custom domain, share images, 404 page, canonical links, sitemap and redirects.
+- **Use.** I kept the darkroom header, the revised mobile layout, the ten album choices and the cobalt project findings. The site is hosted at [zhehaoqian.space](https://zhehaoqian.space/). GitHub holds the source.
+
+## Dec 16, 2026 · Record shelf and postcard
+
+- **Request.** I asked for alternatives to the album grid. I chose the third concept and wanted the record to slide out of its sleeve. I also requested a postcard with a photo stamp and a small frame counter.
+- **Response.** Codex used ImageGen to explore three shelf layouts and implemented the selected interaction with the actual album artwork. It added buttons, arrow-key and swipe controls, a reduced-motion mode, the postcard and a section counter. Layout checks caught overlapping sleeves and a narrow-screen overflow.
+- **Use.** I kept the animated shelf, the original music links and the postcard. A later pass moved the phone counter clear of the map stamp.
+
+## Dec 16–17, 2026 · Courtside and the reason I follow Harden
+
+- **Request.** I described following James Harden since 2017, asked for a reversible ticket and framed jersey backs, then supplied the eight honors. I wanted to explain why his confidence and persistence matter to me.
+- **Response.** Codex implemented the ticket, jersey timeline, honors and schedule display. It drafted the English reflection from my account and paired two quotations with links to the original reporting. [Ticket credits](TICKET-CREDITS.md) records the image and quotation sources.
+- **Use.** I chose the cooler ticket colors and revised the wording to “That belief is why he’s my role model.” The jersey dates follow my viewing history. The schedule has a saved fallback because the live request was blocked in a browser test.
+
+## Dec 17, 2026 · Release and course review
+
+- **Request.** I asked to publish the approved version, check the course criteria, preserve the Git history, document AI assistance and submit the public URLs.
+- **Response.** Codex reviewed the project pages and mobile layouts, checked key figures against supporting material, and compared a fresh static export with the file hashes recorded at deployment. All 197 files matched. All ten map and schedule tests passed.
+- **Use.** I kept the approved site unchanged. Codex created the public repository, set the site link in About and prepared the submission using the local-session option. The original 32 commits through `b44301e` precede [the December 17 site update](https://github.com/zhehaoqian0715-hub/portfolio/commit/31e0985f0da06632c900a1fd10bf5698a925c4b2) and this documentation. The local caption worksheet and course receipt stay outside the public repository.
