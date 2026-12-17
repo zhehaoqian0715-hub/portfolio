@@ -5,8 +5,10 @@ import json
 import re
 import shutil
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from zoneinfo import ZoneInfo
 
 # Keep local social tags in sync with the live domain via --update.
 SITE_URL = "https://zhehaoqian.space/"
@@ -35,6 +37,8 @@ def write_discovery(dest, base, links):
 
 def offline_markup(page, html, site=SITE):
     """Only portable exports need snapshots. Browsers block file:// JSON fetches."""
+    # A cross-origin preload rejects file://. Let the local stylesheets load the same fonts.
+    html = re.sub(r'<link rel="preload" as="font"[^>]*>\n?', '', html)
     names = {"index.html": ("photos", "places", "cavaliers", "harden-honors"), "photography.html": ("photos",)}
     blocks = []
     for name in names.get(page, ()):
@@ -71,8 +75,13 @@ def main():
     tags = re.compile(r'(<meta property="og:(url|image)" content=")([^"]+)(">)')
     pages = {}
     links = []
+    developed = datetime.now(ZoneInfo("America/Chicago")).date()
     for file in SITE.glob("*.html"):
         html = file.read_text(encoding="utf-8")
+        if file.name == "index.html":
+            # The footer dates the export. The postmark always shows the current month in Champaign.
+            stamp = f'<time datetime="{developed}">{developed:%b} {developed.day}, {developed.year}</time>'
+            html = re.sub(r'(?<=Last developed )<time [^>]+>[^<]*</time>', stamp, html)
         if file.name == "404.html":
             # A missing URL can be several directories deep. Always resolve from the site root.
             prefix = "" if args.offline else urlsplit(base).path

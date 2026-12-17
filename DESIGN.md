@@ -173,11 +173,12 @@ Manrope is the local variable face for English text, with Helvetica Neue, Arial 
 
 Center the main content and masthead on the same measure (1192px maximum). The combined side margins grow with the viewport (2.25rem to 10rem at 10vw). Start each chapter after About with a short perforated leader showing the two-digit frame number and the chapter name. Keep 2.5–4.75rem of padding above each leader. Use smaller gaps within a row (.35–1rem).
 
-The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The record shelf fans out around the selected album. Jay Chou’s five albums stay together in release order in the catalogue.
+The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). In Life, the horizontal photograph occupies the left page of a spread. Two pairs of vertical prints sit to the right, with captions below each photograph. The record shelf fans out around the selected album. Jay Chou’s five albums stay together in release order in the catalogue.
 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
+- At 880px and below, place the lead photograph above four prints. Below 600px, wrap those four into two pairs.
 - At 760px and below, put the method beside the thumbnail under the title. Keep the amount at the right edge of the ledger.
-- At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Let the horizontal photo span both columns above two pairs of vertical photos. Reduce the masthead height (4.9rem to 3.7rem).
+- At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Reduce the masthead height (4.9rem to 3.7rem).
 - At 760px and below, show two sleeves on either side of the selected record and center the counter below the artist.
 - At 700px and below, open the numbered index from a button named for the current chapter. Escape closes the index and restores focus to the button. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
@@ -235,9 +236,9 @@ Lead with Pathways, Chicago Payments, Campus Comps and Retail Risk. Keep six ana
 
 ### Contact and frame counter
 
-Close the roll with a white postcard tilted just over one degree. Use Caveat for Theo’s handwritten note and Manrope for the two contact links. The stamp uses Palms at Dusk. The cancellation shows the current month in Champaign, Illinois. Stack the note above the address on small screens.
+Close the roll with a white postcard tilted just over one degree. Use Caveat for Theo’s handwritten note and Manrope for the two contact links. The stamp uses Palms at Dusk. The cancellation shows the current month in Champaign, Illinois. Stack the note above the address on small screens. The same 480ms paper turn as the ticket reveals Cornfield Leap with a greeting from Champaign. Keep both links independent of the flip. The end of roll line carries the local export date.
 
-Count seven chapters in reading order, from About to Contact. Use the navigation order for both the film leaders and the counter. Place the counter in the lower right on desktop and below the ZQ monogram in the mobile header. It advances in 165ms and disappears in the case reader and photo viewer. Develop the title of each chapter from a negative on its first appearance only, within 280ms. With reduced motion, show the final type and update the number instantly.
+Count seven chapters in reading order, from About to Contact. Use the navigation order for both the film leaders and the counter. Place the counter in the lower right when the page has at least 104px of outer margin. Otherwise put it under ZQ, clear of the right-aligned results. It advances in 165ms and disappears in the case reader and photo viewer. Develop the title of each chapter from a negative on its first appearance only, within 280ms. With reduced motion, show the final type and update the number instantly.
 
 ### Case controls
 

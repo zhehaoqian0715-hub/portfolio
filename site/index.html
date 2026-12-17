@@ -28,14 +28,14 @@
 <link rel="stylesheet" href="interaction.css?v=9">
 <link rel="stylesheet" href="studies.css?v=3">
 <link rel="stylesheet" href="photography.css?v=23">
-<link rel="stylesheet" href="portfolio-home.css?v=28">
+<link rel="stylesheet" href="portfolio-home.css?v=29">
 <link rel="stylesheet" href="records.css?v=3">
 <link rel="stylesheet" href="fan-ticket.css?v=9">
 <script src="records.js?v=3" defer></script>
 <link rel="stylesheet" href="darkroom.css?v=3">
 <script src="photo-data.js?v=6" defer></script>
 <script src="interaction.js?v=23" defer></script>
-<script src="portfolio-home.js?v=29" defer></script>
+<script src="portfolio-home.js?v=30" defer></script>
 <script src="fan-ticket.js?v=6" defer></script>
 <script src="cavaliers.js?v=2" defer></script>
 <link rel="stylesheet" href="photo-map.css?v=11">
@@ -632,38 +632,60 @@
   <section class="chapter contact" id="contact" aria-labelledby="contact-heading">
     <div class="chapter-heading">
       <h2 id="contact-heading" class="film-leader"><i class="section-frame" aria-hidden="true">07</i>Contact</h2>
-      <a class="text-link to-top" href="#about">Back to top <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
-    </div>
-    <div class="postcard">
-      <div class="postage">
-        <div class="postage-stamp">
-          <img src="assets/hero/frames/palms-at-dusk.webp" width="320" height="480" loading="lazy" alt="Palms at Dusk, a photograph of palm trees silhouetted against the sunset.">
-        </div>
-        <svg class="postmark" viewBox="0 0 306 150" role="img" aria-label="CHAMPAIGN IL">
-          <g stroke-width="2">
-            <path d="M4 58c54-31 88 31 150 0M4 75c54-31 88 31 150 0M4 92c54-31 88 31 150 0"/>
-            <circle cx="229" cy="75" r="70"/>
-            <circle cx="229" cy="75" r="65" stroke-width="1"/>
-            <path d="M179 56h100M179 94h100"/>
-          </g>
-          <defs><path id="champaign-arc" d="M177 75a52 52 0 0 1 104 0"/></defs>
-          <text font-size="14" letter-spacing="1"><textPath href="#champaign-arc" startOffset="50%">CHAMPAIGN IL</textPath></text>
-          <text class="postmark-date" x="229" y="82" font-size="19">THEO</text>
-          <image href="assets/zq.svg" x="208" y="101" width="42" height="27"/>
+      <button class="postcard-toggle" type="button" aria-pressed="false" aria-controls="postcard-letter postcard-picture" hidden>
+        <span>Flip postcard</span>
+        <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true">
+          <path d="M5 6C-1 10 2 20 14 20C25 20 30 15 30 9C30 5 25 3 17 4L10 5M16 1L10 5L16 9"/>
         </svg>
-      </div>
-      <p class="postcard-message">Send me a financial puzzle,<br>
-        a good spot to take photos,<br>
-        or an album I should hear<br>
-        on my next walk.
-        <span>— Theo</span>
-      </p>
-      <address class="postcard-address">
-        <div><span>To</span> Zhehao Qian</div>
-        <a href="mailto:zhehaoqian0715@gmail.com">zhehaoqian0715@gmail.com <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-        <a href="https://github.com/zhehaoqian0715-hub" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-      </address>
+      </button>
     </div>
+    <div class="postcard-stage">
+      <div class="postcard-paper">
+        <div class="postcard" id="postcard-letter">
+          <div class="postage">
+            <div class="postage-stamp">
+              <img src="assets/hero/frames/palms-at-dusk.webp" width="320" height="480" loading="lazy" alt="Palms at Dusk, a photograph of palm trees silhouetted against the sunset.">
+            </div>
+            <svg class="postmark" viewBox="0 0 306 150" role="img" aria-label="CHAMPAIGN IL">
+              <g stroke-width="2">
+                <path d="M4 58c54-31 88 31 150 0M4 75c54-31 88 31 150 0M4 92c54-31 88 31 150 0"/>
+                <circle cx="229" cy="75" r="70"/>
+                <circle cx="229" cy="75" r="65" stroke-width="1"/>
+                <path d="M179 56h100M179 94h100"/>
+              </g>
+              <defs><path id="champaign-arc" d="M177 75a52 52 0 0 1 104 0"/></defs>
+              <text font-size="14" letter-spacing="1"><textPath href="#champaign-arc" startOffset="50%">CHAMPAIGN IL</textPath></text>
+              <text class="postmark-date" x="229" y="82" font-size="19">THEO</text>
+              <image href="assets/zq.svg" x="208" y="101" width="42" height="27"/>
+            </svg>
+          </div>
+          <p class="postcard-message">Send me a financial puzzle,<br>
+            a good spot to take photos,<br>
+            or an album I should hear<br>
+            on my next walk.
+            <span>— Theo</span>
+          </p>
+          <address class="postcard-address">
+            <div><span>To</span> Zhehao Qian</div>
+            <a href="mailto:zhehaoqian0715@gmail.com">zhehaoqian0715@gmail.com <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            <a href="https://github.com/zhehaoqian0715-hub" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+          </address>
+        </div>
+        <figure class="postcard-picture" id="postcard-picture" inert>
+          <img src="assets/photography/portraits/joya-cornfield-leap.jpg" width="1280" height="853" alt="Joya leaps between rows of golden cornstalks under a clear sky." loading="lazy" decoding="async">
+          <p class="greeting">Greetings from <strong>Champaign</strong></p>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="roll-end">
+      <div class="roll-imprint">
+        <strong>End of roll 01</strong>
+        <span>Champaign, IL</span>
+        <span>Last developed <time datetime="2026-12-17">Dec 17, 2026</time></span>
+      </div>
+      <a class="text-link to-top" href="#about">Back to top <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+    </footer>
   </section>
 </main>
 <main id="case-content" hidden></main>

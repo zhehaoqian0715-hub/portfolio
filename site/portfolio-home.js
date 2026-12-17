@@ -92,6 +92,57 @@
   list.classList.add('ledger');
 })();
 
+// Keep the original message and links available without scripting.
+(() => {
+  const stage = document.querySelector('.postcard-stage');
+  const paper = stage.querySelector('.postcard-paper');
+  const button = document.querySelector('.postcard-toggle');
+  const picture = stage.querySelector('.postcard-picture');
+  const letter = stage.querySelector('.postcard');
+  PhotoData.ready.then(() => {
+    const photo = PhotoData.of(picture);
+    if (photo) picture.querySelector('figcaption').textContent =
+      [photo.title, PhotoData.caption(photo, { includeDate: false })].filter(Boolean).join(' · ');
+  });
+  let motion;
+  function finish() {
+    stage.classList.remove('turning');
+    motion = null;
+  }
+  function turn(event) {
+    const showPhoto = picture.inert;
+    if (letter.contains(document.activeElement)) button.focus({ preventScroll: true });
+    letter.inert = showPhoto;
+    picture.inert = !showPhoto;
+    button.setAttribute('aria-pressed', String(showPhoto));
+    button.setAttribute('aria-describedby', showPhoto ? picture.id : letter.id);
+    button.querySelector('span').textContent = showPhoto ? 'Flip back' : 'Flip postcard';
+    if (reduceMotion.matches || !event.detail || !paper.animate) {
+      motion?.cancel();
+      return finish();
+    }
+    if (motion) return motion.reverse();
+    stage.classList.add('turning');
+    motion = paper.animate([
+      { transform: 'rotateY(0)' },
+      { transform: 'translateY(-9px) rotateY(90deg)' },
+      { transform: 'rotateY(180deg)' }
+    ], { duration: 480, easing: 'cubic-bezier(.4,.1,.48,1)', direction: showPhoto ? 'normal' : 'reverse' });
+    motion.onfinish = finish;
+  }
+  button.hidden = false;
+  button.addEventListener('click', turn);
+  stage.addEventListener('click', event => {
+    if (event.target.closest('a') || !window.getSelection()?.isCollapsed) return;
+    turn(event);
+  });
+  reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) motion?.finish(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && !picture.inert &&
+        document.querySelector('.folio-nav [aria-current]')?.hash === '#contact') turn(event);
+  });
+})();
+
 // The postmark belongs to the sender, even for visitors in another time zone.
 (() => {
   const mark = document.querySelector('.postmark');

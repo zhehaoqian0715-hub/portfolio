@@ -16,6 +16,6 @@
 
 ## 分享图与网址
 
-- 准备发布时在本项目根目录运行 `python3 scripts/export-site.py --update`，同步页面的规范网址、分享链接、`robots.txt` 和 `sitemap.xml`。此命令只更新本地文件。站点地图不列入 404 和未列出的 MSBA Planner，后者仍可通过原链接访问。
+- 准备发布时在本项目根目录运行 `python3 scripts/export-site.py --update`，自动按香槟当地日期更新卷尾的 Last developed，同步页面的规范网址、分享链接、`robots.txt` 和 `sitemap.xml`。此命令只更新本地文件。站点地图不列入 404 和未列出的 MSBA Planner，后者仍可通过原链接访问。
 - 分享图是静态 JPEG。需要换图时在本项目根目录运行 `python3 -m http.server 8744 --bind 127.0.0.1`，分别打开[首页画板](http://127.0.0.1:8744/scripts/share-card.html)和[摄影画板](http://127.0.0.1:8744/scripts/share-card.html#photography)。等字体和图片载入后，以 1200 × 630 像素导出画板，替换 `site/assets/share/` 里的 `zhehao-qian.jpg` 和 `photography.jpg`。原始照片不需要替换。
 - 对外发布只导出 `site/` 的网页资源，继续用原 Sites 项目，在 `.openai/hosting.json` 保留 `static.not_found_handling` 的 `404-page` 设置。Spaceship 已将 `www` 永久转发至 `https://zhehaoqian.space/`，保留末尾的斜杠和现有主域名解析。

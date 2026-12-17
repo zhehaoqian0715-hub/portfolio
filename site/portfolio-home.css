@@ -1,4 +1,5 @@
 .folio-home {
+  --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='5' viewBox='0 0 16 5'%3E%3Crect x='4' width='8' height='5' rx='1.15' fill='%23fafcff'/%3E%3C/svg%3E");
   --gap: clamp(2.5rem, 5vw, 4.75rem);
   --lift: 0 12px 28px -14px rgb(17 34 75 / 30%), 0 1px 4px rgb(17 34 75 / 9%);
 }
@@ -55,9 +56,7 @@
 .background li span + span, .background time { color: var(--muted); }
 .background time { font-variant-numeric: tabular-nums; font-size: .77rem; }
 .chapter { padding-block: var(--gap) calc(var(--gap) * .48); }
-.chapter + .chapter { padding-top: var(--gap); }
 .chapter .film-leader {
-  --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='5' viewBox='0 0 16 5'%3E%3Crect x='4' width='8' height='5' rx='1.15' fill='%23fafcff'/%3E%3C/svg%3E");
   display: inline-flex;
   position: relative;
   align-items: center;
@@ -114,11 +113,11 @@
   font-weight: 680;
 }
 .life { padding-top: clamp(2.25rem, 3.25vw, 3.25rem); }
-/* One horizontal frame and four vertical frames share a baseline at full width. */
+/* The lead photograph keeps its 3:2 composition beside two pairs of prints. */
 .photo-prints {
   display: grid;
-  grid-template-columns: minmax(0, 2.25fr) repeat(4, minmax(0, 1fr));
-  gap: clamp(.7rem, 1.3vw, 1.2rem);
+  grid-template-columns: minmax(0, 5.12fr) repeat(2, minmax(7.9rem, 1fr));
+  gap: clamp(.95rem, 1.6vw, 1.5rem);
 }
 .photo-prints figure {
   min-width: 0;
@@ -127,12 +126,29 @@
   grid-template-rows: 1fr auto;
 }
 .photo-prints .photo-frame { background: var(--surface); }
+.photo-prints .frame-title { white-space: normal; }
+.photo-prints figure:first-child {
+  grid-row: span 2;
+  align-self: center;
+}
 /* Share the image, title and number tracks across each row of prints. */
 @supports (grid-template-rows: subgrid) {
-  .photo-prints figure { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
-  .photo-prints .frame-meta { grid-row: span 2; grid-template-rows: subgrid; }
-  .photo-prints .frame-title { white-space: normal; }
+  .photo-prints figure:first-child { grid-row: span 6; }
+  .photo-prints figure:not(:first-child) { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .photo-prints figure:not(:first-child) .frame-meta { grid-row: span 2; grid-template-rows: subgrid; }
   .photo-prints .frame-info { grid-row: 2; }
+}
+@media (max-width: 880px) {
+  .photo-prints { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1rem; }
+  .photo-prints figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .photo-prints .frame-meta { margin-top: .42rem; }
+}
+@media (max-width: 599px) {
+  .photo-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) and (max-width: 1140px) {
+  .photo-prints .frame-title { font-size: .83rem; }
+  .photo-prints .frame-info { letter-spacing: -.025em; font-size: .66rem; }
 }
 /* Project ledger. */
 .work-list h2 { margin-bottom: clamp(1.6rem, 3vw, 2.7rem); }
@@ -165,6 +181,7 @@
   align-items: center;
 }
 .ledger-header, .ledger-total {
+  padding-block: .7rem;
   color: var(--muted);
   font: 500 .77rem/1.5 var(--mono);
 }
@@ -206,7 +223,7 @@
   gap: .55rem;
   width: fit-content;
 }
-.project-title { flex-wrap: wrap; row-gap: .15rem; }
+.project-title { flex-wrap: wrap; row-gap: .4rem; }
 .project-title strong {
   font-size: clamp(1.06rem, 1.53vw, 1.3rem);
   line-height: 1.24;
@@ -242,8 +259,8 @@
 .live-product {
   position: relative;
   z-index: 2;
-  margin-block: -.6rem;
-  padding: .35rem;
+  margin-block: -.3rem;
+  padding: .35rem .25rem .35rem 0;
   min-height: 44px;
   gap: .25rem;
   font: 500 .75rem/1 var(--mono);
@@ -308,9 +325,8 @@
   .project-title svg { display: none; }
   .ledger-method { grid-area: method; font-size: .69rem; padding-left: calc(var(--inset) + .52rem); }
   .ledger-result { grid-area: result; align-self: start; font-size: clamp(.99rem, 4.1vw, 1.18rem); padding-left: 0; }
-  .result-context { font-size: .715rem; text-wrap: balance; }
+  .result-context { font-size: .715rem; }
   .project-detail { grid-area: description; margin: .16rem var(--inset) 0; font-size: .81rem; }
-  .live-product { margin: -.38rem -.3rem; }
   .ledger-total { min-height: 3.55rem; }
   .ledger-breakdown { grid-column: 3; font-size: .65rem; }
   .ledger-count { font-size: .9rem; padding-left: 0; }
@@ -325,23 +341,137 @@
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: clamp(2.5rem, 4vw, 3.75rem);
   min-height: min(60rem, 100svh - var(--nav-height));
-  padding-bottom: clamp(5rem, 8vw, 8rem);
+  padding-bottom: 2rem;
 }
-.contact .chapter-heading { margin-bottom: clamp(2rem, 4vw, 4rem); }
-.postcard {
+.contact .chapter-heading { margin: 0; }
+.postcard-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  transform: rotate(-2deg);
+  font: 640 clamp(1.24rem, 2.25vw, 1.85rem)/1.15 Caveat, cursive;
+}
+.postcard-toggle:hover { text-decoration: underline; text-underline-offset: .18em; }
+.postcard-toggle svg { width: 1.2em; }
+.postcard-toggle[aria-pressed="true"] svg { transform: scaleX(-1); }
+.postcard-stage {
+  width: min(100%, 62rem);
+  margin-inline: auto;
   container-type: inline-size;
+  transform: rotate(-1.1deg);
+}
+.contact:has(.postcard-toggle:not([hidden])) .postcard-stage { cursor: pointer; }
+.postcard-paper {
+  position: relative;
+  box-shadow: 0 0 0 1px rgb(30 59 117 / 6%), 0 3px 5px rgb(21 38 82 / 6%),
+              0 22px 44px -19px rgb(21 38 82 / 22%);
+}
+.postcard, .postcard-picture { background: white; }
+/* Flatten the resting paper so the rotated type stays sharp. */
+.postcard-stage:not(.turning) .postcard-paper > [inert] { visibility: hidden; }
+.postcard-stage.turning { perspective: 160rem; }
+.postcard-stage.turning .postcard-paper { transform-style: preserve-3d; }
+.postcard-stage.turning .postcard-picture { transform: rotateY(180deg); }
+.postcard-stage.turning .postcard-paper > * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.postcard {
   position: relative;
   display: grid;
   grid-template-columns: 53% 47%;
   grid-template-areas: "note stamp" "note address";
-  width: min(100%, 62rem);
-  margin-inline: auto;
-  background: white;
-  transform: rotate(-1.1deg);
-  box-shadow: 0 0 0 1px rgb(30 59 117 / 6%), 0 3px 5px rgb(21 38 82 / 6%),
-              0 22px 44px -19px rgb(21 38 82 / 22%);
+}
+.postcard-picture {
+  position: absolute;
+  inset: 0;
+  border: max(.6rem, 1.45cqw) solid white;
+  border-bottom-width: max(2rem, 3.8cqw);
+  user-select: none;
+}
+.postcard-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+}
+.postcard-picture figcaption {
+  position: absolute;
+  top: 100%;
+  height: max(2rem, 3.8cqw);
+  display: flex;
+  align-items: center;
+  color: var(--quiet);
+  font: 450 clamp(.65rem, 1.23cqw, .8rem)/1.35 var(--mono);
+}
+.greeting {
+  position: absolute;
+  left: 5%;
+  bottom: 8%;
+  color: #fff9e8;
+  margin: 0;
+  transform: rotate(-4deg);
+  font: 680 5.4cqw/.98 Caveat, cursive;
+  text-shadow: .03em .05em .05em #0b163b;
+}
+.greeting strong {
+  display: block;
+  text-transform: uppercase;
+  font: 800 9.3cqw/1.1 "Manrope Static", Manrope, sans-serif;
+  letter-spacing: -.045em;
+  text-shadow: .022em .024em #1645d8, .046em .053em #0d339e, .06em .075em .05em #101b42;
+}
+.roll-end {
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+.roll-imprint {
+  display: flex;
+  align-items: baseline;
+  gap: .85em;
+  font: 450 clamp(.7rem, 1vw, .78rem)/1.45 var(--mono);
+  color: var(--quiet);
+}
+.roll-imprint strong {
+  letter-spacing: .08em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #0d339e;
+}
+.roll-imprint::before {
+  content: "";
+  width: clamp(4rem, 7vw, 7rem);
+  align-self: center;
+  height: 1.65rem;
+  background: var(--holes) round no-repeat left top 3px / 16px 5px,
+              var(--holes) round no-repeat left bottom 3px / 16px 5px, #dbe6ff;
+}
+.roll-imprint span::before { content: "·"; margin-right: .85em; }
+@media (max-width: 767px) {
+  .roll-imprint { display: block; }
+  .roll-imprint::before { display: none; }
+  .roll-imprint span::before { margin-inline: 0 .4em; }
+  .roll-imprint span:last-child { display: block; margin-top: .15rem; }
+  .roll-imprint span:last-child::before { content: none; }
+  .roll-end {
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding: 1rem 0 0;
+    background: var(--holes) round no-repeat top / 16px 5px,
+                linear-gradient(#dbe6ff, #dbe6ff) no-repeat top / 100% 5px;
+  }
+  .roll-end .text-link { font-size: .81rem; }
 }
 .postcard::before {
   content: "";
@@ -415,8 +545,11 @@
 .postcard-address svg { width: .95em; height: .95em; }
 
 @media (max-width: 660px) {
+  .postcard-stage { width: min(100%, 26rem); }
+  .postcard-stage.turning { perspective: 85rem; }
+  .greeting { font-size: 8cqw; }
+  .greeting strong { font-size: 12.6cqw; }
   .postcard {
-    width: min(100%, 26rem);
     grid-template-columns: 100%;
     grid-template-areas: "stamp" "note" "address";
   }
@@ -458,9 +591,6 @@
 }
 @media (max-width: 760px) {
   .background { margin-top: .3rem; }
-  .photo-prints { grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
-  .photo-prints figure:first-child { grid-column: 1 / -1; }
-  .photo-prints .frame-meta { margin-top: .42rem; }
   .text-link { font-size: .87rem; }
 }
 @media (max-width: 380px) {
@@ -580,8 +710,8 @@
 .counter-strip { grid-auto-rows: 100%; }
 body:has(dialog[open]) .frame-counter,
 .folio-masthead:has(+ .folio-home[hidden]) .frame-counter { display: none; }
-@media (max-width: 767px) {
-  /* Use the existing 44px logo slot so the counter never floats over a photo or stamp. */
+@media (max-width: 1400px) {
+  /* Below a 104px outer margin the fixed counter would cover ledger amounts. */
   .folio-monogram:has(.frame-counter) { align-content: center; gap: 2px; }
   .frame-counter {
     position: static;

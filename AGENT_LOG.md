@@ -247,3 +247,9 @@ Codex checked the old wall link, desktop and mobile layouts, browser history, se
 - **Request.** I asked to publish the approved version, check the course criteria, preserve the Git history, document AI assistance and submit the public URLs.
 - **Response.** Codex reviewed the project pages and mobile layouts, checked key figures against supporting material, and compared a fresh static export with the file hashes recorded at deployment. All 197 files matched. All ten map and schedule tests passed.
 - **Use.** I kept the approved site unchanged. Codex created the public repository, set the site link in About and prepared the submission using the local-session option. The original 32 commits through `b44301e` precede [the December 17 site update](https://github.com/zhehaoqian0715-hub/portfolio/commit/31e0985f0da06632c900a1fd10bf5698a925c4b2) and this documentation. The local caption worksheet and course receipt stay outside the public repository.
+
+## Dec 17, 2026 · Local design work after submission
+
+- **Request.** I proposed separate navigation for Courtside, matching frame numbers, film leaders and a project ledger inspired by my finance background. I also suggested an editorial photo spread, a reversible postcard and an end mark.
+- **Response.** Codex gave On repeat and Courtside their own entries, checked the ledger figures against the case pages, and used Cornfield and Cornfield Leap from my photographs. It tested the navigation at 19 viewport sizes, opened all ten cases and checked the local export offline.
+- **Use.** This preview lives on a separate branch. It counts one product and nine analyses. The case text and the submitted version stayed unchanged.
