@@ -43,7 +43,7 @@
   info.append(release);
   controls.querySelectorAll('button').forEach(button => {
     // Reuse the site's navigation icon. The left arrow is mirrored in CSS.
-    button.append(shelf.closest('.life').querySelector('.text-link svg').cloneNode(true));
+    button.append(document.querySelector('.life .text-link svg').cloneNode(true));
     button.addEventListener('click', e => select(current + Number(button.dataset.step), e.detail > 0));
   });
 

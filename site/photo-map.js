@@ -1,4 +1,4 @@
-(() => {
+const mapReady = (() => {
   const section = document.getElementById('map');
   const layer = section.querySelector('.city-pins');
   const status = section.querySelector('.map-status');
@@ -488,7 +488,7 @@
     legend.hidden = false;
   }
 
-  Promise.all([PhotoData.ready, PhotoData.loadText('places')]).then(([photos, raw]) => {
+  return Promise.all([PhotoData.ready, PhotoData.loadText('places')]).then(([photos, raw]) => {
     const { places, states, next, updated: month, views } = PlaceData.model(raw);
     if (month) {
       updated.textContent = 'Updated ' + month;

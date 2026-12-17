@@ -5,16 +5,17 @@
   const status = document.getElementById('case-status');
   const nav = document.querySelector('.folio-nav');
   const links = [...nav.querySelectorAll('a')];
-  const sections = links.map(link => document.querySelector(link.hash));
-  // The record shelf and Courtside have separate frames under Life.
-  const frames = [...home.querySelectorAll(':scope > section, #music, #ticket')];
-  const frameLinks = frames.map(item => links[sections.indexOf(item.closest('section'))]);
+  const masthead = nav.closest('header');
+  // One navigation entry per frame, including the record shelf and ticket.
+  const frames = links.map(link => home.querySelector(link.hash));
   const counter = document.querySelector('.frame-counter');
   const strip = counter.querySelector('.counter-strip');
   const twoDigits = number => String(number).padStart(2, '0');
-  frames.forEach((_, index) => {
+  frames.forEach((section, index) => {
     const number = document.createElement('span');
     number.textContent = twoDigits(index + 1);
+    const imprint = section.querySelector('.section-frame');
+    if (imprint) imprint.textContent = number.textContent;
     strip.append(number);
   });
   counter.querySelector('.counter-total').textContent = twoDigits(frames.length);
@@ -38,15 +39,14 @@
   let highlighted = links[0];
   function highlight(link) {
     if (highlighted === link) return;
-    highlighted.removeAttribute('aria-current');
     highlighted = link;
-    link.setAttribute('aria-current', 'location');
+    setChapter(link);
   }
   let frame, currentFrame;
   function trackSection() {
     frame = null;
     if (home.hidden) return;
-    const navBottom = nav.getBoundingClientRect().bottom;
+    const navBottom = masthead.getBoundingClientRect().bottom;
     const line = navBottom + Math.min(innerHeight * .3, 210);
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     let at = frames.findLastIndex(item => item.getBoundingClientRect().top <= line);
@@ -58,7 +58,7 @@
       at = requested >= 0 ? requested : frames.length - 1;
     }
     at = Math.max(0, at);
-    highlight(frameLinks[at]);
+    highlight(links[at]);
     if (at === currentFrame) return;
     currentFrame = at;
     strip.style.transform = 'translateY(-' + at * 100 + '%)';
@@ -124,7 +124,7 @@
     }
     // A chart scrolled far above the viewport should never fly across the whole page.
     const chart = content.querySelector('.case-hero > :last-child');
-    const aboveView = chart && chart.getBoundingClientRect().bottom <= workLink.getBoundingClientRect().bottom;
+    const aboveView = chart && chart.getBoundingClientRect().bottom <= masthead.getBoundingClientRect().bottom;
     root.dataset.turn = aboveView ? 'return' : direction;
     face.dataset.turn = '';
     const transition = document.startViewTransition(() => {
@@ -159,15 +159,15 @@
       if (origin && origin.link.getClientRects().length) {
         window.scrollTo(0, origin.top);
         const bounds = origin.link.getBoundingClientRect();
-        if (bounds.bottom <= workLink.getBoundingClientRect().bottom || bounds.top >= innerHeight) {
+        if (bounds.bottom <= masthead.getBoundingClientRect().bottom || bounds.top >= innerHeight) {
           origin.link.scrollIntoView({ block: 'center' });
         }
         origin.link.focus({ preventScroll: true });
       } else {
         const target = document.getElementById(hash.slice(1));
-        const section = target && home.contains(target) && target !== home ? target : sections[0];
+        const section = target && home.contains(target) && target !== home ? target : frames[0];
         const behavior = pointer && action === 'jump' && !slug && !reduceMotion.matches ? 'smooth' : 'instant';
-        if (section === sections[0]) window.scrollTo({ top: 0, behavior });
+        if (section === frames[0]) window.scrollTo({ top: 0, behavior });
         else section.scrollIntoView({ behavior, block: 'start' });
         if (action !== 'load') {
           const heading = section.querySelector('h1, h2, h3') || section;
@@ -293,4 +293,25 @@
 
   window.addEventListener('hashchange', () => route(entry?.pointer, 'history'));
   route();
+
+  // A first visit by URL can land before the previous frames have their
+  // captions, banners and itinerary. Never pull a reader back after input.
+  const hash = location.hash;
+  const destination = document.getElementById(hash.slice(1));
+  if (destination && home.contains(destination) && destination !== frames[0]) {
+    const stop = new AbortController();
+    const cancel = () => stop.abort();
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+      window.addEventListener(type, cancel, { passive: true, signal: stop.signal });
+    }
+    Promise.allSettled([PhotoData.ready, honorsReady, mapReady])
+      .then(() => document.fonts.ready)
+      .then(() => requestAnimationFrame(() => {
+        if (!stop.signal.aborted && !home.hidden && hash === location.hash) {
+          destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+          scheduleTracking();
+        }
+        cancel();
+      }));
+  }
 })();

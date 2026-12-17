@@ -1,6 +1,13 @@
 (() => {
   const list = document.getElementById('folio-project-grid');
-  function addProjectDetails(link, project) {
+  function field(className, text) {
+    const el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  function addProjectDetails(link, project, number) {
     const slug = project.caseFile.replace(/\.html$/, '');
     link.className = 'folio-result-print';
     link.dataset.read = '';
@@ -34,28 +41,55 @@
       text.textContent = project[kind];
       details.append(text);
     }
-    link.setAttribute('aria-describedby', 'summary-' + slug + ' finding-' + slug);
+    const index = field('ledger-number', String(number).padStart(2, '0'));
+    const method = field('ledger-method', project.ledger.method);
+    method.id = 'method-' + slug;
+    const result = field('ledger-result', project.ledger.amount);
+    result.append(' ', field('result-context', project.ledger.detail));
+    result.id = 'result-' + slug;
+    link.setAttribute('aria-describedby', ['summary-', 'finding-', 'method-', 'result-']
+      .map(prefix => prefix + slug).join(' '));
+    const text = document.createElement('span');
+    text.className = 'ledger-project';
+    const heading = document.createElement('span');
+    heading.className = 'project-title';
     const arrow = document.querySelector('.life .text-link svg').cloneNode(true);
+    text.append(heading, details);
     const row = link.closest('.live-entry');
     if (row) {
       // Keep the product and the case as two independent keyboard targets.
       const live = row.querySelector('.live-product');
-      const heading = document.createElement('div');
       row.classList.add('folio-result-print');
       link.className = 'case-link';
-      link.replaceChildren(title);
+      link.replaceChildren(title, arrow);
       heading.append(link, live);
-      row.replaceChildren(face, heading, details, arrow);
+      row.replaceChildren(index, face, text, method, result);
     } else {
-      link.replaceChildren(face, title, details, arrow);
+      heading.append(title, arrow);
+      link.replaceChildren(index, face, text, method, result);
     }
   }
   // The HTML owns the two groups, so all project links work without scripting.
   const byFile = new Map(projects.map(project => [project.caseFile, project]));
-  for (const link of list.querySelectorAll('a')) {
+  let total = 0;
+  for (const link of list.querySelectorAll('.project-list a')) {
     const project = byFile.get(link.getAttribute('href'));
-    if (project) addProjectDetails(link, project);
+    if (project) addProjectDetails(link, project, ++total);
   }
+  const products = list.querySelectorAll('.live-product').length;
+  const more = list.querySelector('.more-work');
+  const count = more.querySelectorAll('[data-read]').length;
+  more.hidden = !count;
+  more.querySelector('.more-count').textContent = '(' + count + ')';
+  more.addEventListener('toggle', () => {
+    more.querySelector('.more-label').textContent = more.open ? 'Show fewer' : 'More work';
+  });
+  list.querySelector('.ledger-header').hidden = false;
+  list.querySelector('.ledger-total').hidden = false;
+  list.querySelector('.ledger-breakdown').textContent =
+    products + (products === 1 ? ' product' : ' products') + ' · ' + (total - products) + ' analyses';
+  list.querySelector('.ledger-count').textContent = total + ' projects';
+  list.classList.add('ledger');
 })();
 
 // The postmark belongs to the sender, even for visitors in another time zone.

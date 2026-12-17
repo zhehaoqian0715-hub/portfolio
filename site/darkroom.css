@@ -32,28 +32,30 @@
 }
 .over-table::after { visibility: hidden; }
 .over-table :is(.folio-monogram,.folio-nav) { pointer-events: auto; }
-.over-table .folio-nav {
-  gap: 6px;
-  padding: 6px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 86%);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px -14px rgb(16 19 26 / 35%);
-  color: #10131a;
-  font-size: .875rem;
-  font-weight: 600;
+@media (min-width: 701px) {
+  .over-table .folio-nav {
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 86%);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px -14px rgb(16 19 26 / 35%);
+    color: #10131a;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .over-table .folio-nav a {
+    padding: 10px 16px;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: inherit;
+  }
+  .over-table .folio-nav a:hover { background: #e6edff; }
+  .over-table .folio-nav a[aria-current] { color: #fff; background: #10131a; }
+  .over-table .folio-nav a[aria-current]::after { display: none; }
+  .over-table .folio-nav a:focus-visible { outline-offset: 1px; }
 }
-.over-table .folio-nav a {
-  padding: 10px 16px;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: inherit;
-}
-.over-table .folio-nav a:hover { background: #e6edff; }
-.over-table .folio-nav a[aria-current] { color: #fff; background: #10131a; }
-.over-table .folio-nav a[aria-current]::after { display: none; }
-.over-table .folio-nav a:focus-visible { outline-offset: 1px; }
 
 /* Scale the 1440 × 900 measurements inside this stage, not the whole page. */
 .darkroom {
@@ -382,18 +384,15 @@
   .darkroom-print figcaption { flex-wrap: wrap; align-content: center; gap: 2px; }
   .print-id { font-size: 8.5px; }
 }
+@media (min-width: 701px) and (max-width: 890px) {
+  .over-table .folio-nav { padding: 4px; font-size: .81rem; }
+  .over-table .folio-nav a { padding-inline: .52rem; }
+}
 @media (max-width: 767px) {
   .over-table:has(+ .folio-home:not([hidden])) { padding-inline: 3.2%; gap: 2vw; }
   .over-table .folio-monogram { flex-basis: 44px; }
   .over-table .folio-monogram img { width: 90%; }
-  .over-table .folio-nav {
-    gap: 0;
-    justify-content: space-around;
-    max-width: 414px;
-    padding: 4px;
-    font-size: clamp(.72rem, 3.32vw, .875rem);
-  }
-  .over-table .folio-nav a { padding-inline: clamp(3px,1.7vw,14px); }
+
   .darkroom-stage {
     --theo-width: min(90vw, 440px);
     --name-width: min(100vw, clamp(380px, 70svh, 600px));
@@ -486,7 +485,6 @@
 }
 @media (max-width:355px) {
   .over-table:has(+ .folio-home:not([hidden])) { padding-inline: 2%; gap: 1vw; }
-  .over-table .folio-nav a { padding-inline: 3px; }
 }
 @media (forced-colors: active) {
   .darkroom-name span:first-child { color: CanvasText; -webkit-text-stroke: 0; }

@@ -1,8 +1,5 @@
-/* A ticket tucked into the same album as On repeat. */
+/* A separate chapter keeps the ticket and its controls together. */
 .courtside {
-  margin-top: var(--gap);
-  padding-bottom: clamp(.5rem, 1.4vw, 1.1rem);
-  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
   container-type: inline-size;
 }
 .courtside-heading {
@@ -12,8 +9,6 @@
   gap: .5rem;
   margin-bottom: clamp(1.45rem, 4.3cqw, 3.2rem);
 }
-.courtside h3 { position: relative; font-size: clamp(1.6rem, 3.45cqw, 2.8rem); font-weight: 785; }
-.courtside .section-frame { margin-top: .26em; font-size: clamp(.68rem, 1.26cqw, .98rem); }
 .ticket-toggle {
   display: grid;
   grid-template-columns: auto auto;
@@ -507,7 +502,7 @@
   margin-top: clamp(2.5rem, 5.5cqw, 4rem);
   scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
-.fan-note h4 {
+.fan-note h3 {
   margin: 0 0 .6rem;
   color: var(--accent);
   font: 600 clamp(1.85rem, 3cqw, 2.25rem)/1.1 Caveat, cursive;

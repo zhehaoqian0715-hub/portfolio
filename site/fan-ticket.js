@@ -172,7 +172,7 @@
 })();
 
 // Keep the rafters independent of the ticket, even if the data is unavailable.
-(() => {
+const honorsReady = (() => {
   const honors = document.querySelector('#ticket .rafter-honors');
   const rail = honors.querySelector('.honor-rail');
   const detail = honors.querySelector('.honor-detail span');
@@ -273,7 +273,7 @@
   rail.addEventListener('scroll', position, { passive: true });
   // Reserve the rail before the browser positions the #why-harden anchor.
   honors.hidden = false;
-  PhotoData.load('harden-honors').then(rows => {
+  return PhotoData.load('harden-honors').then(rows => {
     const valid = rows.filter(row => [row?.id, row?.big, row?.label, row?.years]
       .every(value => typeof value === 'string' && value.trim()));
     if (!valid.length) {

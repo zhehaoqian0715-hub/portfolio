@@ -1,5 +1,49 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Keep the current link and the compact index in step on the home and case pages.
+function setChapter(link) {
+  const nav = link.closest('.folio-nav');
+  nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  link.setAttribute('aria-current', 'location');
+  const label = nav.parentElement.querySelector('.index-current');
+  if (label) label.textContent = link.textContent;
+}
+
+(() => {
+  const nav = document.querySelector('.folio-nav');
+  if (!nav) return;
+  const header = nav.parentElement;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'index-toggle';
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<span class="visually-hidden">Browse sections, current section </span>' +
+    '<span class="index-current"></span><span class="index-lines" aria-hidden="true"></span>';
+  nav.before(toggle);
+  setChapter(nav.querySelector('[aria-current]') || nav.querySelector('a'));
+
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
+  header.addEventListener('click', event => {
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (isOpen() && !header.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (isOpen() && !header.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    event.preventDefault();
+    close();
+    toggle.focus({ preventScroll: true });
+  });
+  matchMedia('(max-width: 700px)').addEventListener('change', close);
+})();
+
 // A white paper backing shows through the print for a single 125 ms exposure.
 function shutter(image) {
   if (reduceMotion.matches || !image.animate) return;

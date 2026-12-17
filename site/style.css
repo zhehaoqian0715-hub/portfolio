@@ -118,10 +118,79 @@ button, select { font: inherit; }
   height: 2px;
   background: currentColor;
 }
-@media (max-width: 640px) {
-  .folio-masthead { gap: clamp(.62rem, 4.6vw, 1.7rem); }
-  .folio-monogram { flex-basis: clamp(2rem, 8.6vw, 2.65rem); }
-  .folio-nav { flex: 1; gap: .25rem; justify-content: space-between; font-size: clamp(.735rem, 3.4vw, .89rem); }
+.index-toggle { display: none; }
+@media (max-width: 700px) {
+  .folio-masthead { gap: .75rem; }
+  .folio-monogram { flex-basis: 44px; }
+  /* Without JS the same anchors remain available in a horizontal strip. */
+  .folio-nav { overflow-x: auto; gap: .85rem; font-size: .875rem; }
+  .folio-nav a { flex: none; }
+  .index-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    padding: .45rem 1rem;
+    background: white;
+    border: 0;
+    border-radius: 99px;
+    box-shadow: 0 3px 14px -6px rgb(17 34 75 / 28%);
+    font-weight: 680;
+    font-size: .9rem;
+    color: var(--ink);
+    pointer-events: auto;
+  }
+  .index-lines { width: 18px; display: grid; gap: 5px; }
+  .index-lines::before, .index-lines::after { content: ""; height: 1.5px; background: currentColor; }
+  .index-toggle[aria-expanded="true"] .index-lines::before { transform: translateY(3.25px) rotate(45deg); }
+  .index-toggle[aria-expanded="true"] .index-lines::after { transform: translateY(-3.25px) rotate(-45deg); }
+  .index-toggle[aria-expanded="false"] + .folio-nav { display: none; }
+  .index-toggle[aria-expanded="true"] + .folio-nav {
+    position: absolute;
+    right: calc((100% - var(--folio-width)) / 2);
+    top: 100%;
+    z-index: 1;
+    display: block;
+    width: min(20rem, var(--folio-width));
+    max-height: calc(100dvh - var(--nav-height) - 1rem);
+    padding: .42rem 1.1rem;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px -12px rgb(16 35 78 / 26%), 0 2px 8px rgb(16 35 78 / 7%);
+    counter-reset: frame;
+    overscroll-behavior: contain;
+  }
+  .index-toggle + .folio-nav a {
+    display: flex;
+    justify-content: start;
+    gap: 1.3rem;
+    min-height: 48px;
+    padding: .4rem .3rem;
+    border-radius: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 640;
+    counter-increment: frame;
+    outline-offset: -1px;
+  }
+  .index-toggle + .folio-nav a + a { border-top: 1px solid var(--line); }
+  .index-toggle + .folio-nav a::before {
+    content: counter(frame, decimal-leading-zero);
+    font: 500 .75rem/1 var(--mono);
+    color: var(--quiet);
+  }
+  .index-toggle + .folio-nav a[aria-current],
+  .index-toggle + .folio-nav a[aria-current]::before { color: var(--accent); background: transparent; }
+  .index-toggle + .folio-nav a[aria-current]::after {
+    content: "";
+    display: block;
+    position: static;
+    margin-left: auto;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
 }
 
 

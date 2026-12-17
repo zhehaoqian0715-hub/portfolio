@@ -1,10 +1,6 @@
 .records {
-  margin-top: var(--gap);
-  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
   container-type: inline-size;
 }
-.records h3 { font-size: clamp(1.6rem, 3.45cqw, 2.8rem); font-weight: 785; }
-.records .section-frame { margin-top: .26em; font-size: clamp(.68rem, 1.26cqw, .98rem); }
 .records a, .album-name, .artist { display: block; }
 .artist { color: var(--quiet); font: 450 clamp(.8rem, 1.58cqw, 1.2rem)/1.4 var(--mono); margin-top: .26rem; }
 

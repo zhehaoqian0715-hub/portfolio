@@ -171,15 +171,15 @@ Manrope is the local variable face for English text, with Helvetica Neue, Arial 
 
 ## Layout
 
-Center the main content and masthead on the same measure (1192px maximum). The combined side margins grow with the viewport (2.25rem to 10rem at 10vw). Separate chapters with fine rules (1px) and generous vertical padding (2.5–4.75rem). Use smaller gaps within a row (.35–1rem).
+Center the main content and masthead on the same measure (1192px maximum). The combined side margins grow with the viewport (2.25rem to 10rem at 10vw). Start each chapter after About with a short perforated leader showing the two-digit frame number and the chapter name. Keep 2.5–4.75rem of padding above each leader. Use smaller gaps within a row (.35–1rem).
 
 The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The record shelf fans out around the selected album. Jay Chou’s five albums stay together in release order in the catalogue.
 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
-- At 900px and below, move each case description below its title and keep its cover at the left.
+- At 760px and below, put the method beside the thumbnail under the title. Keep the amount at the right edge of the ledger.
 - At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Let the horizontal photo span both columns above two pairs of vertical photos. Reduce the masthead height (4.9rem to 3.7rem).
 - At 760px and below, show two sleeves on either side of the selected record and center the counter below the artist.
-- At 640px and below, distribute the five navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
+- At 700px and below, open the numbered index from a button named for the current chapter. Escape closes the index and restores focus to the button. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
 ## Elevation & Depth
 
@@ -195,7 +195,7 @@ Photographs, release covers and case graphics have square corners. The two photo
 
 ### Masthead and links
 
-Pair the original ZQ drawing with five text links. The current link has a cobalt underline (2px). Hover turns links blue. Keyboard focus has a visible outline (2px with 4px offset). A horizontal arrow leads to a gallery or case, and a diagonal arrow signals a release, external site or email.
+Pair the original ZQ drawing with seven links in frame order. The current link has a cobalt underline (2px). Hover turns links blue. Keyboard focus has a visible outline (2px with 4px offset). A horizontal arrow leads to a gallery or case, and a diagonal arrow signals a release, external site or email.
 
 ### Experience and education
 
@@ -221,7 +221,7 @@ The selected square cover sits in front on a clear ledge. Each side cover select
 
 ### Basketball ticket
 
-Courtside closes Life with its own frame. Set Theo’s answer in cobalt Caveat. Keep Harden’s NBA portrait on the fixed stub above the UNO stripe. The back shows his change from 13 to 1. The first year marks when Theo began watching. Each later year marks a change of team. Show one framed jersey back per team, with HARDEN and his number visible above the mat. Hover, focus or select a jersey to see a milestone and its year. Place the stub below the ticket on phones. See [ticket credits](TICKET-CREDITS.md).
+Courtside has its own navigation link and follows On repeat. Set Theo’s answer in cobalt Caveat. Keep Harden’s NBA portrait on the fixed stub above the UNO stripe. The back shows his change from 13 to 1. The first year marks when Theo began watching. Each later year marks a change of team. Show one framed jersey back per team, with HARDEN and his number visible above the mat. Hover, focus or select a jersey to see a milestone and its year. Place the stub below the ticket on phones. See [ticket credits](TICKET-CREDITS.md).
 
 Turn the sheet on its vertical axis in 480ms. A second tap reverses it in place. The trigger stays still. Keyboard and reduced-motion users switch instantly, and print or script-free views show both sides. Select the same jersey again, use the close button on the stub or press Escape to return to the numbers without flipping the ticket.
 
@@ -231,13 +231,13 @@ Keep “Why Harden?” below the ticket, clear of the flip. Theo’s note starts
 
 A single sentence in About mentions Pathways and the AI recommendation tests. Pathways links to the live Chinese product. Keep the planner out of the homepage and the next-project sequence.
 
-Lead with Pathways, Chicago Payments, Campus Comps and Retail Risk. Keep six analyses under the native More work disclosure. Product pages use their own screenshots. A work row combines the original graphic, short title, summary, finding and arrow. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show both. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
+Lead with Pathways, Chicago Payments, Campus Comps and Retail Risk. Keep six analyses under the native More work disclosure. Product pages use their own screenshots. The ledger uses a red binding line and blue horizontal rules. Give each entry a number, its original graphic and title, a method and a right-aligned result. In the result column, always name what the number measures. Total the product and analyses beneath a double rule. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show the finding immediately. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
 
 ### Contact and frame counter
 
 Close the roll with a white postcard tilted just over one degree. Use Caveat for Theo’s handwritten note and Manrope for the two contact links. The stamp uses Palms at Dusk. The cancellation shows the current month in Champaign, Illinois. Stack the note above the address on small screens.
 
-Count seven chapters in reading order, including On repeat and Courtside under Life. Place the counter in the lower right on desktop and below the ZQ monogram in the mobile header. It advances in 165ms and disappears in the case reader and photo viewer. Develop the title of each chapter from a negative on its first appearance only, within 280ms. With reduced motion, show the final type and update the number instantly.
+Count seven chapters in reading order, from About to Contact. Use the navigation order for both the film leaders and the counter. Place the counter in the lower right on desktop and below the ZQ monogram in the mobile header. It advances in 165ms and disappears in the case reader and photo viewer. Develop the title of each chapter from a negative on its first appearance only, within 280ms. With reduced motion, show the final type and update the number instantly.
 
 ### Case controls
 
