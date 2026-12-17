@@ -147,11 +147,13 @@ The page carries a single blue accent. Each photograph, release and case graphic
 
 - **Cool white** (#fafcff) covers the page and the sticky masthead. **Print white** (#ffffff) edges the photographs and backs the case graphics.
 - **Ink** (#101522) gives headings and body copy the strongest contrast. **Slate** (#343b4a) sets inactive navigation links.
-- **Muted blue grey** (#4a5669) carries descriptions, captions and artist names. **Quiet blue grey** (#566277) carries counters and project types.
+- **Muted blue grey** (#4a5669) carries descriptions and artist names. **Quiet blue grey** (#566277) carries photograph numbers, locations and project types.
 - **Pale blue grey** (#d8dfeb) separates sections and rows. **Control grey** (#b9c4d7) outlines the photo controls.
 - **Ice blue** (#eff3fb) fills default table headers. Individual studies can tint chart surfaces with their own series color.
 
-**The Cover Color Rule.** Use the case’s own ink for its finding. Keep the title and arrow cobalt on hover or keyboard focus.
+**Ticket colors.** Both sides of the stub use the same cold white (#f3f7ff). Keep the court cobalt, the perforation blue-grey and the UNO stripe Cleveland wine (#730039) with white lettering. Preserve the original team mark and framed jerseys.
+
+**Work colors.** Set every finding in cobalt. The title and arrow turn cobalt on hover or keyboard focus. Preserve each case’s own colors in its charts and cover.
 
 ## Typography
 
@@ -162,21 +164,21 @@ Manrope is the local variable face for English text, with Helvetica Neue, Arial 
 - **Display** (790, 4.5–6rem, 0.98) sets the English name. The smaller Chinese name (550, .22em) stays together beside the surname.
 - **Headline** (790, 2.4–3.6rem, 1.08) marks a section. **Title** (730, 1.15–1.54rem, 1.3) identifies a project.
 - **Introduction** (485, 1.04–1.28rem, 1.55) fits a short paragraph (38ch). **Body** (400, 1rem, 1.55) carries descriptions. Longer passages have more width (60–62ch).
-- **Label** (650, .94rem) serves navigation and print captions. **Link** (680, .94rem) adds weight to actions. **Detail** (400, .9rem, 1.45) keeps case summaries compact.
+- **Label** (650, .94rem) serves navigation. **Link** (680, .94rem) adds weight to actions. **Detail** (400, .9rem, 1.45) keeps case summaries compact.
 - **Counter** (400, .78rem) uses JetBrains Mono with system monospace fallbacks for the current photo and total.
 
-**The Caption Rule.** Keep titles and credits level and outside the image. Apply any tilt to the artwork alone.
+**Photograph captions.** Set the title from `photos.json` in Manrope 600 at .9rem. Keep the number and location together on a second line in JetBrains Mono at .6875rem. Omit empty titles. Align both lines across each row of Life prints.
 
 ## Layout
 
 Center the main content and masthead on the same measure (1192px maximum). The combined side margins grow with the viewport (2.25rem to 10rem at 10vw). Separate chapters with fine rules (1px) and generous vertical padding (2.5–4.75rem). Use smaller gaps within a row (.35–1rem).
 
-The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The ten records form two rows of five. Jay Chou’s five albums appear together in release order.
+The introduction pairs text and photographs (42fr and 52fr with a 6% gap). Long sections use a sticky heading column (24%) and a reading column after a gap (5%). One landscape photograph and four vertical photographs share a baseline in Life. The record shelf fans out around the selected album. Jay Chou’s five albums stay together in release order in the catalogue.
 
 - At 1040px and below, tighten both split layouts, place the role under the institution and keep dates aligned.
 - At 900px and below, move each case description below its title and keep its cover at the left.
 - At 760px and below, stack the photograph beneath the introduction and release the sticky headings. Allow the English name to run inline (2.3–4.9rem). Let the horizontal photo span both columns above two pairs of vertical photos. Reduce the masthead height (4.9rem to 3.7rem).
-- At 700px and below, show the records in two columns.
+- At 760px and below, show two sleeves on either side of the selected record and center the counter below the artist.
 - At 640px and below, distribute the five navigation links across the remaining width. Tighten captions and grid gaps at 380px, then reduce the combined side margins to 1.5rem at 355px.
 
 ## Elevation & Depth
@@ -209,17 +211,33 @@ The contact sheet uses square cells and hand-drawn cobalt marks only for picks. 
 
 ### Photo map
 
+The cancellation stamp follows the active album or region. Show its count in the lower arc. When there is no known sequence of months, offer “Trace album order” and connect each location once, in order of first appearance in the album. Collapse groups in the national view. Keep the route opt-in. Use 220ms to stamp the new selection and 480ms to draw the line. Keyboard input and reduced motion show the result immediately.
+
 Use the inline US Atlas boundaries. Read destinations, month-level status and regional views from data/places.json. Use dark blue for visited places and light blue for bookings. Tint each outline by its highest current status, with visits taking precedence. Match the legend swatches to the outlines and use postal codes to keep the District of Columbia separate from Washington state. A thin ring indicates photographs matched by the city name in data/photos.json. Only ringed points open an album or a region. Keep the route off by default and avoid drawing a path through dates with uncertain order. Place city photographs in a full-width row beneath the map. Preserve each aspect ratio. Keep 44px touch areas and return focus to the selected city marker on Escape without scrolling.
 
 ### Record shelf
 
-Each link pairs a complete square cover with the album title and artist below. The covers tilt independently. With a fine pointer and motion enabled, the hovered sleeve straightens and lifts (7px). The release opens in a new tab.
+The selected square cover sits in front on a clear ledge. Each side cover selects its release. A pointer click or horizontal swipe tucks the disc away, trades covers and draws the new record out to the upper right. Keep the right-hand sleeves in front of the vinyl. Keyboard and reduced-motion changes are immediate. Only the title and artist link opens the release in a new tab. With scripts disabled, retain all ten original links.
+
+### Basketball ticket
+
+Courtside closes Life with its own frame. Set Theo’s answer in cobalt Caveat. Keep Harden’s NBA portrait on the fixed stub above the UNO stripe. The back shows his change from 13 to 1. The first year marks when Theo began watching. Each later year marks a change of team. Show one framed jersey back per team, with HARDEN and his number visible above the mat. Hover, focus or select a jersey to see a milestone and its year. Place the stub below the ticket on phones. See [ticket credits](TICKET-CREDITS.md).
+
+Turn the sheet on its vertical axis in 480ms. A second tap reverses it in place. The trigger stays still. Keyboard and reduced-motion users switch instantly, and print or script-free views show both sides. Select the same jersey again, use the close button on the stub or press Escape to return to the numbers without flipping the ticket.
+
+Keep “Why Harden?” below the ticket, clear of the flip. Theo’s note starts with a cobalt Caveat heading. Pair it with two attributed quotes in Manrope, using a fine perforation between the voices. On narrow screens, read Theo’s note first. The 15 crosses and the cobalt dot beside the second quote record Harden’s first 16 shots in Utah.
 
 ### Work
 
 A single sentence in About mentions Pathways and the AI recommendation tests. Pathways links to the live Chinese product. Keep the planner out of the homepage and the next-project sequence.
 
 Lead with Pathways, Chicago Payments, Campus Comps and Retail Risk. Keep six analyses under the native More work disclosure. Product pages use their own screenshots. A work row combines the original graphic, short title, summary, finding and arrow. On fine pointers, hover or focus replaces the summary with the finding. Touch layouts show both. Use the visible short title as the accessible link name and expose both the summary and finding as its description.
+
+### Contact and frame counter
+
+Close the roll with a white postcard tilted just over one degree. Use Caveat for Theo’s handwritten note and Manrope for the two contact links. The stamp uses Palms at Dusk. The cancellation shows the current month in Champaign, Illinois. Stack the note above the address on small screens.
+
+Count seven chapters in reading order, including On repeat and Courtside under Life. Place the counter in the lower right on desktop and below the ZQ monogram in the mobile header. It advances in 165ms and disappears in the case reader and photo viewer. Develop the title of each chapter from a negative on its first appearance only, within 280ms. With reduced motion, show the final type and update the number instantly.
 
 ### Case controls
 

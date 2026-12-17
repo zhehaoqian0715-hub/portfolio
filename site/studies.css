@@ -227,7 +227,9 @@
 }
 
 /* Both finance cases use the same table alignment as the shorter studies. */
-.payments { --accent: #863f30; --accent-hover: #642718; --surface: #f8f1ed; --line: #e8d9d3; }
+/* Preserve the original ledger figures and tables without tinting page controls or links. */
+.payments :is(figure.timing-panel, table) { --surface: #f8f1ed; --line: #e8d9d3; }
+.payments figure.timing-panel { --accent: #863f30; }
 .payments .case-hero .timing-panel { background: var(--surface); border: 0; border-radius: 0; padding: clamp(1.2rem, 2.6vw, 2rem); }
 .payments .timing-panel, .payments .results-workbench { border-color: var(--line); }
 .payments .period-switch { background: var(--line); border-color: var(--line); }

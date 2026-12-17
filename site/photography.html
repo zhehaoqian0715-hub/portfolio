@@ -7,19 +7,23 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Photography | Zhehao Qian">
 <meta property="og:description" content="Portraits, city streets, desert trails, and coastal photography by Zhehao Qian.">
-<meta property="og:url" content="https://example.com/photography.html">
-<meta property="og:image" content="https://example.com/assets/photography/under-the-pier.jpg">
+<link rel="canonical" href="https://zhehaoqian.space/photography">
+<meta property="og:url" content="https://zhehaoqian.space/photography">
+<meta property="og:image" content="https://zhehaoqian.space/assets/share/photography.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1800">
-<meta property="og:image:alt" content="Waves breaking beneath a pier.">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A contact sheet of Zhehao Qian’s photographs, with a portrait in a cornfield circled in blue.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zhehaoqian.space/assets/share/photography.jpg">
+<meta name="twitter:image:alt" content="A contact sheet of Zhehao Qian’s photographs, with a portrait in a cornfield circled in blue.">
 <meta name="theme-color" content="#fafcff">
 <link rel="icon" href="assets/zq.svg" type="image/svg+xml">
 <title>Photography | Zhehao Qian</title>
 <link rel="stylesheet" href="style.css?v=21">
-<link rel="stylesheet" href="photography.css?v=22">
-<script src="photo-data.js?v=4" defer></script>
-<script src="interaction.js?v=21" defer></script>
+<link rel="stylesheet" href="photography.css?v=23">
+<script src="photo-data.js?v=6" defer></script>
+<script src="interaction.js?v=22" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -344,11 +348,11 @@
     <dialog class="photo-viewer" aria-labelledby="photo-view-title">
       <div class="photo-viewer-inner">
         <div class="photo-view-bar">
-          <h2 id="photo-view-title">Photograph</h2>
+          <h2 id="photo-view-title" class="frame-meta"></h2>
           <form method="dialog"><button type="submit" autofocus>Close</button></form>
         </div>
         <img class="photo-view-image" src="assets/photography/previews/into-the-fog.jpg" alt="A glass tower disappears into fog, with sunlight catching its upper edge." loading="lazy">
-        <div class="photo-view-details"><span class="frame-meta"></span><span class="photo-note"></span></div>
+        <div class="photo-note"></div>
         <div class="photo-view-controls" role="group" aria-label="Browse photographs">
           <button type="button" data-photo-step="-1">Previous</button>
           <span class="photo-view-position" role="status"></span>

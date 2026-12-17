@@ -11,7 +11,26 @@
   gap: 1.15rem 5%;
   align-items: start;
 }
-#map-heading { max-width: 10ch; line-height: 1.04; }
+.map-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  container-type: inline-size;
+}
+#map-heading { max-width: 10ch; font-size: min(13.65cqw, 3.6rem); line-height: 1.04; }
+.folio-home .map-seal {
+  color: var(--accent);
+  width: 32%;
+  max-width: 8.6rem;
+  transform: rotate(-11deg);
+  opacity: .86;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-weight: 500;
+  text-anchor: middle;
+}
+.map-seal text { stroke: none; fill: currentColor; letter-spacing: .035em; }
+.seal-count { font-size: 13.5px; }
 .map-art {
   grid-area: 1 / 2 / 3;
   align-self: start;
@@ -49,7 +68,15 @@
 .state-lines [data-status="planned"], [data-filter="planned"] .state-swatch rect { fill: var(--state-planned); }
 .state-lines [data-status="visited"] { stroke: #94afe5; }
 .state-lines [data-status="planned"] { stroke: #a6bdf1; }
-.city-route { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 4; opacity: .67; vector-effect: non-scaling-stroke; }
+.city-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.45;
+  stroke-dasharray: 3 5;
+  opacity: .78;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
 
 .map-back, button.map-pin {
   position: absolute;
@@ -212,7 +239,7 @@ button.pin-north { flex-direction: column-reverse; transform: translate(-50%, ca
   .map-art[data-motion] .map-overview[inert] { transform: scale(.97); }
 }
 
-.map-index { min-width: 0; }
+.map-index { min-width: 0; container-type: inline-size; }
 .map-legend {
   display: grid;
   justify-items: start;
@@ -255,11 +282,22 @@ button.pin-north { flex-direction: column-reverse; transform: translate(-50%, ca
 }
 .next-trips strong { color: var(--ink); font-weight: 700; }
 .next-trips li:is(:hover,:focus-visible) strong { color: var(--accent); }
-.map-sheet { margin-top: .75rem; }
+.map-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; margin-top: .75rem; }
 
 .route-switch, .city-heading { display: flex; gap: .6rem; align-items: center; min-height: 44px; }
-.route-switch { font-size: .89rem; cursor: pointer; width: fit-content; }
-.route-switch input { accent-color: var(--accent); margin: 0; width: 1rem; height: 1rem; }
+.route-switch { font-size: .89rem; cursor: pointer; width: fit-content; color: var(--muted); }
+.route-switch:has(:checked) { color: var(--accent); }
+.route-switch input { accent-color: var(--accent); margin: 0; width: 1rem; height: 1rem; cursor: pointer; }
+@container (max-width: 328px) {
+  .map-legend button {
+    grid-template-columns: 15px var(--dot) 4.75rem auto;
+    column-gap: .38rem;
+    font-size: .88rem;
+  }
+  .legend-count { font-size: .71rem; text-wrap: balance; }
+  .map-actions { column-gap: .85rem; }
+  .map-actions :is(.route-switch, .map-sheet) { font-size: .83rem; }
+}
 .city-result {
   grid-column: 1 / -1;
   grid-row: 3;
@@ -310,13 +348,9 @@ button.pin-north { flex-direction: column-reverse; transform: translate(-50%, ca
 .city-strip img { height: var(--strip-height); width: auto; max-width: none; }
 .city-strip .photo-frame:hover img { transform: none; }
 .city-strip .frame-meta {
-  /* Let the photograph set the width even when its caption wraps. */
+  /* Long titles must not make a portrait wider than its image. */
   contain: inline-size;
   margin-top: .45rem;
-  font-size: .71rem;
-  letter-spacing: 0;
-  white-space: normal;
-  text-wrap: balance;
 }
 @media (max-width: 760px) {
   .photo-map {
@@ -324,11 +358,11 @@ button.pin-north { flex-direction: column-reverse; transform: translate(-50%, ca
     grid-template-rows: auto;
     row-gap: 1.6rem;
   }
-  #map-heading { margin-top: 0; max-width: none; font-size: clamp(1.85rem,9.2vw,2.6rem); }
+  #map-heading { margin-top: 0; font-size: min(12cqw, 2.6rem); }
+  .folio-home .map-seal { max-width: 7.1rem; }
   .map-art { grid-area: auto; }
   .city-result { --strip-height: 140px; --strip-gap: .75rem; }
   .city-heading h3 { font-size: 1.1rem; }
-  .city-strip .frame-meta { font-size: .675rem; }
   .map-index { min-height: 17.5rem; }
   .next-trips { margin-top: 1rem; }
   .next-trips li { text-wrap: pretty; }

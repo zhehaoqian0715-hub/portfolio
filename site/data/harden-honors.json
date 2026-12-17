@@ -1,0 +1,10 @@
+[
+  {"id":"mvp",     "big":"MVP",  "label":"Most Valuable Player",     "years":"2018"},
+  {"id":"allstar", "big":"11×",  "label":"All-Star",                 "years":"2013–2022, 2025"},
+  {"id":"allnba",  "big":"8×",   "label":"All-NBA",                  "years":"First Team ×6 · Third Team ×2"},
+  {"id":"scoring", "big":"3×",   "label":"Scoring Champion",         "years":"2018, 2019, 2020"},
+  {"id":"assists", "big":"2×",   "label":"Assists Leader",           "years":"2017, 2023"},
+  {"id":"sixth",   "big":"6MOY", "label":"Sixth Man of the Year",    "years":"2012"},
+  {"id":"top75",   "big":"75",   "label":"NBA 75th Anniversary Team", "years":"2021"},
+  {"id":"gold",    "big":"2×",   "label":"Gold · Team USA",           "years":"Olympics 2012 · World Cup 2014"}
+]

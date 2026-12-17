@@ -89,7 +89,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .photo-tile { margin: 0; min-width: 0; }
 .photo-frame { display: block; overflow: hidden; background: white; }
 .photo-frame img { width: 100%; height: auto; }
-.photo-tile figcaption { margin-top: .62rem; color: #34373d; font-size: .88rem; font-weight: 650; }
 .photo-frame:focus-visible { outline-offset: 4px; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -153,7 +152,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .photography.is-sheet { --photo-navigation-height: 3rem; }
 .is-sheet .gallery-frames {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0,1fr));
+  /* Fit the caption as well as the image, with at least two prints on a phone. */
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 9.75rem), 1fr));
   margin-top: clamp(1.6rem, 3vw, 2.6rem);
   gap: clamp(1.3rem, 2.4vw, 2.15rem) clamp(.65rem, 1.55vw, 1.25rem);
 }
@@ -173,40 +173,32 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .is-sheet .photo-tile:nth-child(2n) .picked::after { transform: rotate(7deg); }
 .is-sheet .photo-tile:nth-child(3n) .picked::after { transform: rotate(-6deg); }
 
-.frame-meta, .photo-tile .frame-meta, .photo-prints .frame-meta {
-  display: block;
-  font: 450 .745rem/1.55 var(--mono);
-  letter-spacing: .025em;
-  color: var(--quiet);
+.frame-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  letter-spacing: normal;
+}
+.frame-title, .frame-info {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-height: 1.55em;
+}
+.frame-title {
+  font: 600 .9rem/1.4 Manrope, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+.frame-info {
+  font: 450 .6875rem/1.55 var(--mono);
+  letter-spacing: normal;
+  color: var(--quiet);
 }
 .photo-tile .frame-meta, .photo-prints .frame-meta { margin-top: .58rem; }
-/* Small prints carry a legible frame number. The full caption is available
-   on hover, keyboard focus, or opening a print on touch devices. */
-.is-sheet .frame-meta[data-frame] { position: relative; overflow: visible; }
-.is-sheet .frame-meta[data-frame]::before { content: attr(data-frame); content: attr(data-frame) / ""; }
-.is-sheet .frame-meta > span {
-  position: absolute;
-  inset: auto 0 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  background: var(--paper);
-  padding-top: .3em;
-  clip-path: inset(50%);
-  pointer-events: none;
-}
-.is-sheet .photo-frame:is(:hover, :focus-visible) + .frame-meta > span {
-  clip-path: none;
-  z-index: 2;
-}
-.photo-tile, .photo-prints figure, .print-caption { min-width: 0; }
-.photo-prints .frame-meta, .print-caption .frame-meta, .photography:not(.is-sheet) .photo-tile .frame-meta { white-space: normal; overflow-wrap: anywhere; }
-.photo-view-details .frame-meta { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+.photography:not(.is-sheet) .frame-title, .photo-view-bar .frame-title { white-space: normal; overflow-wrap: anywhere; }
 .photo-frame { background: white; cursor: zoom-in; }
-.photo-frame:is(:hover, :focus-visible) + .frame-meta { color: var(--accent); }
 .photo-viewer {
   width: min(65rem, calc(100% - 2rem));
   max-width: none;
@@ -219,22 +211,17 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 }
 .photo-viewer::backdrop { background: rgb(244 248 255 / 96%); }
 .photo-viewer-inner { display: grid; gap: .7rem; padding: .5rem 1rem; }
-.photo-view-bar, .photo-view-controls, .photo-view-details {
+.photo-view-bar, .photo-view-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: .65rem;
   min-width: 0;
 }
-.photo-view-bar :is(h2, h3, #selection-title) {
-  margin: 0;
-  font: 700 clamp(1rem, 2vw, 1.36rem)/1.2 Manrope, sans-serif;
-  letter-spacing: -.02em;
-}
+.photo-view-bar .frame-meta { margin: 0; text-align: left; }
 .photo-view-bar form { margin: 0; }
 .photo-view-image { width: 100%; min-width: 0; height: min(72dvh, calc(100dvh - 13rem)); object-fit: contain; background: white; }
-.photo-view-details { justify-content: center; flex-wrap: wrap; gap: .25rem 1.2rem; }
-.photo-note { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.photo-note { color: var(--muted); font-size: .9rem; text-align: center; overflow-wrap: anywhere; }
 .photo-note:empty { display: none; }
 .photo-viewer button {
   padding: 0 .5rem;
@@ -249,9 +236,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .photo-viewer button:hover { text-decoration: underline; text-underline-offset: .23em; }
 .photo-view-position { color: var(--quiet); font: .78rem var(--mono); text-align: center; }
 
-@media (max-width: 880px) {
-  .is-sheet .gallery-frames { grid-template-columns: repeat(4, minmax(0,1fr)); }
-}
 @media (max-width: 740px) {
   .photography { --photo-navigation-height: 5.9rem; }
   .photo-tools { flex-direction: column; align-items: stretch; margin-top: 1rem; }
@@ -260,6 +244,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .view-switch { order: 0; margin: 0; gap: 1.5rem; }
   .view-switch button { font-size: .86rem; }
   .photo-viewer-inner { padding: .35rem .5rem; }
-  .is-sheet .gallery-frames { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem .65rem; }
-  .is-sheet .frame-meta { font-size: .69rem; margin-top: .36rem; }
+  .is-sheet .gallery-frames { gap: 1.1rem .65rem; }
+  .is-sheet .frame-meta { margin-top: .36rem; }
 }

@@ -1,20 +1,41 @@
-"""Update local share tags, or export a static copy. Never uploads files."""
+"""Refresh public URLs and discovery files, or export a static copy. Never uploads files."""
 
 import argparse
 import json
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-# TODO: Set the deployed HTTPS root here and run python3 scripts/export-site.py --update.
-SITE_URL = "https://example.com/"
+# Keep local social tags in sync with the live domain via --update.
+SITE_URL = "https://zhehaoqian.space/"
 SITE = Path(__file__).resolve().parents[1] / "site"
+# Retain the old direct link without advertising this unlisted project.
+UNLISTED = {"msba-planner.html"}
+
+
+def page_url(base, file):
+    # Sites redirects /index.html to / and /name.html to /name.
+    if file.name == "index.html":
+        return base
+    return urljoin(base, file.stem if base == SITE_URL else file.name)
+
+
+def write_discovery(dest, base, links):
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for link in sorted(links):
+        ET.SubElement(ET.SubElement(root, "url"), "loc").text = link
+    ET.indent(root)
+    xml = ET.tostring(root, encoding="unicode")
+    (dest / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + xml + "\n", encoding="utf-8")
+    (dest / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
 
 
 def offline_markup(page, html, site=SITE):
     """Only portable exports need snapshots. Browsers block file:// JSON fetches."""
-    names = {"index.html": ("photos", "places"), "photography.html": ("photos",)}
+    names = {"index.html": ("photos", "places", "cavaliers", "harden-honors"), "photography.html": ("photos",)}
     blocks = []
     for name in names.get(page, ()):
         rows = json.loads((site / "data" / (name + ".json")).read_text(encoding="utf-8"))
@@ -28,7 +49,7 @@ def main():
     parser.add_argument("base_url", nargs="?", help="Public HTTPS root including any site subdirectory")
     parser.add_argument("destination", nargs="?", type=Path, help="New output directory")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--update", action="store_true", help="Update only share tags in site/ using SITE_URL")
+    mode.add_argument("--update", action="store_true", help="Refresh URLs, sitemap and robots.txt in site/")
     mode.add_argument("--offline", type=Path, metavar="DIRECTORY", help="Export a folder for local double-click use")
     args = parser.parse_args()
     if args.update or args.offline:
@@ -49,26 +70,46 @@ def main():
     # Social crawlers must see real, absolute tags before any script runs.
     tags = re.compile(r'(<meta property="og:(url|image)" content=")([^"]+)(">)')
     pages = {}
+    links = []
     for file in SITE.glob("*.html"):
+        html = file.read_text(encoding="utf-8")
+        if file.name == "404.html":
+            # A missing URL can be several directories deep. Always resolve from the site root.
+            prefix = "" if args.offline else urlsplit(base).path
+            if args.offline:
+                html = html.replace('href="/"', 'href="index.html"')
+            pages[file.name] = html.replace('="/', '="' + prefix).replace('url("/', 'url("' + prefix)
+            continue
+        canonical = page_url(base, file)
+        if file.name not in UNLISTED:
+            links.append(canonical)
+
         def absolute(match):
             if match[2] == "image":
                 path = urlsplit(match[3]).path
                 asset = "assets/" + path.rsplit("assets/", 1)[-1]
                 if not (SITE / asset).is_file():
                     parser.error(f"Check the share image in {file.name}.")
-            else:
-                asset = "" if file.name == "index.html" else file.name
-            return match[1] + urljoin(base, asset) + match[4]
+                return match[1] + urljoin(base, asset) + match[4]
+            return f'<link rel="canonical" href="{canonical}">\n' + match[1] + canonical + match[4]
 
-        html, count = tags.subn(absolute, file.read_text(encoding="utf-8"))
+        html = re.sub(r'<link rel="canonical" href="[^"]+">\n?', '', html)
+        html, count = tags.subn(absolute, html)
         if count != 2:
             parser.error(f"Check the share URL and image in {file.name}.")
+        image = re.search(r'property="og:image" content="([^"]+)"', html)[1]
+        html = re.sub(r'<meta name="twitter:image" content="[^"]+">',
+                      f'<meta name="twitter:image" content="{image}">', html)
         pages[file.name] = offline_markup(file.name, html) if args.offline else html
 
     if not args.update:
         shutil.copytree(SITE, dest, ignore=shutil.ignore_patterns(".*", "retail-facade.jpg", "covers"))
     for name, html in pages.items():
-        (dest / name).write_text(html, encoding="utf-8")
+        target = dest / name
+        if target.read_text(encoding="utf-8") != html:
+            target.write_text(html, encoding="utf-8")
+    if not args.offline:
+        write_discovery(dest, base, links)
     print(f"Prepared {len(pages)} pages in {dest}")
 
 

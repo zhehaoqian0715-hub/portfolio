@@ -6,6 +6,18 @@
   const nav = document.querySelector('.folio-nav');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(link => document.querySelector(link.hash));
+  // The record shelf and Courtside have separate frames under Life.
+  const frames = [...home.querySelectorAll(':scope > section, #music, #ticket')];
+  const frameLinks = frames.map(item => links[sections.indexOf(item.closest('section'))]);
+  const counter = document.querySelector('.frame-counter');
+  const strip = counter.querySelector('.counter-strip');
+  const twoDigits = number => String(number).padStart(2, '0');
+  frames.forEach((_, index) => {
+    const number = document.createElement('span');
+    number.textContent = twoDigits(index + 1);
+    strip.append(number);
+  });
+  counter.querySelector('.counter-total').textContent = twoDigits(frames.length);
   const workLink = nav.querySelector('[href="#selected-work"]');
   const portfolioTitle = document.title;
   const supportsReader = location.protocol !== 'file:';
@@ -30,23 +42,27 @@
     highlighted = link;
     link.setAttribute('aria-current', 'location');
   }
-  let frame;
+  let frame, currentFrame;
   function trackSection() {
     frame = null;
     if (home.hidden) return;
     const navBottom = nav.getBoundingClientRect().bottom;
     const line = navBottom + Math.min(innerHeight * .3, 210);
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    // Work and Contact can both fit on screen when More work is closed.
+    let at = frames.findLastIndex(item => item.getBoundingClientRect().top <= line);
+    // On tall screens the final chapter may never reach the reading line.
     if (bottom) {
-      const requested = sections.findIndex(section =>
+      const requested = frames.findIndex(section =>
         '#' + section.id === location.hash && section.getBoundingClientRect().top >= navBottom - 2
       );
-      highlight(links[requested] || links.at(-1));
-      return;
+      at = requested >= 0 ? requested : frames.length - 1;
     }
-    const at = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
-    highlight(links[Math.max(0, at)]);
+    at = Math.max(0, at);
+    highlight(frameLinks[at]);
+    if (at === currentFrame) return;
+    currentFrame = at;
+    strip.style.transform = 'translateY(-' + at * 100 + '%)';
+    counter.hidden = false;
   }
   function scheduleTracking() {
     if (!frame && !home.hidden) frame = requestAnimationFrame(trackSection);
@@ -54,6 +70,32 @@
   window.addEventListener('scroll', scheduleTracking, { passive: true });
   window.addEventListener('resize', scheduleTracking);
   home.addEventListener('toggle', scheduleTracking, true);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleTracking).observe(home);
+
+  // Expose each title once. A title seen with reduced motion stays developed.
+  if ('IntersectionObserver' in window) {
+    const develop = new IntersectionObserver(entries => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < .4) continue;
+        develop.unobserve(target);
+        if (reduceMotion.matches) target.classList.remove('frame-negative');
+        else target.classList.replace('frame-negative', 'developing');
+      }
+    }, { threshold: .4 });
+    for (const item of frames) {
+      const title = item.querySelector('.darkroom-name, h2, h3');
+      // Prepare offscreen so even a keyboard jump starts on the negative.
+      title.classList.add('frame-negative');
+      develop.observe(title);
+    }
+    const developed = event => {
+      if (event.animationName === 'develop-title' || event.animationName === 'develop-name') {
+        event.target.classList.remove('developing');
+      }
+    };
+    home.addEventListener('animationend', developed);
+    home.addEventListener('animationcancel', developed);
+  }
 
   function focusSection(section) {
     const target = section && content.querySelector('#' + CSS.escape(section));

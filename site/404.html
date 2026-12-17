@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef2f9">
+<title>404 · This frame didn’t develop. | Zhehao Qian</title>
+<link rel="icon" href="/assets/zq.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=21">
+<style>
+  @font-face {
+    font-family: Caveat;
+    src: url("/assets/fonts/caveat.woff2") format("woff2");
+    font-weight: 500 700;
+    font-display: swap;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #eef2f9;
+  }
+  main { padding: 4rem 1rem; text-align: center; }
+  .proof {
+    position: relative;
+    width: min(24rem, 77vw);
+    margin: 0 auto clamp(2.8rem, 7vw, 4.25rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2%;
+    padding: 1.3rem .625rem;
+    background: #f0f4fc;
+    border: .6rem solid white;
+    box-shadow: 0 1.2rem 2rem -.85rem rgb(31 49 85 / 25%), 0 2px 4px rgb(31 49 85 / 4%);
+    transform: rotate(-5deg);
+  }
+  .proof::before, .proof::after {
+    content: "";
+    position: absolute;
+    inset-inline: .625rem;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, #ced8ec 0 9px, transparent 9px 17px);
+  }
+  .proof::before { top: .5rem; }
+  .proof::after { bottom: .5rem; }
+  .proof img, .unexposed { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .unexposed {
+    display: grid;
+    place-items: center;
+    background: #e2e8f4;
+    color: var(--accent);
+    font: 700 clamp(2.25rem, 10vw, 3.25rem)/1 Caveat, cursive;
+  }
+  .unexposed::after {
+    content: "";
+    position: absolute;
+    width: 35%;
+    height: 74%;
+    background: url("/assets/pick.svg") center / 100% 100% no-repeat;
+    transform: rotate(-7deg);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 5.1vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -.056em;
+    font-weight: 760;
+    margin: 0 auto 1.25rem;
+    text-wrap: balance;
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+    color: var(--accent);
+    font-weight: 650;
+    text-decoration-thickness: 1px;
+  }
+  .home-link:hover { color: var(--accent-hover); }
+</style>
+</head>
+<body>
+<main>
+  <div class="proof" aria-hidden="true">
+    <img src="/assets/hero/frames/breaking-wave.webp" alt="">
+    <span class="unexposed">404</span>
+    <img src="/assets/hero/frames/palms-at-dusk.webp" alt="">
+  </div>
+  <h1><span class="visually-hidden">Error 404. </span>This frame didn’t develop.</h1>
+  <a class="home-link" href="/">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 5 3 12l7 7M3 12h18"/></svg>
+    Back home
+  </a>
+</main>
+</body>
+</html>

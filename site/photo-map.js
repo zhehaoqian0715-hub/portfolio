@@ -7,6 +7,11 @@
   const name = section.querySelector('#city-name');
   const route = section.querySelector('.city-route');
   const toggle = section.querySelector('.route-switch');
+  const check = toggle.querySelector('input');
+  const seal = section.querySelector('.map-seal');
+  const exposure = section.querySelector('#trail-exposure path');
+  let album = [], datedRoute = '', totalPhotos = 0, booked = 0;
+  let impression, stroke;
   const count = n => n + (n === 1 ? ' photograph' : ' photographs');
   const legend = section.querySelector('.map-legend');
   const updated = section.querySelector('.map-updated');
@@ -16,14 +21,35 @@
   let active;
   let selected;
 
-  function updateIndex() {
+  function stamp(animate) {
+    const top = seal.querySelector('textPath');
+    const bottom = seal.querySelector('.seal-count');
+    const label = selected?.name || active?.title || (filter === 'planned' ? 'Booked' : 'United States');
+    const total = selected?.photos.length ?? active?.total ?? (filter === 'planned' ? booked : totalPhotos);
+    const unit = filter === 'planned' ? 'PLACE' : 'PHOTO';
+    const caption = total + ' ' + unit + (total === 1 ? '' : 'S');
+    if (top.textContent === label.toUpperCase() && bottom.textContent === caption) return;
+    seal.removeAttribute('hidden');
+    top.textContent = label.toUpperCase();
+    top.parentElement.setAttribute('font-size', Math.min(12, 185 / label.length));
+    bottom.textContent = caption;
+    impression?.cancel();
+    if (!animate || reduceMotion.matches || !seal.animate) return;
+    impression = seal.animate([
+      { transform: 'rotate(-17deg) scale(1.12)', opacity: .28 },
+      { transform: 'rotate(-11deg) scale(.98)', opacity: .96, offset: .68 },
+      { transform: 'rotate(-11deg) scale(1)', opacity: .86 }
+    ], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+
+  function updateIndex(animate = false) {
     const showNext = !active && !selected && filter !== 'visited' && trips.querySelector('li');
     trips.hidden = !showNext;
     sheet.hidden = !!selected || filter === 'planned';
     status.textContent = selected ? count(selected.photos.length)
       : active ? active.title + ' · ' + count(active.total) : '';
-    route.toggleAttribute('hidden', filter === 'planned' || !toggle.querySelector('input').checked);
-    toggle.hidden = !route.hasAttribute('d') || filter === 'planned';
+    stamp(animate);
+    updateRoute(animate);
   }
 
   // Match the inset Albers projection of the static US Atlas paths. Only city
@@ -95,7 +121,7 @@
   strip.addEventListener('load', updateStripControls, true);
   new ResizeObserver(updateStripControls).observe(strip);
 
-  function closeCity(restoreFocus) {
+  function closeCity(restoreFocus, animate = false) {
     const cityPin = selected?.marker;
     if (!cityPin) return;
     if (restoreFocus) cityPin.focus({ preventScroll: true });
@@ -103,13 +129,13 @@
     selected = null;
     result.hidden = true;
     strip.replaceChildren();
-    updateIndex();
+    updateIndex(animate);
   }
 
-  function selectCity(place) {
+  function selectCity(place, event) {
     // Pointer activation doesn't focus buttons in every browser.
     place.marker.focus({ preventScroll: true });
-    if (selected === place) return closeCity(false);
+    if (selected === place) return closeCity(false, event.detail > 0);
     closeCity(false);
     selected = place;
     place.marker.setAttribute('aria-expanded', 'true');
@@ -118,7 +144,7 @@
     result.hidden = false;
     strip.scrollLeft = 0;
     updateStripControls();
-    updateIndex();
+    updateIndex(event.detail > 0);
   }
 
   // Frame the existing Albers artwork, in its own 975 × 610 units. These
@@ -158,7 +184,7 @@
     const view = region || usa;
     camera.style.transform = transform(-view.x/view.width, -view.y/view.height, usa.width/view.width);
     svg.setAttribute('aria-label', region ? 'Map of ' + region.title : usLabel);
-    updateIndex();
+    updateIndex(event.detail > 0);
     if (focus) (region ? back : previous.button).focus({ preventScroll: true });
   }
 
@@ -167,7 +193,7 @@
   }
 
   back.addEventListener('click', event => zoomTo(null, event));
-  result.querySelector('.city-close').addEventListener('click', () => closeCity(true));
+  result.querySelector('.city-close').addEventListener('click', event => closeCity(true, event.detail > 0));
   section.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || (!selected && !active)) return;
     event.preventDefault();
@@ -214,7 +240,7 @@
     item.setAttribute('aria-label', place.name + ', ' + place.region + ' · ' + count(total));
     item.setAttribute('aria-controls', result.id);
     item.setAttribute('aria-expanded', 'false');
-    item.addEventListener('click', () => selectCity(place));
+    item.addEventListener('click', event => selectCity(place, event));
   }
 
   function groupCities(places, views) {
@@ -247,6 +273,8 @@
       }
 
       const center = [0, 1].map(i => group.reduce((sum, place) => sum + place.point[i], 0) / group.length);
+      region.point = center;
+      for (const place of group) place.cluster = region;
       const total = group.reduce((sum, place) => sum + place.photos.length, 0);
       const button = pin(layer, usa, center, title, total, region.side, 'visited');
       region.total = total;
@@ -261,7 +289,7 @@
     for (const place of remaining) marker(place);
   }
 
-  function offerRoute(places) {
+  function routeByMonth(places) {
     // Without a known order within a month, do not imply a path for that month.
     const months = new Map();
     for (const place of places) {
@@ -279,13 +307,80 @@
       if (previous && place !== previous) path += 'M' + previous.point.join(',') + 'L' + place.point.join(',');
       previous = place;
     }
-    if (!path) return;
-    route.setAttribute('d', path);
-    toggle.hidden = false;
-    const input = toggle.querySelector('input');
-    input.checked = false;
-    input.addEventListener('change', () => route.toggleAttribute('hidden', !input.checked));
+    return path;
   }
+
+  // Missing visit dates never imply an itinerary. Connect visible photo pins
+  // by first appearance in the album, collapsing clusters on the US view.
+  function albumRoute() {
+    const points = active ? album.filter(place => place.cluster === active)
+      : [...new Set(album.map(place => place.cluster || place))];
+    if (points.length < 2) return '';
+    let path = 'M' + points[0].point;
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i - 1].point;
+      const [toX, toY] = points[i].point;
+      const dx = toX - x, dy = toY - y;
+      // Leave room for the region labels and for captions below a city pin.
+      if (!active && Math.abs(dx) > Math.abs(dy)) {
+        // Bend between the two west-coast labels before arching over the
+        // destination. The control points scale with the span of the leg.
+        const span = Math.min(Math.abs(dx), 2 * Math.min(y, toY));
+        path += 'C' + [x + dx * .035, y - span * .18] + ' ' + [x + dx * .275, y - span * .085] +
+          ' ' + [x + dx * .49, y - span * .235] + 'S' + [toX + dx * .025, toY - span * .46] +
+          ' ' + [toX, toY];
+        continue;
+      }
+      if (points[i - 1].side === 'south' && dy > Math.abs(dx)) {
+        path += 'C' + (x - dy * .67) + ',' + (y + dy * .10) + ' ' +
+          (toX - dy * .5) + ',' + toY + ' ' + toX + ',' + toY;
+        continue;
+      }
+      const bend = (toX > x ? 1 : -1) * .26;
+      const cx = (x + toX) / 2 + (toY - y) * bend;
+      const cy = (y + toY) / 2 - (toX - x) * bend;
+      path += 'Q' + cx + ',' + Math.max(2, cy) + ' ' + toX + ',' + toY;
+    }
+    return path;
+  }
+
+  function stopStroke() {
+    stroke?.cancel();
+    route.removeAttribute('mask');
+  }
+  function updateRoute(animate) {
+    const path = datedRoute || albumRoute();
+    toggle.hidden = !path || filter === 'planned';
+    const visible = !toggle.hidden && check.checked;
+    if (!visible) {
+      stopStroke();
+      route.setAttribute('hidden', '');
+      return;
+    }
+    if (route.getAttribute('d') === path && !route.hasAttribute('hidden')) return;
+    stopStroke();
+    route.removeAttribute('hidden');
+    route.setAttribute('d', path);
+    if (!animate || reduceMotion.matches || !exposure.animate) return;
+    exposure.setAttribute('d', path);
+    route.setAttribute('mask', 'url(#trail-exposure)');
+    stroke = exposure.animate([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }], {
+      duration: 480, easing: 'cubic-bezier(.32,.72,0,1)'
+    });
+    stroke.onfinish = () => route.removeAttribute('mask');
+  }
+  check.checked = false;
+  let pointerToggle = false;
+  toggle.addEventListener('pointerdown', () => { pointerToggle = true; });
+  toggle.addEventListener('keydown', () => { pointerToggle = false; });
+  check.addEventListener('change', () => {
+    updateRoute(pointerToggle);
+    pointerToggle = false;
+  });
+  reduceMotion.addEventListener('change', () => {
+    impression?.cancel();
+    stopStroke();
+  });
 
   function showTrips(next) {
     const list = trips.querySelector('ul');
@@ -387,7 +482,7 @@
           item.hidden = !!filter && item.dataset.status !== filter;
           item.classList.remove('is-highlighted');
         }
-        updateIndex();
+        updateIndex(event.detail > 0);
       });
     }
     legend.hidden = false;
@@ -409,7 +504,15 @@
         (!photo.state || photo.state === place.region));
     }
     groupCities(places, views);
-    offerRoute(places);
+    album = places.filter(place => place.photos.length && place.status === 'visited')
+      .sort((a, b) => photos.indexOf(a.photos[0]) - photos.indexOf(b.photos[0]));
+    totalPhotos = album.reduce((count, place) => count + place.photos.length, 0);
+    booked = places.filter(place => place.status === 'planned').length;
+    datedRoute = routeByMonth(places);
+    if (!datedRoute) {
+      toggle.querySelector('span').textContent = 'Trace album order';
+      check.setAttribute('aria-description', 'Connect photo locations in the order they first appear in the album.');
+    }
     showLegend(places, states);
     showTrips(next);
     updateIndex();

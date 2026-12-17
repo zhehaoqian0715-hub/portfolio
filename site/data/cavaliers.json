@@ -1,0 +1,280 @@
+{
+  "asOf": "2026-12-17T00:33:17Z",
+  "games": [
+    {
+      "at": "2026-12-19T00:30Z",
+      "opponent": "DET",
+      "away": true
+    },
+    {
+      "at": "2026-12-20T23:00Z",
+      "opponent": "UTAH",
+      "away": false
+    },
+    {
+      "at": "2026-12-22T00:00Z",
+      "opponent": "NY",
+      "away": false
+    },
+    {
+      "at": "2026-12-24T00:00Z",
+      "opponent": "WSH",
+      "away": true
+    },
+    {
+      "at": "2026-12-27T23:00Z",
+      "opponent": "WSH",
+      "away": false
+    },
+    {
+      "at": "2026-12-29T01:00Z",
+      "opponent": "BOS",
+      "away": true
+    },
+    {
+      "at": "2026-12-31T20:00Z",
+      "opponent": "LAC",
+      "away": false
+    },
+    {
+      "at": "2027-01-02T18:00Z",
+      "opponent": "CHA",
+      "away": true
+    },
+    {
+      "at": "2027-01-04T00:00Z",
+      "opponent": "HOU",
+      "away": true
+    },
+    {
+      "at": "2027-01-06T00:00Z",
+      "opponent": "TOR",
+      "away": false
+    },
+    {
+      "at": "2027-01-08T00:00Z",
+      "opponent": "ORL",
+      "away": true
+    },
+    {
+      "at": "2027-01-09T22:00Z",
+      "opponent": "DEN",
+      "away": false
+    },
+    {
+      "at": "2027-01-12T01:00Z",
+      "opponent": "MIN",
+      "away": true
+    },
+    {
+      "at": "2027-01-14T00:00Z",
+      "opponent": "ATL",
+      "away": true
+    },
+    {
+      "at": "2027-01-16T01:00Z",
+      "opponent": "MIL",
+      "away": true
+    },
+    {
+      "at": "2027-01-17T01:00Z",
+      "opponent": "MEM",
+      "away": true
+    },
+    {
+      "at": "2027-01-18T17:00Z",
+      "opponent": "DET",
+      "away": false
+    },
+    {
+      "at": "2027-01-22T00:30Z",
+      "opponent": "BKN",
+      "away": true
+    },
+    {
+      "at": "2027-01-24T01:00Z",
+      "opponent": "DAL",
+      "away": true
+    },
+    {
+      "at": "2027-01-26T01:00Z",
+      "opponent": "NO",
+      "away": true
+    },
+    {
+      "at": "2027-01-28T00:00Z",
+      "opponent": "DET",
+      "away": false
+    },
+    {
+      "at": "2027-01-30T00:00Z",
+      "opponent": "TOR",
+      "away": true
+    },
+    {
+      "at": "2027-01-31T00:30Z",
+      "opponent": "NO",
+      "away": false
+    },
+    {
+      "at": "2027-02-02T02:00Z",
+      "opponent": "UTAH",
+      "away": true
+    },
+    {
+      "at": "2027-02-04T02:00Z",
+      "opponent": "PHX",
+      "away": true
+    },
+    {
+      "at": "2027-02-05T03:00Z",
+      "opponent": "POR",
+      "away": true
+    },
+    {
+      "at": "2027-02-07T00:30Z",
+      "opponent": "ORL",
+      "away": false
+    },
+    {
+      "at": "2027-02-10T00:00Z",
+      "opponent": "TOR",
+      "away": false
+    },
+    {
+      "at": "2027-02-11T00:00Z",
+      "opponent": "IND",
+      "away": true
+    },
+    {
+      "at": "2027-02-13T00:30Z",
+      "opponent": "TOR",
+      "away": true
+    },
+    {
+      "at": "2027-02-14T18:00Z",
+      "opponent": "PHX",
+      "away": false
+    },
+    {
+      "at": "2027-02-17T00:00Z",
+      "opponent": "MIL",
+      "away": false
+    },
+    {
+      "at": "2027-02-18T00:00Z",
+      "opponent": "MIL",
+      "away": false
+    },
+    {
+      "at": "2027-02-26T00:00Z",
+      "opponent": "SAC",
+      "away": false
+    },
+    {
+      "at": "2027-02-27T00:30Z",
+      "opponent": "BOS",
+      "away": true
+    },
+    {
+      "at": "2027-03-02T00:00Z",
+      "opponent": "PHI",
+      "away": false
+    },
+    {
+      "at": "2027-03-05T00:00Z",
+      "opponent": "POR",
+      "away": false
+    },
+    {
+      "at": "2027-03-06T22:30Z",
+      "opponent": "ATL",
+      "away": false
+    },
+    {
+      "at": "2027-03-10T01:00Z",
+      "opponent": "DET",
+      "away": true
+    },
+    {
+      "at": "2027-03-12T03:30Z",
+      "opponent": "LAC",
+      "away": true
+    },
+    {
+      "at": "2027-03-13T03:00Z",
+      "opponent": "LAL",
+      "away": true
+    },
+    {
+      "at": "2027-03-14T22:00Z",
+      "opponent": "SAC",
+      "away": true
+    },
+    {
+      "at": "2027-03-17T02:00Z",
+      "opponent": "GS",
+      "away": true
+    },
+    {
+      "at": "2027-03-19T01:00Z",
+      "opponent": "DEN",
+      "away": true
+    },
+    {
+      "at": "2027-03-20T23:30Z",
+      "opponent": "CHI",
+      "away": false
+    },
+    {
+      "at": "2027-03-22T23:00Z",
+      "opponent": "HOU",
+      "away": false
+    },
+    {
+      "at": "2027-03-25T23:00Z",
+      "opponent": "LAL",
+      "away": false
+    },
+    {
+      "at": "2027-03-29T23:00Z",
+      "opponent": "MIA",
+      "away": false
+    },
+    {
+      "at": "2027-03-31T23:30Z",
+      "opponent": "BKN",
+      "away": true
+    },
+    {
+      "at": "2027-04-01T23:00Z",
+      "opponent": "BOS",
+      "away": false
+    },
+    {
+      "at": "2027-04-04T19:00Z",
+      "opponent": "CHA",
+      "away": false
+    },
+    {
+      "at": "2027-04-05T23:00Z",
+      "opponent": "BKN",
+      "away": false
+    },
+    {
+      "at": "2027-04-07T23:30Z",
+      "opponent": "SA",
+      "away": true
+    },
+    {
+      "at": "2027-04-09T23:00Z",
+      "opponent": "IND",
+      "away": true
+    },
+    {
+      "at": "2027-04-11T22:00Z",
+      "opponent": "ATL",
+      "away": false
+    }
+  ]
+}

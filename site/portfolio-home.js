@@ -4,7 +4,6 @@
     const slug = project.caseFile.replace(/\.html$/, '');
     link.className = 'folio-result-print';
     link.dataset.read = '';
-    link.style.setProperty('--print-ink', project.color);
 
     const face = document.createElement('span');
     face.className = 'folio-print-face';
@@ -43,7 +42,6 @@
       const live = row.querySelector('.live-product');
       const heading = document.createElement('div');
       row.classList.add('folio-result-print');
-      row.style.setProperty('--print-ink', project.color);
       link.className = 'case-link';
       link.replaceChildren(title);
       heading.append(link, live);
@@ -58,84 +56,29 @@
     const project = byFile.get(link.getAttribute('href'));
     if (project) addProjectDetails(link, project);
   }
+})();
 
-  // The stack waits for the visitor. Changing a print never starts a timer.
-  const deck = document.querySelector('.prints');
-  const slides = Array.from(deck.querySelectorAll('.print-stack a'));
-  const portrait = deck.querySelector('.portrait-link');
-  const viewer = document.querySelector('.portrait-view');
-  if (typeof viewer.showModal === 'function') {
-    portrait.setAttribute('aria-haspopup', 'dialog');
-    portrait.addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const photo = PhotoData.of(portrait);
-      viewer.querySelector('.frame-meta').textContent = PhotoData.caption(photo);
-      viewer.querySelector('.photo-note').textContent = photo?.note || '';
-      viewer.showModal();
-      shutter(viewer.querySelector('img'));
-    });
-    viewer.addEventListener('click', event => {
-      if (event.target === viewer) viewer.close();
-    });
-  }
-
-  const controls = deck.querySelector('.print-controls');
-  const caption = deck.querySelector('.print-caption');
-  const count = deck.querySelector('.print-count');
-  const pad = n => String(n).padStart(2, '0');
-  let current = 0;
-
-  function updateCaption() {
-    const photo = PhotoData.of(slides[current]);
-    caption.querySelector('.print-label').textContent = photo?.title || '';
-    caption.querySelector('.frame-meta').textContent = PhotoData.caption(photo);
-  }
-  PhotoData.ready.then(updateCaption);
-
-  function show(step) {
-    const focusPrint = slides.includes(document.activeElement);
-    current = (current + step + slides.length) % slides.length;
-    for (const [at, slide] of slides.entries()) {
-      const depth = (at - current + slides.length) % slides.length;
-      slide.dataset.depth = depth;
-      slide.tabIndex = depth ? -1 : 0;
-      if (depth) slide.setAttribute('aria-hidden', 'true');
-      else slide.removeAttribute('aria-hidden');
-    }
-    if (focusPrint) slides[current].focus({ preventScroll: true });
-    updateCaption();
-    shutter(slides[current].querySelector('img'));
-    count.textContent = pad(current + 1) + ' / ' + pad(slides.length);
-  }
-
-  controls.hidden = false;
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('[data-step]');
-    if (button) show(Number(button.dataset.step));
+// The postmark belongs to the sender, even for visitors in another time zone.
+(() => {
+  const mark = document.querySelector('.postmark');
+  const date = mark.querySelector('.postmark-date');
+  const city = mark.getAttribute('aria-label');
+  const month = new Intl.DateTimeFormat('en-US', {
+    month: 'short', year: 'numeric', timeZone: 'America/Chicago'
   });
-  deck.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      show(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-
-  let start;
-  const stack = deck.querySelector('.print-stack');
-  stack.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  stack.addEventListener('touchend', event => {
-    if (!start || event.touches.length) return;
-    const end = event.changedTouches[0];
-    const dx = end.clientX - start.clientX;
-    const dy = end.clientY - start.clientY;
-    start = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
-      if (event.cancelable) event.preventDefault();
-      show(dx < 0 ? 1 : -1);
-    }
-  }, { passive: false });
+  function stamp() {
+    const label = month.format(new Date()).toUpperCase();
+    if (date.textContent === label) return;
+    date.textContent = label;
+    mark.setAttribute('aria-label', city + ' · ' + label);
+  }
+  stamp();
+  window.addEventListener('pageshow', stamp);
+  document.addEventListener('visibilitychange', stamp);
+  // Midnight in Champaign always falls on a UTC hour.
+  function nextHour() {
+    const hour = 3600000;
+    setTimeout(() => { stamp(); nextHour(); }, hour - Date.now() % hour);
+  }
+  nextHour();
 })();

@@ -317,8 +317,8 @@ function bindPhotoViewer(viewer) {
     image.src = frame.href;
     image.alt = frame.querySelector('img').alt;
     const photo = PhotoData.of(frame);
-    title.textContent = photo?.title || image.alt;
-    viewer.querySelector('.frame-meta').textContent = PhotoData.caption(photo);
+    if (photo) PhotoData.renderCaption(title, photo);
+    else title.textContent = image.alt;
     viewer.querySelector('.photo-note').textContent = photo?.note || '';
     shutter(image);
     position.textContent = `${index + 1} of ${frames.length}`;

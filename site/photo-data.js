@@ -1,6 +1,13 @@
 // The maintained files live in data/. A double-click export embeds their exact contents.
 const PhotoData = (() => {
-  async function loadText(name) {
+  // The contact sheet and map share one request and the same offline snapshot.
+  const requests = new Map();
+  function loadText(name) {
+    if (!requests.has(name)) requests.set(name, readText(name));
+    return requests.get(name);
+  }
+
+  async function readText(name) {
     if (location.protocol === 'file:') {
       const snapshot = document.getElementById('offline-' + name);
       return snapshot ? snapshot.textContent : '[]';
@@ -37,40 +44,46 @@ const PhotoData = (() => {
     return [photo.frame, photo.city.trim(), date].filter(Boolean).join(' · ');
   }
 
+  // Keep caption() as plain text for the darkroom print. All galleries and
+  // their viewers share these two lines, including the untitled case.
+  function renderCaption(meta, photo, options) {
+    const title = photo.title?.trim();
+    const info = caption(photo, options);
+    meta.replaceChildren();
+    if (title) {
+      const name = document.createElement('span');
+      name.className = 'frame-title';
+      name.textContent = title;
+      meta.append(name);
+    }
+    const line = document.createElement('span');
+    line.className = 'frame-info';
+    line.textContent = info;
+    meta.append(line);
+    meta.title = [title, info].filter(Boolean).join('\n');
+  }
+
   function label(link, photo, options) {
-    const meta = link.nextElementSibling;
-    link.setAttribute('aria-label', 'Enlarge ' + photo.title);
+    const picked = photo.pick === true && !!link.closest('.photography');
+    const name = photo.title?.trim() || photo.frame;
+    link.classList.toggle('picked', picked);
+    link.setAttribute('aria-label', 'Enlarge ' + name + (picked ? ', selected frame' : ''));
     link.setAttribute('aria-haspopup', 'dialog');
-    meta.textContent = caption(photo, options);
-    meta.title = meta.textContent;
-    if (meta.textContent !== photo.frame && link.closest('.photography')) {
-      const full = document.createElement('span');
-      full.textContent = meta.textContent;
-      meta.dataset.frame = photo.frame;
-      meta.replaceChildren(full);
-    }
-    if (photo.pick === true && link.closest('.photography')) {
-      link.classList.add('picked');
-      link.setAttribute('aria-label', 'Enlarge ' + photo.title + ', selected frame');
-    }
+    renderCaption(link.nextElementSibling, photo, options);
   }
 
   function describe(root) {
     ready.then(photos => {
       const total = root.querySelector('[data-photo-total]');
       if (total && photos.length) total.textContent = 'All ' + photos.length + ' photographs';
-      for (const link of root.querySelectorAll('.photo-frame, .print-stack a')) {
+      for (const link of root.querySelectorAll('.photo-frame')) {
         const photo = of(link);
         if (!photo) continue;
         link.dataset.photoTitle = photo.title;
-        if (link.matches('.photo-frame')) {
-          label(link, photo);
-        } else if (!link.matches('.portrait-link')) {
-          link.setAttribute('aria-label', 'View ' + photo.title + ' in the gallery');
-        }
+        label(link, photo);
       }
     });
   }
 
-  return { ready, load, loadText, of, describe, caption, label };
+  return { ready, load, loadText, of, describe, caption, renderCaption, label };
 })();

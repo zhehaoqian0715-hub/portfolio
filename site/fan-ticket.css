@@ -1,0 +1,666 @@
+/* A ticket tucked into the same album as On repeat. */
+.courtside {
+  margin-top: var(--gap);
+  padding-bottom: clamp(.5rem, 1.4vw, 1.1rem);
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+  container-type: inline-size;
+}
+.courtside-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: clamp(1.45rem, 4.3cqw, 3.2rem);
+}
+.courtside h3 { position: relative; font-size: clamp(1.6rem, 3.45cqw, 2.8rem); font-weight: 785; }
+.courtside .section-frame { margin-top: .26em; font-size: clamp(.68rem, 1.26cqw, .98rem); }
+.ticket-toggle {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: .58rem;
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  font: 640 clamp(1.28rem, 2.5cqw, 1.85rem)/1.15 Caveat, cursive;
+  transform: rotate(-2deg);
+}
+.ticket-toggle span { grid-area: 1/1; justify-self: end; }
+.ticket-toggle svg { width: 1.22em; height: auto; }
+.ticket-toggle[aria-pressed="false"] .flip-return,
+.ticket-toggle[aria-pressed="true"] .flip-forward { visibility: hidden; }
+.ticket-toggle[aria-pressed="true"] svg { transform: scaleX(-1); }
+
+/* The rail, the paper and the note below it share the same edges. */
+.courtside .rafter-honors, .fan-ticket, .courtside-note {
+  width: min(100%, 65rem);
+  margin-inline: auto;
+}
+.courtside .rafter-honors {
+  --flag: 94px;
+  --gold: #f1ce8b;
+  --rod: #cdd6e6;
+  --gutter: clamp(12px, 1.55cqw, 18px);
+  margin-bottom: clamp(2.05rem, 4.3cqw, 3.2rem);
+}
+.honor-rail {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 2px solid var(--rod);
+  padding: 0 var(--gutter) 9px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.honor-rail::-webkit-scrollbar { display: none; }
+.rafter-honors:has(.honor-rail:empty) { visibility: hidden; }
+.honor-rail:empty::before { content: ""; }
+.honor-rail:empty::before, .honor-banner {
+  --thread: calc(12px + var(--drop, 6px));
+  flex: 0 0 var(--flag);
+  aspect-ratio: 94 / 150;
+  margin-top: var(--thread);
+}
+.honor-banner {
+  --cut: calc(var(--flag) * .2);
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  outline-offset: 3px;
+  filter: drop-shadow(0 3px 3px rgb(15 38 98 / 9%));
+}
+.honor-banner::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - .5px);
+  width: 1px;
+  height: var(--thread);
+  background: #aebed8;
+}
+.honor-cloth, .honor-cloth::before {
+  position: absolute;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--cut)), 0 100%);
+}
+.honor-cloth {
+  inset: 0;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 47% 53%;
+  justify-items: center;
+  background: var(--gold);
+  transform: rotate(var(--lean));
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.honor-cloth::before {
+  content: "";
+  inset: 3px 3px 4px;
+  background: var(--accent);
+}
+.honor-cloth::after {
+  content: "";
+  position: absolute;
+  top: 47%;
+  width: 51%;
+  height: 1px;
+  background: rgb(255 255 255 / 85%);
+}
+.honor-cloth b {
+  position: relative;
+  align-self: end;
+  margin-bottom: calc(var(--flag) * .115);
+  font: 800 calc(var(--flag) * .33)/1 Manrope, sans-serif;
+  letter-spacing: -.045em;
+}
+.honor-cloth b.compact { font-size: calc(var(--flag) * .256); }
+.honor-cloth > span {
+  position: relative;
+  align-self: start;
+  margin-top: calc(var(--flag) * .12);
+  width: 9.2em;
+  font: 500 9.5px/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+}
+.honor-cloth .wide { font-size: 9px; letter-spacing: .075em; }
+.honor-cloth .long {
+  width: 10.4em;
+  font-size: 9px;
+  letter-spacing: .04em;
+  transform: scaleX(.83);
+}
+.honor-detail {
+  position: relative;
+  height: 1.9rem;
+  pointer-events: none;
+}
+.honor-detail span {
+  position: absolute;
+  width: max-content;
+  max-width: 100%;
+  padding: .27rem .55rem;
+  border-radius: 3px;
+  color: var(--accent-hover);
+  background: var(--surface);
+  font: 500 clamp(.625rem, 1.05cqw, .72rem)/1.45 var(--mono);
+}
+.rafter-honors figcaption {
+  color: var(--quiet);
+  font: 500 clamp(.625rem, 1.04cqw, .72rem)/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-align: right;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .honor-banner.is-shown .honor-cloth {
+    animation: honor-sway 600ms cubic-bezier(.42, 0, .44, 1);
+  }
+  @keyframes honor-sway {
+    28% { transform: rotate(-2deg); }
+    65% { transform: rotate(1.65deg); }
+    100% { transform: rotate(var(--lean)); }
+  }
+}
+@media (max-width: 1099px) {
+  .courtside .rafter-honors { --flag: 76px; }
+  .honor-cloth > span { font-size: 9px; transform: scaleX(.93); }
+  .honor-cloth .wide { transform: scaleX(.77); }
+  .honor-cloth .long { transform: scaleX(.66); }
+}
+@media (max-width: 767px) {
+  .courtside .rafter-honors { --flag: 84px; --gutter: 12px; }
+  .honor-rail {
+    --left: #000;
+    --right: #000;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    mask-image: linear-gradient(to right, var(--left), black 24px, black calc(100% - 24px), var(--right));
+  }
+  .honor-rail.fade-left { --left: transparent; }
+  .honor-rail.fade-right { --right: transparent; }
+  .honor-banner { scroll-snap-align: center; }
+  .honor-cloth > span { transform: none; }
+  .honor-cloth .wide { transform: scaleX(.87); }
+  .honor-cloth .long { transform: scaleX(.74); }
+}
+
+.fan-ticket {
+  --wine: #730039;
+  --stock: #fff;
+  --stub-paper: #f3f7ff;
+  --hand: Caveat, cursive;
+  --notch: transparent 1.16cqw, #000 calc(1.16cqw + .6px);
+  position: relative;
+  container-type: inline-size;
+}
+.courtside.ready .fan-ticket { cursor: pointer; touch-action: manipulation; }
+.ticket-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 78fr) minmax(0, 22fr);
+  transform: rotate(-1.95deg);
+}
+.ticket-leaf {
+  position: relative;
+  min-width: 0;
+  perspective: 240cqw;
+}
+.ticket-shadow {
+  position: absolute;
+  inset: auto 3% -5%;
+  height: 10%;
+  border-radius: 50%;
+  opacity: 0;
+  background: rgb(11 26 64 / 24%);
+  filter: blur(1.45cqw);
+  pointer-events: none;
+}
+.ticket-sheet {
+  display: grid;
+  transform-style: preserve-3d;
+}
+.ticket-face, .ticket-stub {
+  display: grid;
+  min-width: 0;
+  filter: drop-shadow(0 1px 1px rgb(16 21 34 / 12%)) drop-shadow(0 12px 11px rgb(16 21 34 / 9%));
+}
+.ticket-face {
+  position: relative;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.ticket-face + .ticket-face { margin-top: 1.5rem; }
+.ticket-reverse { display: none; }
+/* The print and no-script layouts show both faces. */
+@media screen {
+  .courtside.ready .ticket-face { grid-area: 1 / 1; margin: 0; }
+  .courtside.ready #ticket-back,
+  .courtside.is-back .ticket-sheet { transform: rotateY(180deg); }
+  .courtside.ready .ticket-reverse { display: grid; }
+  .courtside:not(.is-back) .ticket-reverse { opacity: 0; }
+}
+@media (min-width: 701px) {
+  .courtside:not(.ready) .ticket-stub { max-height: 30cqw; }
+}
+@media print {
+  .ticket-toggle { display: none; }
+  .ticket-stub { max-height: 30cqw; }
+}
+
+.ticket-print {
+  position: relative;
+  display: grid;
+  grid-template-columns: 27% 73%;
+  color: var(--ink);
+  background: var(--stock);
+  mask:
+    radial-gradient(circle at 100% 0, var(--notch)),
+    radial-gradient(circle at 100% 100%, var(--notch));
+  mask-composite: intersect;
+}
+.ticket-print::after {
+  content: "";
+  position: absolute;
+  inset: 5% 0 5% auto;
+  border-right: 1px dashed #bac5d8;
+}
+.ball-print { position: relative; overflow: hidden; background: var(--accent); color: white; }
+.ball-print svg {
+  position: absolute;
+  width: 138%;
+  top: 50%;
+  left: 40%;
+  transform: translate(-50%, -50%) rotate(-22deg);
+  stroke-width: 1;
+}
+.fan-story { align-self: center; padding: 2.5cqw 4.15cqw; }
+.ticket-meta {
+  display: block;
+  font: 500 1.4cqw/1.25 var(--mono);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+.fan-story > .ticket-meta { color: var(--accent); }
+.fan-story strong {
+  display: block;
+  font: 790 4.65cqw/1.15 Manrope, sans-serif;
+  letter-spacing: -.04em;
+  margin: 1.58cqw 0 .6cqw;
+}
+.fan-answer {
+  display: inline-block;
+  color: var(--accent);
+  font: 550 3.76cqw/1.24 var(--hand);
+  transform: rotate(-1.3deg);
+}
+.fan-now {
+  display: flex;
+  align-items: center;
+  gap: 1.05cqw;
+  margin-top: 2.3cqw;
+  color: var(--ink);
+  font: 720 1.75cqw/1.35 Manrope, sans-serif;
+}
+.fan-now img { width: 4.25cqw; height: auto; }
+.fan-now .ticket-meta { color: var(--quiet); font-size: 1.15cqw; }
+.next-game {
+  display: block;
+  margin-top: .32em;
+  min-height: 1.3em;
+  font: 500 max(10px, 1.24cqw)/1.3 var(--mono);
+  letter-spacing: -.025em;
+  color: var(--muted);
+}
+.fan-now svg { margin-left: auto; width: 14.8cqw; fill: currentColor; stroke: none; }
+
+/* A framed jersey back for each stop, with the hem tucked behind the mat. */
+.fan-history { grid-column: 1 / -1; align-self: center; padding: 1.9cqw 2.45cqw; }
+.fan-stops {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fan-stops button {
+  display: block;
+  width: 100%;
+  background: none;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.fan-stops button:disabled { cursor: default; }
+.fan-stops :is(.is-current, :focus-visible) :is(time, strong) { color: var(--accent); }
+.fan-stops .is-current .jersey-frame { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fan-stops button:focus-visible { outline-offset: 1px; }
+.fan-stops button:focus-visible .jersey-frame { outline: none; }
+.jersey-frame {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 11.3cqw;
+  height: 13.93cqw;
+  margin-inline: auto;
+  background: #f5f2e9;
+  border: .46cqw solid;
+  border-color: #434244 #242326 #18181a #333235;
+  box-shadow: 0 1px 1px rgb(27 20 13 / 23%), .1cqw .32cqw .55cqw rgb(27 20 13 / 16%);
+}
+.jersey-frame img {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: none;
+  height: 123%;
+  clip-path: inset(0 0 30%);
+  mix-blend-mode: multiply;
+}
+.jersey-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(123deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 4%) 35%, transparent 36%);
+  box-shadow: inset 0 0 0 1px #c9bb9f, inset .12cqw .2cqw .4cqw rgb(43 33 19 / 22%);
+}
+.fan-stops time {
+  display: flex;
+  align-items: center;
+  gap: .8cqw;
+  margin-block: 1.12cqw .33cqw;
+  font: 500 1.39cqw/1.3 var(--mono);
+  color: var(--quiet);
+}
+.fan-stops time::before, .fan-stops time::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.fan-stops li:first-child time::before, .fan-stops li:last-child time::after { visibility: hidden; }
+.fan-stops strong { display: block; font: 740 1.79cqw/1.3 Manrope, sans-serif; letter-spacing: -.02em; }
+.fan-history p {
+  color: var(--accent);
+  text-align: center;
+  font: 550 2.94cqw/1.14 var(--hand);
+  margin: 1.04cqw 0 0;
+  transform: rotate(-.55deg);
+}
+
+/* The portrait stays on the fixed stub. The reverse covers the print. */
+.ticket-stub {
+  position: relative;
+  isolation: isolate;
+}
+.ticket-pass, .ticket-reverse {
+  grid-area: 1 / 1;
+  background: var(--stub-paper);
+  text-align: center;
+  mask:
+    radial-gradient(circle at 0 0, var(--notch)),
+    radial-gradient(circle at 0 100%, var(--notch)),
+    radial-gradient(circle at 100% 50%, transparent .34cqw, #000 calc(.34cqw + .5px)) 0 0 / 100% 6.25%;
+  mask-composite: intersect;
+}
+.ticket-pass {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.player-photo { position: relative; overflow: hidden; background: var(--stub-paper); }
+.player-photo img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 96%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.player-name {
+  padding: 1.28cqw 0 1.55cqw;
+  background: var(--wine);
+  color: white;
+}
+.player-name b {
+  display: block;
+  font: 800 5.1cqw/1 "Manrope Static", Manrope, sans-serif;
+  letter-spacing: -.04em;
+  transform: skewX(-8deg);
+}
+.player-name .ticket-meta { margin-top: .45cqw; color: var(--stub-paper); font-size: 1.28cqw; }
+.ticket-reverse {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--accent);
+}
+.ticket-reset {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: start end;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  outline-offset: -4px;
+}
+.ticket-reset svg { stroke-width: 1.65; stroke-linecap: round; }
+.ticket-reset:is(:hover,:focus-visible) { color: var(--accent); }
+.ticket-numbers, #ticket-stat {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-rows: 26% 38% 36%;
+  height: 100%;
+  place-items: center;
+}
+.ticket-numbers .ticket-meta, #ticket-stat .ticket-meta { font-size: max(10px, 1.22cqw); }
+.shirt-numbers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6cqw;
+  font: 800 7.8cqw/1 "Manrope Static", Manrope, sans-serif;
+  letter-spacing: -.04em;
+}
+.shirt-numbers b:first-child { -webkit-text-stroke: .19cqw currentColor; -webkit-text-fill-color: var(--stub-paper); }
+.shirt-numbers svg { width: 3.4cqw; stroke-width: 2.4; }
+.choose-jersey {
+  display: flex;
+  align-items: center;
+  gap: .45cqw;
+  font: 600 2.66cqw/1.2 var(--hand);
+  transform: rotate(-5deg);
+}
+.choose-jersey svg { width: 2.7cqw; }
+#ticket-stat:empty, .ticket-numbers:has(+ #ticket-stat:not(:empty)) { display: none; }
+#ticket-stat b {
+  font: 800 6.2cqw/1 "Manrope Static", Manrope, sans-serif;
+  letter-spacing: -.04em;
+}
+#ticket-stat b.long-stat { font-size: 5.2cqw; }
+#ticket-stat p {
+  align-self: start;
+  margin: .88cqw 1.1cqw 0;
+  text-wrap: balance;
+  color: var(--ink);
+  font: 630 max(11px, 1.41cqw)/1.34 Manrope, sans-serif;
+}
+/* Theo’s note and the interview excerpts stay still when the ticket turns. */
+.courtside-note {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6cqw, 4.5rem);
+  margin-top: clamp(2.5rem, 5.5cqw, 4rem);
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+}
+.fan-note h4 {
+  margin: 0 0 .6rem;
+  color: var(--accent);
+  font: 600 clamp(1.85rem, 3cqw, 2.25rem)/1.1 Caveat, cursive;
+}
+.fan-note p {
+  margin: 0;
+  font-size: clamp(1rem, 1.46cqw, 1.15rem);
+  line-height: 1.55;
+  letter-spacing: -.012em;
+  font-weight: 485;
+}
+.fan-note p + p { margin-top: .65rem; text-wrap: balance; }
+.harden-quotes {
+  display: grid;
+  gap: 1.2rem;
+  padding-left: clamp(1.75rem, 3.9cqw, 3rem);
+  border-left: 1px dashed var(--line);
+}
+.harden-quotes blockquote {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.8cqw, 1.28rem);
+  font-weight: 680;
+  line-height: 1.35;
+  letter-spacing: -.024em;
+  text-wrap: balance;
+}
+.harden-quotes a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .8rem;
+  min-height: 2rem;
+  padding-block: .35rem;
+  color: var(--quiet);
+  font-size: .875rem;
+  font-weight: 500;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.quote-source {
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  color: var(--accent);
+  font: 500 .78rem/1.5 var(--mono);
+  white-space: nowrap;
+}
+.harden-quotes a:is(:hover, :focus-visible) .quote-source {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+.shot-line { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.shot-sequence { width: min(36%, 10.125rem); height: auto; color: var(--quiet); }
+.shot-sequence circle { color: var(--accent); }
+/* Direct links can show the landscape ticket above the note on taller displays. */
+@media (min-width: 701px) and (min-height: 44rem) {
+  .courtside-note { scroll-margin-top: calc(var(--nav-height) + min(34cqw, 22rem) + 2rem); }
+}
+@container (max-width: 49rem) {
+  .courtside-note { grid-template-columns: 1fr; max-width: 36rem; gap: 1.5rem; }
+  .harden-quotes {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--line);
+  }
+  .harden-quotes a { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .courtside .rafter-honors, .fan-ticket, .courtside-note { width: min(100%, 30rem); }
+  .fan-ticket {
+    --notch: transparent 2.4cqw, #000 calc(2.4cqw + .6px);
+  }
+  .ticket-stage { grid-template-columns: 100%; grid-template-rows: auto 33cqw; transform: rotate(-1.55deg); }
+  .ticket-print {
+    grid-template-columns: 100%;
+    min-height: 61cqw;
+    mask:
+      radial-gradient(circle at 0 100%, var(--notch)),
+      radial-gradient(circle at 100% 100%, var(--notch));
+    mask-composite: intersect;
+  }
+  .ticket-print::after { inset: auto 3% 0; border-right: 0; border-bottom: 1px dashed #bac5d8; }
+  .ball-print { display: none; }
+  .fan-story { padding: 4cqw 6.1cqw; }
+  .fan-story > .ticket-meta { font-size: 3.35cqw; }
+  .fan-story strong { font-size: 8.55cqw; margin: 3cqw 0 1.45cqw; }
+  .fan-answer { font-size: 6.93cqw; }
+  .fan-now { gap: 2.4cqw; margin-top: 4.3cqw; font-size: 3.95cqw; }
+  .fan-now img { width: 9.5cqw; }
+  .fan-now .ticket-meta { font-size: 2.75cqw; }
+  .next-game { font-size: max(10px, 3cqw); }
+  .fan-now svg { width: 21cqw; }
+  .ticket-leaf { perspective: 320cqw; }
+  .fan-history { padding: 3.8cqw 2.4cqw; }
+  .jersey-frame { width: 16.4cqw; height: 21.3cqw; border-width: .78cqw; }
+  .fan-stops time { margin-block: 2.55cqw .8cqw; font-size: 3.08cqw; }
+  .fan-stops strong { font-size: 3.42cqw; }
+  .fan-history p { font-size: 5.72cqw; line-height: 1; margin-top: 4.2cqw; }
+  .fan-history p span { display: block; }
+  .ticket-pass { grid-template-columns: 43% 57%; grid-template-rows: 100%; }
+  .ticket-pass, .ticket-reverse {
+    mask:
+      radial-gradient(circle at 0 0, var(--notch)),
+      radial-gradient(circle at 100% 0, var(--notch)),
+      radial-gradient(circle at 50% 100%, transparent .65cqw, #000 calc(.65cqw + .5px)) 0 0 / 4% 100%;
+    mask-composite: intersect;
+  }
+  .ticket-numbers, #ticket-stat {
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 44% 56%;
+  }
+  .shirt-numbers, #ticket-stat b {
+    grid-area: 1/1/3;
+    font-size: 15cqw;
+  }
+  .shirt-numbers b:first-child { -webkit-text-stroke-width: .46cqw; }
+  .shirt-numbers svg { width: 6.3cqw; }
+  .ticket-numbers .ticket-meta, #ticket-stat .ticket-meta {
+    align-self: end;
+    font-size: 3.15cqw;
+    margin-bottom: 1.5cqw;
+  }
+  .choose-jersey { align-self: start; gap: 1.2cqw; font-size: 6.5cqw; }
+  .choose-jersey svg { width: 6cqw; transform: rotate(65deg); }
+  #ticket-stat b.long-stat { font-size: 11.8cqw; }
+  #ticket-stat .ticket-meta { margin-bottom: 4cqw; }
+  #ticket-stat p { margin: -2.6cqw 3cqw 0; font-size: max(11px, 3.55cqw); }
+  .player-name { display: grid; align-content: center; padding: 0; }
+  .player-name b { font-size: 13cqw; }
+  .player-name .ticket-meta { font-size: 3.2cqw; margin-top: 1.1cqw; }
+}
+/* Only the paper tilts, leaving the click area and the photo in place. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ticket-leaf { transition: transform 180ms var(--ease); }
+  .courtside.ready .ticket-face::after {
+    content: "";
+    position: absolute;
+    inset: auto auto 0 0;
+    width: 3.6cqw;
+    aspect-ratio: 1;
+    pointer-events: none;
+    transform-origin: bottom left;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    background: linear-gradient(135deg, #cad7f0 12%, #f3f7ff 45%, #bdcde9 50%, var(--paper) 51%);
+    transform: scale(.96);
+    opacity: 0;
+    transition: transform 160ms var(--ease), opacity 135ms var(--ease);
+  }
+  .courtside.ready:not(.is-back) .ticket-stage:hover .ticket-face::after,
+  .courtside.ready:has(.ticket-toggle:hover) .ticket-face::after { transform: scale(1); opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ticket-toggle:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: .17em; }
+}
+@media (forced-colors: active) {
+  .shirt-numbers b:first-child { -webkit-text-stroke: 0; -webkit-text-fill-color: currentColor; }
+}

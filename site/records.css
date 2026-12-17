@@ -1,0 +1,214 @@
+.records {
+  margin-top: var(--gap);
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+  container-type: inline-size;
+}
+.records h3 { font-size: clamp(1.6rem, 3.45cqw, 2.8rem); font-weight: 785; }
+.records .section-frame { margin-top: .26em; font-size: clamp(.68rem, 1.26cqw, .98rem); }
+.records a, .album-name, .artist { display: block; }
+.artist { color: var(--quiet); font: 450 clamp(.8rem, 1.58cqw, 1.2rem)/1.4 var(--mono); margin-top: .26rem; }
+
+/* The original set of release links remains usable without the carousel. */
+.records:not(.on-shelf) ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(42%, 12rem), 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 2rem;
+}
+.records:not(.on-shelf) img { width: 100%; height: auto; margin-bottom: .8rem; }
+.records:not(.on-shelf) .artist { font-size: .82rem; }
+.records:not(.on-shelf) .album-name { font-weight: 700; }
+
+.on-shelf {
+  --size: 25.4cqw;
+  --plinth: max(4.9cqw, 1.95rem);
+}
+.on-shelf #record-rack {
+  position: relative;
+  isolation: isolate;
+  margin-top: 1.5cqw;
+  height: calc(var(--size) * 1.23);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.on-shelf #record-rack::before, .on-shelf #record-rack::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.on-shelf #record-rack::before {
+  right: 7%;
+  top: -2%;
+  width: 17%;
+  aspect-ratio: 560 / 200;
+  background: url("assets/records/pull.webp") center / contain no-repeat;
+}
+.on-shelf #record-rack::after {
+  z-index: -1;
+  left: -1.5%;
+  width: 103%;
+  height: var(--plinth);
+  top: calc(100% - var(--plinth) * .27);
+  background: url("assets/records/ledge.webp") center / 100% 100% no-repeat;
+  opacity: .68;
+}
+.on-shelf button {
+  padding: 0;
+  background: none;
+  border: none;
+  appearance: none;
+  color: var(--accent);
+}
+/* The front and back copies share one decoded cover. Switching layers
+   leaves every other sleeve in its slot and avoids a z-index jump. */
+.on-shelf [role="radio"] {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+  --at: 0cqw;
+  --scale: .82;
+  --layer: 5;
+  --tilt: 38deg;
+  --approach: -18%;
+}
+.on-shelf [role="radio"]:focus-visible { outline: none; }
+.on-shelf [role="radio"]:focus-visible .record-front {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+.on-shelf [data-slot="1"], .on-shelf [data-slot="2"],
+.on-shelf [data-slot="3"], .on-shelf [data-slot="4"] {
+  --tilt: -38deg;
+  --approach: 18%;
+}
+.on-shelf [data-slot="-5"] { --at: -41.9cqw; --scale: .68; --layer: 1; }
+.on-shelf [data-slot="-4"] { --at: -34.4cqw; --scale: .71; --layer: 2; }
+.on-shelf [data-slot="-3"] { --at: -26.7cqw; --scale: .74; --layer: 3; }
+.on-shelf [data-slot="-2"] { --at: -17.9cqw; --scale: .77; --layer: 4; }
+.on-shelf [data-slot="-1"] { --at: -11.3cqw; --scale: .79; }
+.on-shelf [data-slot="1"] { --at: 17.1cqw; --scale: .79; }
+.on-shelf [data-slot="2"] { --at: 25.7cqw; --scale: .76; --layer: 4; }
+.on-shelf [data-slot="3"] { --at: 34.1cqw; --scale: .72; --layer: 3; }
+.on-shelf [data-slot="4"] { --at: 41.9cqw; --scale: .68; --layer: 2; }
+.record-back, .record-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #edf1f9;
+  transform-origin: center bottom;
+  box-shadow: 0 1px 3px #13182d30, 0 8px 16px -12px #0b0f1b65;
+  -webkit-user-drag: none;
+}
+.record-back {
+  z-index: var(--layer);
+  pointer-events: auto;
+  transform: translate3d(var(--at), -3.4%, 0) perspective(136cqw) rotateY(var(--tilt)) scale(var(--scale));
+}
+[aria-checked="true"] .record-back,
+[data-slot="hidden"] .record-back { opacity: 0; pointer-events: none; }
+.record-front {
+  z-index: 7;
+  opacity: 0;
+  transform: translate3d(var(--approach), -2.4%, 0) scale(.94);
+  box-shadow: 0 1px 2px #1b223329, 0 14px 28px -12px #0a0f2352;
+}
+[aria-checked="true"] .record-front {
+  z-index: 8;
+  pointer-events: auto;
+  cursor: grab;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.on-shelf [role="radio"]::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  z-index: 0;
+  background: url("assets/records/vinyl.webp") center / contain no-repeat;
+  /* Rest just inside the sleeve, so the first movement is visible. */
+  transform: translate3d(9%, -10%, 0) rotate(-14deg);
+  visibility: hidden;
+}
+.on-shelf [aria-checked="true"]::before {
+  visibility: visible;
+  transform: translate3d(39%, -37%, 0) rotate(10deg);
+}
+.record-controls {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 31cqw) 3rem;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 6.1cqw;
+}
+.record-controls button { display: grid; place-items: center; min-height: 48px; }
+.record-controls [data-step="-1"] svg { transform: rotate(180deg); }
+.record-controls button svg { width: clamp(26px, 3.3cqw, 40px); height: auto; stroke-width: 1.1; }
+.record-info .album-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.125rem, 2.68cqw, 2rem);
+  font-weight: 770;
+  letter-spacing: -.035em;
+  line-height: 1.23;
+}
+.record-info .album-name svg { flex: none; width: .8em; height: .8em; margin-left: .25em; color: var(--accent); }
+.record-count {
+  position: absolute;
+  bottom: .45rem;
+  right: 0;
+  color: var(--quiet);
+  font: 500 clamp(.78rem, 1.42cqw, 1.05rem)/1.3 var(--mono);
+}
+
+@media (max-width: 760px) {
+  .on-shelf { --size: min(46cqw, 15rem); margin-top: 2rem; }
+  .on-shelf #record-rack { margin-top: 2rem; }
+  .on-shelf #record-rack::before { width: clamp(104px, 25%, 150px); right: 0; top: -2.25rem; }
+  .on-shelf [role="radio"] { --tilt: 13deg; }
+  .on-shelf [data-slot="1"], .on-shelf [data-slot="2"] { --tilt: -13deg; }
+  .on-shelf [data-slot="-2"] { --at: -34cqw; --scale: .65; }
+  .on-shelf [data-slot="-1"] { --at: -19cqw; --scale: .78; }
+  .on-shelf [data-slot="1"] { --at: 19cqw; --scale: .78; }
+  .on-shelf [data-slot="2"] { --at: 34cqw; --scale: .65; }
+  .record-controls { margin-top: 1.9rem; grid-template-columns: 3rem minmax(0, 18rem) 3rem; }
+  .record-info { display: grid; place-items: center; min-height: 4.55rem; }
+  .record-info .album-name { font-size: clamp(1rem, 5.45cqw, 1.35rem); }
+  .record-count { position: static; grid-column: 2; margin-top: .35rem; font-size: .7rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .record-info a:hover { color: var(--accent); }
+  .record-controls button:hover { color: var(--accent-hover); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .on-shelf .record-front { transition: translate 180ms var(--ease); }
+  /* Tuck in first, trade sleeves, then draw the next LP out. Each
+     transition can reverse in flight, including during its delay. */
+  .turning .record-back { transition: transform 270ms var(--ease), opacity 145ms var(--ease); }
+  .turning .record-front {
+    transition: transform 245ms var(--ease), opacity 110ms 90ms ease, translate 180ms var(--ease);
+  }
+  .turning [aria-checked="true"] .record-front {
+    transition: transform 290ms 45ms cubic-bezier(.32,.72,0,1), opacity 90ms 55ms var(--ease), translate 180ms var(--ease);
+  }
+  .on-shelf .dragging .record-front { transition-property: transform, opacity; }
+  .turning [role="radio"]::before { transition: transform 155ms ease-out, visibility 0s 155ms; }
+  .turning [aria-checked="true"]::before {
+    transition: transform 295ms 175ms ease-out;
+  }
+  .record-controls button { transition: transform 160ms var(--ease); }
+  .record-controls button:active:not(:focus-visible) { transform: scale(.97); transition-duration: 100ms; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .on-shelf .record-back { transition: translate 180ms var(--ease); }
+  .on-shelf.turning .record-back { transition: transform 270ms var(--ease), opacity 145ms var(--ease), translate 180ms var(--ease); }
+  .on-shelf [aria-checked="false"]:hover .record-back { translate: 0 -6%; }
+  .on-shelf #record-rack.dragging, .on-shelf #record-rack.dragging img { cursor: grabbing; }
+}

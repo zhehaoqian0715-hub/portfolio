@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Local artboard. Capture a 1200 × 630 viewport at 1x once the fonts and images have loaded.
+     Default → assets/share/zhehao-qian.jpg.  #photography → assets/share/photography.jpg. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Zhehao Qian · Share cards</title>
+<link rel="stylesheet" href="../site/style.css">
+<link rel="stylesheet" href="../site/darkroom.css">
+<style>
+  body { margin: 0; }
+  .artboard {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background: #eef2f9;
+  }
+  #photography { display: none; }
+  #photography:target { display: block; }
+  #photography:target + #home { display: none; }
+  .mark { position: absolute; left: 62px; top: 51px; width: 69px; }
+  .darkroom-name { --u: .86px; left: 48px; top: 154px; }
+  .darkroom-name span:first-child { -webkit-text-stroke-width: 2px; }
+  .darkroom-theo { left: 547px; width: 609px; }
+  .signature { position: absolute; left: 60px; bottom: 68px; color: var(--accent); font: 700 37px/1.1 Caveat; }
+  .sheet {
+    position: absolute;
+    padding: 17px 20px 21px;
+    background: #fff;
+    box-shadow: 0 38px 65px -31px rgb(16 19 26 / 35%);
+    transform-origin: top left;
+    transform: rotate(-8deg);
+    font: 500 13px/1.45 var(--mono);
+    letter-spacing: .085em;
+    color: var(--quiet);
+  }
+  #home .sheet { top: 105px; left: 626px; }
+  .row {
+    display: flex;
+    position: relative;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 16px 12px;
+    background: #eef2fa;
+  }
+  .row::before, .row::after {
+    content: "";
+    position: absolute;
+    inset-inline: 12px;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, #d0d8e8 0 10px,transparent 10px 19px);
+  }
+  .row::before { top: 6px; }
+  .row::after { bottom: 6px; }
+  .frame { position: relative; }
+  .frame img { width: 158px; max-width: none; height: 109px; object-fit: cover; margin-top: 4px; }
+  #photography h1 {
+    margin: 0;
+    position: absolute;
+    left: 58px;
+    top: 44px;
+    color: var(--accent);
+    font: 800 112px/1 Manrope;
+    letter-spacing: -.065em;
+  }
+  #photography .credit { position: absolute; top: 86px; right: 66px; font: 700 46px/1 Caveat; color: var(--accent); }
+  #photography .sheet { left: -22px; top: 251px; transform: rotate(-4deg); padding: 27px 50px; font-size: 17px; }
+  #photography .row { gap: 14px; padding: 23px 15px; }
+  #photography .frame img { width: 302px; height: 219px; margin-top: 7px; }
+  .chosen::after {
+    content: "";
+    position: absolute;
+    inset: 4% -7% -6%;
+    background: url("../site/assets/pick.svg") center / 100% 100% no-repeat;
+    transform: rotate(-3deg);
+  }
+</style>
+</head>
+<body>
+<section class="artboard" id="photography">
+  <h1>Photography</h1>
+  <span class="credit">Zhehao Qian</span>
+  <div class="sheet" data-sheet="breaking-wave larry-cornfield joya-matcha-break cross-braced-tower"></div>
+</section>
+<section class="artboard" id="home">
+  <img class="mark" src="../site/assets/zq.svg" alt="ZQ">
+  <div class="darkroom-name"><span>ZHEHAO</span><span>QIAN</span></div>
+  <div class="signature">camera · long walk · Jay Chou</div>
+  <div class="sheet" data-sheet="evans-ivy-side-by-side gull-on-the-seawall larry-cornfield palms-at-dusk,joya-matcha-break into-the-fog breaking-wave cross-braced-tower,desert-walk between-the-towers evans-ivy-ferris-wheel joya-at-the-observatory"></div>
+  <img class="darkroom-theo" src="../site/assets/hero/theo-cutout@2x.webp" alt="Theo holding his camera">
+  <svg width="0" height="0" aria-hidden="true">
+    <filter id="theo-lens" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceGraphic" x=".12" y=".28" width=".22" height=".16" result="lens">
+        <feFuncA type="linear" slope="2.3" intercept="-.15"/>
+      </feComponentTransfer>
+      <feComposite in="lens" in2="SourceGraphic" operator="over"/>
+    </filter>
+  </svg>
+</section>
+<script type="module">
+const photos = await fetch('../site/data/photos.json').then(r => r.json());
+const sheet = document.querySelector(location.hash === '#photography' ? '#photography .sheet' : '#home .sheet');
+sheet.textContent = 'ZQ 400 — ROLL 01 — ' + photos.length + ' EXPOSURES';
+for (const line of sheet.dataset.sheet.split(',')) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  for (const key of line.split(' ')) {
+    const i = photos.findIndex(p => p.file === key + '.jpg');
+    const photo = photos[i];
+    const frame = document.createElement('div');
+    frame.className = key === 'larry-cornfield' ? 'frame chosen' : 'frame';
+    frame.textContent = 'No. ' + String(i + 1).padStart(2, '0');
+    const image = new Image();
+    image.src = '../site/assets/photography/previews/' + photo.file;
+    image.alt = photo.title;
+    frame.append(image);
+    row.append(frame);
+  }
+  sheet.append(row);
+}
+</script>
+</body>
+</html>

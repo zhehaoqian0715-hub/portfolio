@@ -7,34 +7,52 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zhehao Qian | Life and work">
 <meta property="og:description" content="Zhehao (Theo) Qian in Champaign, Illinois. Photography, favorite records, products I’ve built, and work in financial and business analytics.">
-<meta property="og:url" content="https://example.com/">
-<meta property="og:image" content="https://example.com/assets/zhehao-qian.jpg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="1920">
-<meta property="og:image:alt" content="Zhehao Qian holding his camera with the Hollywood Hills in the background.">
+<link rel="canonical" href="https://zhehaoqian.space/">
+<meta property="og:url" content="https://zhehaoqian.space/">
+<meta property="og:image" content="https://zhehaoqian.space/assets/share/zhehao-qian.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zhehao Qian holding his camera against a contact sheet of his photographs.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fafcff">
+<meta name="twitter:image" content="https://zhehaoqian.space/assets/share/zhehao-qian.jpg">
+<meta name="twitter:image:alt" content="Zhehao Qian holding his camera against a contact sheet of his photographs.">
+<meta name="theme-color" content="#eef2f9">
+<link rel="preload" as="image" href="assets/hero/theo-cutout.webp?v=2" imagesrcset="assets/hero/theo-cutout.webp?v=2 1x, assets/hero/theo-cutout@2x.webp?v=2 2x" fetchpriority="high">
+<link rel="preload" as="font" href="assets/fonts/manrope-extrabold-static.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/zq.svg" type="image/svg+xml">
 <title>Zhehao Qian | Life and work</title>
 <link rel="stylesheet" href="style.css?v=21">
 <link rel="stylesheet" href="editorial.css?v=11">
 <link rel="stylesheet" href="interaction.css?v=9">
-<link rel="stylesheet" href="studies.css?v=2">
-<link rel="stylesheet" href="photography.css?v=22">
-<link rel="stylesheet" href="portfolio-home.css?v=22">
-<script src="photo-data.js?v=4" defer></script>
-<script src="interaction.js?v=21" defer></script>
-<script src="portfolio-home.js?v=21" defer></script>
-<link rel="stylesheet" href="photo-map.css?v=7">
+<link rel="stylesheet" href="studies.css?v=3">
+<link rel="stylesheet" href="photography.css?v=23">
+<link rel="stylesheet" href="portfolio-home.css?v=27">
+<link rel="stylesheet" href="records.css?v=2">
+<link rel="stylesheet" href="fan-ticket.css?v=8">
+<script src="records.js?v=2" defer></script>
+<link rel="stylesheet" href="darkroom.css?v=2">
+<script src="photo-data.js?v=6" defer></script>
+<script src="interaction.js?v=22" defer></script>
+<script src="portfolio-home.js?v=28" defer></script>
+<script src="fan-ticket.js?v=5" defer></script>
+<script src="cavaliers.js?v=2" defer></script>
+<link rel="stylesheet" href="photo-map.css?v=10">
 <script src="places.js?v=2" defer></script>
-<script src="photo-map.js?v=7" defer></script>
-<script src="case-reader.js?v=21" defer></script>
+<script src="darkroom.js?v=2" defer></script>
+<script src="photo-map.js?v=9" defer></script>
+<script src="case-reader.js?v=24" defer></script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<header class="folio-masthead">
+<header class="folio-masthead over-table">
   <a class="folio-monogram" href="#about" aria-label="Zhehao Qian home">
     <img src="assets/zq.svg" width="69" height="44" alt="ZQ">
+    <span class="frame-counter" aria-hidden="true" hidden>
+      <span class="counter-window"><span class="counter-strip"></span></span>
+      / <span class="counter-total"></span>
+    </span>
   </a>
   <nav class="folio-nav" aria-label="Portfolio">
     <a href="#about" aria-current="location">About</a>
@@ -46,10 +64,84 @@
 </header>
 <main id="work" class="folio-home">
   <section id="about" aria-labelledby="folio-title" class="intro">
+    <h1 id="folio-title" class="visually-hidden" tabindex="-1">Zhehao Qian（<span lang="zh-Hans">钤哲浩</span>）</h1>
+    <div class="darkroom">
+      <div class="darkroom-stage">
+        <div class="darkroom-name" aria-hidden="true">
+          <span>ZHEHAO</span>
+          <span>QIAN</span>
+        </div>
+
+        <img class="darkroom-theo" src="assets/hero/theo-cutout.webp?v=2"
+          srcset="assets/hero/theo-cutout.webp?v=2 1x, assets/hero/theo-cutout@2x.webp?v=2 2x"
+          width="760" height="752" alt="Zhehao (Theo) Qian taking a photo with a camera" fetchpriority="high">
+
+        <div class="roll" role="group" aria-label="Contact sheet of photographs" hidden>
+          <div class="roll-heading">
+            <span>ZQ 400 — ROLL 01 — <span data-exposures></span> EXPOSURES</span>
+            <span data-cities></span>
+          </div>
+          <span class="visually-hidden" id="roll-keys">Use the arrow keys to move through the photographs. Press Enter or Space to develop a print.</span>
+          <div class="roll-strips" role="toolbar" aria-label="Select a photograph to print" aria-describedby="roll-keys"></div>
+          <template id="roll-frame">
+            <button type="button" class="roll-frame" aria-pressed="false" tabindex="-1">
+              <span class="roll-number" aria-hidden="true"></span>
+              <span class="roll-photo"></span>
+            </button>
+          </template>
+          <template id="roll-circle">
+            <svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M10 38 C6 14 34 4 56 5 C84 7 97 22 94 40 C91 60 66 68 44 67 C20 66 5 55 8 34 C10 24 18 15 30 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </template>
+        </div>
+
+        <figure class="darkroom-print" id="developed-print" hidden>
+          <span class="tape" aria-hidden="true"></span>
+          <span class="tape" aria-hidden="true"></span>
+          <div class="print-window">
+            <svg aria-hidden="true" viewBox="0 0 398 265">
+              <path d="M14 44 V14 H44 M354 14 H384 V44 M384 221 V251 H354 M44 251 H14 V221" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+            </svg>
+          </div>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <span class="print-hand"></span>
+            <span class="print-id"></span>
+          </figcaption>
+        </figure>
+        <div class="roll-note" aria-hidden="true">
+          <span>pick of the roll</span>
+          <svg viewBox="0 0 120 90">
+            <path d="M108 6 C86 18 52 30 30 58 C24 66 20 74 18 82" stroke-width="2.4"/>
+            <path d="M6 70 L18 84 L30 70" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <svg class="darkroom-grain" aria-hidden="true" width="100%" height="100%">
+          <!-- Restore the lens opacity before the sticker shadows without hardening hair edges. -->
+          <filter id="theo-lens" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feComponentTransfer in="SourceGraphic" x=".12" y=".28" width=".22" height=".16" result="lens">
+              <feFuncA type="linear" slope="2.3" intercept="-.15"/>
+            </feComponentTransfer>
+            <feComposite in="lens" in2="SourceGraphic" operator="over"/>
+          </filter>
+          <filter id="zq-grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+          </filter>
+          <rect width="100%" height="100%" fill="#fff" stroke="none" filter="url(#zq-grain)"/>
+        </svg>
+      </div>
+      <div class="darkroom-card">
+        <div class="theo-label"><span lang="zh-Hans">钤哲浩</span> · CALL ME THEO</div>
+        <p>I live in Champaign, Illinois. When I photograph a friend, I wonder which shot will make them say, “That’s me.”</p>
+        <div class="theo-signature">
+          <span>camera · long walk · Jay Chou</span>
+          <button type="button" aria-label="Develop the print again" aria-controls="developed-print" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.8 6M20 4.5V10h-5.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
     <div class="biography">
-      <h1 id="folio-title" tabindex="-1"><span class="given-name">Zhehao<i class="section-frame" aria-hidden="true">FR 01</i></span> <span>Qian</span> <small lang="zh-Hans">钤哲浩</small></h1>
-      <p>You can call me <strong>Theo</strong>. I live in Champaign, Illinois. When I photograph a friend, I wonder which shot will make them say, “That’s me.”</p>
-      <p>Give me a camera, a long walk, and a Jay&nbsp;Chou album.</p>
       <p class="lately">Lately: building <a href="https://lujing-qimeng.jammyfinch2.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Pathways (opens in a new tab)">Pathways</a>, and testing which software AI tools recommend when buyers ask.</p>
       <details class="background disclosure">
         <summary>Experience &amp; education <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></summary>
@@ -62,47 +154,6 @@
         </ul>
       </details>
     </div>
-
-    <figure class="prints" aria-label="Zhehao Qian and his photography">
-      <div class="print-stack">
-        <a class="portrait-link" data-depth="0" href="assets/zhehao-qian.jpg" aria-label="View full portrait of Zhehao Qian">
-          <img src="assets/zhehao-qian.jpg" alt="Zhehao Qian looking through his camera with the Hollywood Hills behind him." style="object-position: 50% 55%" fetchpriority="high">
-        </a>
-        <a data-read data-depth="1" href="photography.html#under-the-pier" aria-hidden="true" tabindex="-1">
-          <img src="assets/photography/previews/under-the-pier.jpg" srcset="assets/photography/previews/under-the-pier.jpg 666w, assets/photography/under-the-pier.jpg 1200w" sizes="(max-width: 760px) 85vw, (max-width: 1324px) 46vw, 600px" alt="White surf breaks beneath a crowd on the pier." style="object-position: 50% 54%" decoding="async">
-        </a>
-        <a data-read data-depth="2" href="photography.html#larry-desert-light" aria-hidden="true" tabindex="-1">
-          <img src="assets/photography/previews/larry-desert-light.jpg" alt="The last sunlight falls on Larry’s face in front of desert boulders." style="object-position: 50% 48%" decoding="async">
-        </a>
-        <a data-read data-depth="3" href="photography.html#joya-above-the-city" aria-hidden="true" tabindex="-1">
-          <img src="assets/photography/previews/joya-above-the-city.jpg" alt="Joya leans over a white balcony above the city." style="object-position: 50% 50%" decoding="async">
-        </a>
-        <a data-read data-depth="4" href="photography.html#palms-at-dusk" aria-hidden="true" tabindex="-1">
-          <img src="assets/photography/previews/palms-at-dusk.jpg" alt="Silhouettes of palms line the waterfront at sunset." style="object-position: 50% 65%" decoding="async">
-        </a>
-        <a data-read data-depth="5" href="photography.html#breaking-wave" aria-hidden="true" tabindex="-1">
-          <img src="assets/photography/previews/breaking-wave.jpg" alt="A wave breaks into white foam along the shore." style="object-position: 50% 12%" decoding="async">
-        </a>
-      </div>
-      <figcaption>
-        <span class="print-caption" aria-live="polite" aria-atomic="true"><span class="print-label"></span><span class="frame-meta"></span></span>
-        <div class="print-controls" hidden>
-          <span class="print-count" aria-hidden="true">01 / 06</span>
-          <button type="button" aria-label="Previous photograph" data-step="-1"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
-          <button type="button" aria-label="Next photograph" data-step="1"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </figcaption>
-    </figure>
-    <dialog class="portrait-view" aria-label="Portrait of Zhehao Qian">
-      <img src="assets/zhehao-qian.jpg" alt="Zhehao Qian holding a camera under a blue sky." width="1440" height="1920">
-      <div class="frame-meta"></div>
-      <div class="photo-note"></div>
-      <form method="dialog">
-        <button type="submit" aria-label="Close portrait" autofocus>
-          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
-        </button>
-      </form>
-    </dialog>
   </section>
 
   <section class="chapter life" id="life" aria-labelledby="life-heading">
@@ -146,11 +197,11 @@
       <dialog class="photo-viewer" aria-labelledby="selection-title">
         <div class="photo-viewer-inner">
           <div class="photo-view-bar">
-            <h3 id="selection-title">Photograph</h3>
+            <h3 id="selection-title" class="frame-meta"></h3>
             <form method="dialog"><button type="submit" autofocus>Close</button></form>
           </div>
           <img class="photo-view-image" src="assets/photography/previews/larry-cornfield.jpg" alt="Larry stands in profile among dry corn stalks, with the sun high behind him." loading="lazy">
-          <div class="photo-view-details"><span class="frame-meta"></span><span class="photo-note"></span></div>
+          <div class="photo-note"></div>
           <div class="photo-view-controls" role="group" aria-label="Browse photographs">
             <button type="button" data-photo-step="-1">Previous</button>
             <span class="photo-view-position" role="status"></span>
@@ -162,83 +213,268 @@
 
     <div class="records" id="music">
       <h3>On repeat<i class="section-frame" aria-hidden="true">FR 03</i></h3>
-      <ul aria-label="Favorite albums">
+      <ul id="record-rack" aria-label="Favorite albums">
         <li>
           <a href="https://music.apple.com/us/album/%E5%9C%A8%E9%9B%A8%E5%90%8E%E9%86%92%E6%9D%A5/1845141403" target="_blank" rel="noopener noreferrer" aria-label="在雨后醒来 by Asen on Apple Music (opens in a new tab)">
-            <img src="assets/music/rain.jpg" width="600" height="600" alt="在雨后醒来 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/rain.jpg" width="600" height="600" alt="在雨后醒来 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">在雨后醒来</span>
             <span class="artist">Asen <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/life-after-small-town/1750447544" target="_blank" rel="noopener noreferrer" aria-label="Life After Small Town by Asen on Apple Music (opens in a new tab)">
-            <img src="assets/music/small-town.jpg" width="600" height="600" alt="Life After Small Town album cover" loading="lazy" decoding="async">
+            <img src="assets/music/small-town.jpg" width="600" height="600" alt="Life After Small Town album cover" loading="lazy" decoding="sync">
             <span class="album-name">Life After Small Town</span>
             <span class="artist">Asen <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/nesa/1652831904" target="_blank" rel="noopener noreferrer" aria-label="NESA by Asen on Apple Music (opens in a new tab)">
-            <img src="assets/music/nesa.jpg" width="600" height="600" alt="NESA album cover" loading="lazy" decoding="async">
+            <img src="assets/music/nesa.jpg" width="600" height="600" alt="NESA album cover" loading="lazy" decoding="sync">
             <span class="album-name">NESA</span>
             <span class="artist">Asen <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/%E7%8B%97%E5%92%AC%E7%8B%97/1697115272" target="_blank" rel="noopener noreferrer" aria-label="狗咬狗 by Asen &amp; Masiwei on Apple Music (opens in a new tab)">
-            <img src="assets/music/dog-bite-dog.jpg" width="600" height="600" alt="狗咬狗 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/dog-bite-dog.jpg" width="600" height="600" alt="狗咬狗 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">狗咬狗</span>
             <span class="artist">Asen &amp; Masiwei <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://open.spotify.com/album/1iaWzrhODAh19wTrygBt4n" target="_blank" rel="noopener noreferrer" aria-label="不停的 by Top Barry on Spotify (opens in a new tab)">
-            <img src="assets/music/nonstop.jpg" width="640" height="640" alt="不停的 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/nonstop.jpg" width="640" height="640" alt="不停的 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">不停的</span>
             <span class="artist">Top Barry <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/%E6%9D%B0%E5%80%AB/1721459212" target="_blank" rel="noopener noreferrer" aria-label="JAY by Jay Chou on Apple Music (opens in a new tab)">
-            <img src="assets/music/jay.jpg" width="600" height="600" alt="JAY album cover" loading="lazy" decoding="async">
+            <img src="assets/music/jay.jpg" width="600" height="600" alt="JAY album cover" loading="lazy" decoding="sync">
             <span class="album-name">JAY</span>
             <span class="artist">Jay Chou <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
-        <li>
+        <li data-featured-album>
           <a href="https://music.apple.com/us/album/%E8%8C%83%E7%89%B9%E8%A5%BF/1721454234" target="_blank" rel="noopener noreferrer" aria-label="范特西 by Jay Chou on Apple Music (opens in a new tab)">
-            <img src="assets/music/fantasy.jpg" width="600" height="600" alt="范特西 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/fantasy.jpg" width="600" height="600" alt="范特西 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">范特西</span>
             <span class="artist">Jay Chou <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/%E8%91%89%E6%83%A0%E7%BE%8E/1721464893" target="_blank" rel="noopener noreferrer" aria-label="叶惠美 by Jay Chou on Apple Music (opens in a new tab)">
-            <img src="assets/music/yeh.jpg" width="600" height="600" alt="叶惠美 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/yeh.jpg" width="600" height="600" alt="叶惠美 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">叶惠美</span>
             <span class="artist">Jay Chou <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/%E4%BE%9D%E7%84%B6%E8%8C%83%E7%89%B9%E8%A5%BF/1721453996" target="_blank" rel="noopener noreferrer" aria-label="依然范特西 by Jay Chou on Apple Music (opens in a new tab)">
-            <img src="assets/music/still-fantasy.jpg" width="600" height="600" alt="依然范特西 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/still-fantasy.jpg" width="600" height="600" alt="依然范特西 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">依然范特西</span>
             <span class="artist">Jay Chou <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
         <li>
           <a href="https://music.apple.com/us/album/%E6%9C%80%E5%81%89%E5%A4%A7%E7%9A%84%E4%BD%9C%E5%93%81/1721454339" target="_blank" rel="noopener noreferrer" aria-label="最伟大的作品 by Jay Chou on Apple Music (opens in a new tab)">
-            <img src="assets/music/greatest-works-of-art.jpg" width="600" height="600" alt="最伟大的作品 album cover" loading="lazy" decoding="async">
+            <img src="assets/music/greatest-works-of-art.jpg" width="600" height="600" alt="最伟大的作品 album cover" loading="lazy" decoding="sync">
             <span class="album-name" lang="zh-Hans">最伟大的作品</span>
             <span class="artist">Jay Chou <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
           </a>
         </li>
       </ul>
+      <div class="record-controls" hidden>
+        <button type="button" data-step="-1" aria-controls="record-rack" aria-label="Previous album"></button>
+        <div class="record-info" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" data-step="1" aria-controls="record-rack" aria-label="Next album"></button>
+        <span class="record-count" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="courtside" id="ticket" role="region" aria-labelledby="ticket-heading">
+      <div class="courtside-heading">
+        <h3 id="ticket-heading">Courtside<i class="section-frame" aria-hidden="true">FR 04</i></h3>
+        <button type="button" class="ticket-toggle" aria-pressed="false" aria-controls="ticket-front ticket-back" aria-describedby="ticket-front" hidden>
+          <span class="flip-forward">Flip ticket</span><span class="flip-return">Flip back</span>
+          <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M5 6C-1 10 2 20 14 20C25 20 30 15 30 9C30 5 25 3 17 4L10 5M16 1L10 5L16 9"/>
+          </svg>
+        </button>
+      </div>
+      <figure class="rafter-honors" hidden>
+        <div class="honor-rail"></div>
+        <div class="honor-detail" aria-hidden="true"><span hidden></span></div>
+        <figcaption>Harden · Career honors · Through 2025–26</figcaption>
+      </figure>
+      <div class="fan-ticket">
+        <div class="ticket-stage">
+          <div class="ticket-leaf">
+            <div class="ticket-sheet">
+              <div class="ticket-face" id="ticket-front">
+                <div class="ticket-print">
+                  <div class="ball-print" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="55" stroke-width="1.5"/>
+                      <path d="M5 60H115 M60 5V115 M18.2 24.3C56 35 56 85 18.2 95.7 M101.8 24.3C64 35 64 85 101.8 95.7"/>
+                    </svg>
+                  </div>
+                  <div class="fan-story">
+                    <span class="ticket-meta">Fan since 2017</span>
+                    <strong>Who’s your team?</strong>
+                    <span class="fan-answer">Whoever James Harden plays for.</span>
+                    <div class="fan-now">
+                      <img src="assets/ticket/cavaliers.svg" alt="" width="36" height="36" loading="lazy">
+                      <span><span class="ticket-meta">Right now</span>Cleveland Cavaliers<span class="next-game" hidden></span></span>
+                      <svg viewBox="0 0 134 19" aria-hidden="true"><path d="M0 0h2v19H0zM4 0h1v19H4zM8 0h3v19H8zM13 0h1v19H13zM15 0h4v19H15zM22 0h1v19H22zM24 0h2v19H24zM28 0h3v19H28zM34 0h1v19H34zM37 0h2v19H37zM40 0h1v19H40zM44 0h3v19H44zM48 0h2v19H48zM52 0h1v19H52zM55 0h4v19H55zM61 0h1v19H61zM65 0h2v19H65zM68 0h1v19H68zM72 0h2v19H72zM76 0h1v19H76zM78 0h2v19H78zM83 0h4v19H83zM88 0h1v19H88zM90 0h1v19H90zM94 0h3v19H94zM99 0h1v19H99zM101 0h2v19H101zM105 0h1v19H105zM108 0h4v19H108zM113 0h1v19H113zM116 0h2v19H116zM120 0h3v19H120zM125 0h1v19H125zM128 0h1v19H128zM131 0h3v19H131z"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ticket-face" id="ticket-back">
+                <div class="ticket-print">
+                  <div class="fan-history">
+                    <ol class="fan-stops" aria-label="Teams I’ve followed since 2017">
+                      <li>
+                        <button type="button" disabled aria-pressed="false" aria-controls="ticket-stat"
+                          data-year="2018" data-stat="MVP" data-story="He led Houston to 65 wins.">
+                          <span class="jersey-frame">
+                            <img src="assets/ticket/houston.webp?v=2" alt="Back of Harden’s red Houston jersey, no. 13" width="520" height="520" loading="lazy">
+                          </span>
+                          <time datetime="2017">2017</time>
+                          <strong>Rockets</strong>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" disabled aria-pressed="false" aria-controls="ticket-stat"
+                          data-year="2021" data-stat="32" data-story="A 32-point triple-double in his Brooklyn debut.">
+                          <span class="jersey-frame">
+                            <img src="assets/ticket/brooklyn.webp?v=2" alt="Back of Harden’s black Brooklyn jersey, no. 13" width="520" height="520" loading="lazy">
+                          </span>
+                          <time datetime="2021">2021</time>
+                          <strong>Nets</strong>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" disabled aria-pressed="false" aria-controls="ticket-stat"
+                          data-year="2023" data-stat="45" data-story="45 points and the winning three in Boston.">
+                          <span class="jersey-frame">
+                            <img src="assets/ticket/philadelphia.webp?v=2" alt="Back of Harden’s blue Philadelphia jersey, no. 1" width="520" height="520" loading="lazy">
+                          </span>
+                          <time datetime="2022">2022</time>
+                          <strong>76ers</strong>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" disabled aria-pressed="false" aria-controls="ticket-stat"
+                          data-year="2024" data-stat="2,974" data-story="The three that put him past Ray Allen.">
+                          <span class="jersey-frame">
+                            <img src="assets/ticket/la.webp?v=2" alt="Back of Harden’s royal blue Los Angeles jersey, no. 1" width="265" height="520" loading="lazy">
+                          </span>
+                          <time datetime="2023">2023</time>
+                          <strong>Clippers</strong>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" disabled aria-pressed="false" aria-controls="ticket-stat"
+                          data-year="2026" data-stat="23" data-story="He scored 23 in his Cavs debut at Sacramento.">
+                          <span class="jersey-frame">
+                            <img src="assets/ticket/cleveland.webp?v=2" alt="Back of Harden’s navy Cleveland Classic Edition jersey, no. 1" width="520" height="520" loading="lazy">
+                          </span>
+                          <time datetime="2026">2026</time>
+                          <strong>Cavaliers</strong>
+                        </button>
+                      </li>
+                    </ol>
+                    <p>I started watching in 2017. <span>Wherever he goes next, I’m in.</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ticket-stub">
+            <div class="ticket-pass">
+              <div class="player-photo">
+                <img src="assets/ticket/harden.webp" alt="James Harden and his signature beard in a white Cavaliers jersey" width="690" height="504" loading="lazy">
+              </div>
+              <div class="player-name"><b>UNO</b><span class="ticket-meta">Under No One</span></div>
+            </div>
+            <div class="ticket-reverse" aria-hidden="true">
+              <div class="ticket-numbers">
+                <span class="ticket-meta">Jersey numbers</span>
+                <div class="shirt-numbers" aria-label="Number 13 to number 1">
+                  <b>13</b>
+                  <svg viewBox="0 0 32 22" aria-hidden="true"><path d="M1 11h29M20 1l10 10-10 10"/></svg>
+                  <b>1</b>
+                </div>
+                <span class="choose-jersey">
+                  <svg width="31" height="18" viewBox="0 0 31 18" aria-hidden="true"><path d="M29 14Q22 3 2 7m5-5L2 7l6 4"/></svg>
+                  Pick a jersey
+                </span>
+              </div>
+              <div id="ticket-stat" role="status" aria-atomic="true"></div>
+              <button class="ticket-reset" type="button" aria-label="Clear jersey selection" title="Show jersey numbers" aria-controls="ticket-stat" hidden>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="courtside-note" id="why-harden">
+        <div class="fan-note">
+          <h4>Why Harden?</h4>
+          <p>I’ve followed James Harden since 2017. He’s one of the best scorers I’ve ever seen, still chasing his first NBA title.</p>
+          <p>Every season he comes back believing this could be his year. That belief is why he’s my role model. When I fall short, he reminds me to keep going without complaining or losing faith in myself.</p>
+        </div>
+        <div class="harden-quotes" role="group" aria-label="James Harden in his own words">
+          <figure>
+            <blockquote cite="https://time.com/4672815/qa-james-harden-tells-time-hes-the-worlds-best-player/">“At that time, I didn’t know how it was going to happen. <br>But I knew it was going to happen.”</blockquote>
+            <figcaption>
+              <a href="https://time.com/4672815/qa-james-harden-tells-time-hes-the-worlds-best-player/" target="_blank" rel="noopener noreferrer">
+                Harden on his NBA dream
+                <span class="quote-source">TIME, 2017 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="shot-line">
+              <blockquote cite="https://www.nba.com/news/about-last-night-4-20-2019">“Just keep shooting.”</blockquote>
+              <svg class="shot-sequence" width="162" height="12" viewBox="0 0 162 12" aria-hidden="true">
+                <path id="five-misses" d="M2 4l4 4m0-4L2 8 M11 4l4 4m0-4-4 4 M20 4l4 4m0-4-4 4 M29 4l4 4m0-4-4 4 M38 4l4 4m0-4-4 4"/>
+                <use href="#five-misses" x="50"/>
+                <use href="#five-misses" x="100"/>
+                <circle cx="156" cy="6" r="4" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <figcaption>
+              <a href="https://www.nba.com/news/about-last-night-4-20-2019" target="_blank" rel="noopener noreferrer">
+                15 misses, then a dunk
+                <span class="quote-source">NBA.com, 2019 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="chapter photo-map" id="map" aria-labelledby="map-heading">
-    <h2 id="map-heading">Where I’ve Been<i class="section-frame" aria-hidden="true">FR 04</i></h2>
+    <div class="map-heading-row">
+      <h2 id="map-heading">Where I’ve Been<i class="section-frame" aria-hidden="true">FR 05</i></h2>
+      <svg class="map-seal" viewBox="0 0 152 128" aria-hidden="true" hidden>
+        <path d="M1 55q10-7 20-1t21-1M1 65q10-7 20-1t21-1M1 75q10-7 20-1t21-1"/>
+        <circle cx="90" cy="64" r="59"/><circle cx="90" cy="64" r="55" stroke-width="1"/>
+        <path d="M45 49h90M45 79h90"/>
+        <defs><path id="place-arc" d="M46 64a44 44 0 0 1 88 0"/></defs>
+        <text><textPath href="#place-arc" startOffset="50%"></textPath></text>
+        <text class="seal-count" x="90" y="69"></text>
+        <image href="assets/zq.svg" x="74" y="85" width="32" height="21"/>
+      </svg>
+    </div>
     <div class="map-art">
       <!-- U.S. Atlas 3.0.1, 2017 Census boundaries. Simplified locally. See data/map-source.txt. -->
       <svg class="state-map" role="img" viewBox="0 0 975 610" aria-label="Map of the United States with state boundaries">
@@ -247,6 +483,9 @@
             <rect width="5" height="5" fill="#ecf2ff"/>
             <path d="M2.5 -1v7" stroke="#8daaf2" stroke-width="1.5"/>
           </pattern>
+          <mask id="trail-exposure" maskUnits="userSpaceOnUse" x="0" y="0" width="975" height="610">
+            <path fill="none" stroke="white" stroke-width="8" pathLength="1" stroke-dasharray="1 1"/>
+          </mask>
         </defs>
         <g class="map-camera">
           <g class="state-lines" aria-hidden="true">
@@ -302,7 +541,7 @@
             <path data-state="22" data-region="LA" data-name="Louisiana" d="M637.5,497.4 639,500 638.9,502.5 638.2,504 638.7,501.1ZM628.5,497.9 631.3,495.4 630.7,496.9 631.8,498 630.8,499.1 630.5,498.2 628.6,498.3ZM623.7,510.2 624.9,509.9 624.3,510.8ZM609.5,520.8 610.2,520.3 611,521.4 610.4,521.7ZM606,521.3 608.7,521.8 607.4,522ZM576.5,511.5 578.3,510.5 579.9,510.5 582.6,512 581.6,512.8 581.6,513.5 580,513.9 576.3,511.9ZM535,434.7 589.4,433.1 588.6,434.8 589.8,435.4 590,433.6 590.9,433.6 591.3,435.6 590,436.7 589.8,439 591.8,439.3 590.1,441.4 590.8,442.6 592.1,442 592.5,441.1 592.9,441.6 591.5,443.2 593.4,444.5 591.2,443.9 590.9,444.9 592.6,446 593.3,445.5 593.9,446.2 593.4,446.6 593.6,447.8 595.4,448.2 594.6,449.1 593.8,449 593.6,450.9 593,450.4 590.4,451.5 590.5,452.9 592.6,453 592.5,451.8 593.4,452.2 591.8,454.8 591.2,454.2 590.6,454.6 592.3,455.5 590.2,456.9 590.4,457.8 588.8,459.4 587.4,459.5 587,461.4 589,461.4 586.4,462.8 586.5,464.8 584.6,464.3 584.2,465.1 584.9,465.7 586.1,465.4 586.4,466 584.4,467 585.3,470.7 584.5,470.6 583.9,469.2 583.3,470 584.8,471.9 584.6,472.8 582.2,473.1 582.2,473.8 583.3,475.1 582.7,476.1 584,478.2 582.6,479.2 619.6,477.2 617.6,484.9 618.8,487.2 621.2,489.5 621.3,490.5 622.4,492 622.9,494.5 623.9,495.5 624.8,495.4 623,496.1 621.8,498 621,498.4 621.2,499.1 619.2,498.9 618.5,499.8 619,501.1 621.1,500.7 620.9,501.9 621.9,502.7 623.8,502.3 623.9,499.7 625.6,498.5 625.7,497.6 627.9,498.5 626.8,499.2 626.9,499.9 627.9,500.1 628.2,501.3 629.2,501 630,499.3 631.1,499.7 630.9,500.8 629.9,500.9 629.2,501.8 630.8,501.6 630.5,502.2 628,503 629.4,504 630.2,503.5 629.7,504.7 628.1,504.1 627.3,505.2 627.3,507.2 626.7,507.3 626.2,505.7 625.4,505.7 625.4,507.5 622.8,507.8 624.1,508.4 624.1,509.1 622.5,508.2 623.4,509.3 622.5,509.6 623.5,510.9 624.9,511 625.8,511.9 626.3,513.4 628.8,513.1 630.1,513.7 630.2,513.1 631.7,514.7 632.4,513.8 634.8,517.2 636.1,516.6 636.6,517.3 634.9,517.8 634.8,518.4 636,518.4 635.5,519.4 634.7,519 634,520.4 634.2,521.8 632.6,521.2 631.8,519.9 628.8,523.6 630.7,520.2 631.1,517.7 630.3,517.3 629.8,519 628.6,519.1 627.1,517.2 624.6,516.6 623.8,515.7 619.8,515.3 612.6,521.1 612.3,520.1 611.4,519.9 611.7,519 610.8,517.1 609.8,516.3 608.8,518 608.9,516.5 608.1,515.4 607.3,516.7 604.9,516.6 605.1,517.7 603.2,520.7 602.6,520.5 601.2,521.5 601,522.8 599.9,522.5 600,521.6 597.9,519.8 595.2,519.8 591.5,518.6 590.3,517.5 591.2,517.2 591.6,516 593.1,517.2 593.5,516.7 593.6,518.1 594.6,518.3 594.3,516.3 592.5,515.2 592.5,514.3 591.7,514.3 590.2,515.4 590.3,514.6 589.6,514.7 590.4,513.4 589.6,512.7 587.7,513.7 586.9,512.2 586.2,512.4 585.7,510.1 583.8,510.2 584.2,507.9 581.9,507.6 579.1,508.6 579.6,506.8 580.1,507.1 580,505.9 577.2,505.9 577.1,506.7 574.5,508.2 574.1,507.6 572.8,507.9 573.5,509.1 574.8,509.2 574.1,509.8 574.8,511 576.2,510.6 575.6,511.2 576.1,511.6 573.8,511.8 570.6,513.1 564.8,512.1 553.6,508.2 547.7,508.4 542.5,509.3 540.6,510.4 538.9,507.5 540.2,506.4 541.5,503.5 543.1,502.1 542.5,501.3 543.3,500.1 542.6,498.5 542.7,496.6 541.7,495.7 541.8,494.5 543,493.3 542.1,491 545.5,484.5 545.2,483 546,481.8 545.2,480.5 546.1,479.9 545.4,476.2 544.4,476.5 544,474.4 542.7,473.5 543.1,472.3 542.4,470.6 541.4,469.9 541.8,469.1 540,468 539.6,467 540.2,465 539.8,463 538.1,460.3 535.5,457.9Z"/>
             <path data-state="44" data-region="RI" data-name="Rhode Island" d="M910.5,182.8 911.6,182.9 912.8,186.4 911.8,187.6 910.5,184 910.1,184.2 911,187.2 909.1,188.3 909.5,184.4ZM908.4,188.4 908.1,186.2 908.5,186.1 909,187.7ZM906.7,196 907,194.3 907.8,195.9ZM901.7,193.5 902.1,192.8 901.6,191.4 902.2,191.1 898.8,178 905.5,176 906.2,178.8 906.9,178.5 907.7,181 909.8,182.1 909.3,184 908.8,182.6 906.7,181.2 907.3,183.4 906.3,183.6 907.1,184 907.6,185.6 907,186 908.1,188.2 907.6,190.7Z"/>
           </g>
-          <path class="city-route" hidden/>
+          <path class="city-route" hidden aria-hidden="true"/>
         </g>
       </svg>
       <button type="button" class="map-back" aria-label="Back to U.S. map" hidden>
@@ -344,13 +583,15 @@
         <h3>Next</h3>
         <ul aria-label="Upcoming trips"></ul>
       </div>
-      <label class="route-switch" hidden><input type="checkbox">Show route by month</label>
-      <a data-read class="text-link map-sheet" href="photography.html#contact-sheet">View contact sheet <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <div class="map-actions">
+        <label class="route-switch" hidden><input type="checkbox"><span>Show route by month</span></label>
+        <a data-read class="text-link map-sheet" href="photography.html#contact-sheet">View contact sheet <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
 
   <section class="chapter split work-list" id="selected-work" aria-labelledby="folio-work-title">
-    <h2 id="folio-work-title">Work<i class="section-frame" aria-hidden="true">FR 05</i></h2>
+    <h2 id="folio-work-title">Work<i class="section-frame" aria-hidden="true">FR 06</i></h2>
     <nav id="folio-project-grid" aria-label="Selected projects">
       <div class="project-list">
         <div class="live-entry">
@@ -375,15 +616,40 @@
     </nav>
   </section>
 
-  <section class="chapter split contact" id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Contact<i class="section-frame" aria-hidden="true">FR 06</i></h2>
-    <div>
-      <p>Send me a financial puzzle, a good spot to take photos, or an album I should hear on my next walk.</p>
-      <a class="mail" href="mailto:zhehaoqian0715@gmail.com">zhehaoqian0715@gmail.com <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-      <div class="sign-off">
-        <a href="https://github.com/zhehaoqian0715-hub" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-        <a href="#about">Back to top <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <section class="chapter contact" id="contact" aria-labelledby="contact-heading">
+    <div class="chapter-heading">
+      <h2 id="contact-heading">Contact<i class="section-frame" aria-hidden="true">FR 07</i></h2>
+      <a class="text-link to-top" href="#about">Back to top <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+    </div>
+    <div class="postcard">
+      <div class="postage">
+        <div class="postage-stamp">
+          <img src="assets/hero/frames/palms-at-dusk.webp" width="320" height="480" loading="lazy" alt="Palms at Dusk, a photograph of palm trees silhouetted against the sunset.">
+        </div>
+        <svg class="postmark" viewBox="0 0 306 150" role="img" aria-label="CHAMPAIGN IL">
+          <g stroke-width="2">
+            <path d="M4 58c54-31 88 31 150 0M4 75c54-31 88 31 150 0M4 92c54-31 88 31 150 0"/>
+            <circle cx="229" cy="75" r="70"/>
+            <circle cx="229" cy="75" r="65" stroke-width="1"/>
+            <path d="M179 56h100M179 94h100"/>
+          </g>
+          <defs><path id="champaign-arc" d="M177 75a52 52 0 0 1 104 0"/></defs>
+          <text font-size="14" letter-spacing="1"><textPath href="#champaign-arc" startOffset="50%">CHAMPAIGN IL</textPath></text>
+          <text class="postmark-date" x="229" y="82" font-size="19">THEO</text>
+          <image href="assets/zq.svg" x="208" y="101" width="42" height="27"/>
+        </svg>
       </div>
+      <p class="postcard-message">Send me a financial puzzle,<br>
+        a good spot to take photos,<br>
+        or an album I should hear<br>
+        on my next walk.
+        <span>— Theo</span>
+      </p>
+      <address class="postcard-address">
+        <div><span>To</span> Zhehao Qian</div>
+        <a href="mailto:zhehaoqian0715@gmail.com">zhehaoqian0715@gmail.com <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <a href="https://github.com/zhehaoqian0715-hub" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      </address>
     </div>
   </section>
 </main>
@@ -410,7 +676,7 @@ const projects = [
     "coverDescription": "A branching line represents the different paths a student can explore.",
     "finding": "Packing a box of pastries can lead to two different jobs.",
     "description": "Follow a student's choices from a pastry box to a bakery counter or kitchen.",
-    "color": "#863f30",
+    "color": "#1645d8",
     "homeOrder": 1
   },
   {
@@ -422,7 +688,7 @@ const projects = [
     "coverDescription": "Chicago payment reconciliation. The contract-number join produced 422,960 rows and the reconciled ledger retained 116,130 source lines.",
     "finding": "Joining on contract number inflated the test report by $23.22B.",
     "description": "Trace one payment through four contract versions and see why 15,913 lines still need review.",
-    "color": "#863f30"
+    "color": "#1645d8"
   },
   {
     "title": "Campus Comps",
